@@ -15,7 +15,7 @@ export default async function StaffDashboard() {
                 <GlassCard className="p-8 text-center">
                     <AlertTriangle className="mx-auto text-red-400 mb-4" size={48} />
                     <h3 className="text-xl font-bold text-white mb-2">Access Denied</h3>
-                    <p className="text-indigo-300">Unable to load staff data.</p>
+                    <p className="text-slate-400">Unable to load staff data.</p>
                 </GlassCard>
             </div>
         );
@@ -26,8 +26,8 @@ export default async function StaffDashboard() {
     return (
         <div className="space-y-8">
             <div>
-                <h1 className="text-3xl font-bold text-white">Staff Dashboard</h1>
-                <p className="text-indigo-200">{user.name} • {user.role.replace('STAFF_', '').replace('_', ' ')}</p>
+                <h1 className="text-2xl font-semibold text-white">Staff Dashboard</h1>
+                <p className="text-slate-400">{user.name} • {user.role.replace('STAFF_', '').replace('_', ' ')}</p>
             </div>
 
             {/* Quick Actions */}
@@ -35,7 +35,7 @@ export default async function StaffDashboard() {
                 <Link href="/staff/registration">
                     <GlassCard className="hover:bg-teal-500/20 border-teal-500/30 cursor-pointer transition-colors group h-full">
                         <div className="flex flex-col items-center text-center gap-3 py-2">
-                            <div className="p-3 bg-teal-500 rounded-lg text-white group-hover:scale-110 transition-transform">
+                            <div className="p-3 bg-teal-500 rounded-lg text-white  transition-transform">
                                 <FilePlus size={24} />
                             </div>
                             <span className="font-bold text-white">Register Patient</span>
@@ -45,7 +45,7 @@ export default async function StaffDashboard() {
                 <Link href="/staff/wards">
                     <GlassCard className="hover:bg-indigo-500/20 border-indigo-500/30 cursor-pointer transition-colors group h-full">
                         <div className="flex flex-col items-center text-center gap-3 py-2">
-                            <div className="p-3 bg-indigo-500 rounded-lg text-white group-hover:scale-110 transition-transform">
+                            <div className="p-3 bg-indigo-500 rounded-lg text-white  transition-transform">
                                 <BedDouble size={24} />
                             </div>
                             <span className="font-bold text-white">Manage Admission</span>
@@ -55,7 +55,7 @@ export default async function StaffDashboard() {
                 <Link href="/staff/billing">
                     <GlassCard className="hover:bg-blue-500/20 border-blue-500/30 cursor-pointer transition-colors group h-full">
                         <div className="flex flex-col items-center text-center gap-3 py-2">
-                            <div className="p-3 bg-blue-500 rounded-lg text-white group-hover:scale-110 transition-transform">
+                            <div className="p-3 bg-blue-500 rounded-lg text-white  transition-transform">
                                 <ClipboardList size={24} />
                             </div>
                             <span className="font-bold text-white">Create Invoice</span>
@@ -72,7 +72,7 @@ export default async function StaffDashboard() {
                 <GlassCard>
                     <h3 className="text-xl font-bold text-white mb-6">Ward Occupancy</h3>
                     {beds.length === 0 ? (
-                        <div className="text-center py-12 text-indigo-300">
+                        <div className="text-center py-12 text-slate-400">
                             <BedDouble className="mx-auto mb-4 opacity-50" size={48} />
                             <p className="mb-2">No beds configured</p>
                             <p className="text-sm">Contact admin to set up wards and beds</p>
@@ -88,7 +88,7 @@ export default async function StaffDashboard() {
                                     return (
                                         <div
                                             key={bed.id}
-                                            className={`aspect-square rounded-lg ${color} flex items-center justify-center text-xs font-bold text-white border border-white/10 hover:border-white/50 transition-colors cursor-pointer`}
+                                            className={`aspect-square rounded-lg ${color} flex items-center justify-center text-xs font-bold text-white border border-line hover:border-white/50 transition-colors cursor-pointer`}
                                             title={`Bed ${bed.bedNumber} - ${bed.status}`}
                                         >
                                             {bed.bedNumber}
@@ -96,7 +96,7 @@ export default async function StaffDashboard() {
                                     );
                                 })}
                             </div>
-                            <div className="flex gap-4 mt-4 text-xs text-indigo-200 justify-center">
+                            <div className="flex gap-4 mt-4 text-xs text-slate-400 justify-center">
                                 <span className="flex items-center gap-1">
                                     <span className="w-2 h-2 rounded bg-red-500/60"></span> Occupied ({stats.occupiedBeds})
                                 </span>
@@ -116,26 +116,26 @@ export default async function StaffDashboard() {
                     <h3 className="text-xl font-bold text-white mb-6">Today's Appointments</h3>
                     <div className="space-y-4">
                         {stats.todayAppointments === 0 ? (
-                            <div className="text-center py-12 text-indigo-300">
+                            <div className="text-center py-12 text-slate-400">
                                 <Users className="mx-auto mb-4 opacity-50" size={48} />
                                 <p>No appointments scheduled for today</p>
                             </div>
                         ) : (
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="p-4 bg-blue-500/10 rounded-lg border border-blue-500/20">
-                                    <p className="text-sm text-indigo-200">Total Today</p>
+                                    <p className="text-sm text-slate-400">Total Today</p>
                                     <p className="text-2xl font-bold text-white">{stats.todayAppointments}</p>
                                 </div>
                                 <div className="p-4 bg-emerald-500/10 rounded-lg border border-emerald-500/20">
-                                    <p className="text-sm text-indigo-200">Completed</p>
+                                    <p className="text-sm text-slate-400">Completed</p>
                                     <p className="text-2xl font-bold text-white">{stats.completedToday}</p>
                                 </div>
                                 <div className="p-4 bg-amber-500/10 rounded-lg border border-amber-500/20">
-                                    <p className="text-sm text-indigo-200">Pending</p>
+                                    <p className="text-sm text-slate-400">Pending</p>
                                     <p className="text-2xl font-bold text-white">{stats.pendingToday}</p>
                                 </div>
                                 <div className="p-4 bg-purple-500/10 rounded-lg border border-purple-500/20">
-                                    <p className="text-sm text-indigo-200">Total Patients</p>
+                                    <p className="text-sm text-slate-400">Total Patients</p>
                                     <p className="text-2xl font-bold text-white">{stats.totalPatients}</p>
                                 </div>
                             </div>

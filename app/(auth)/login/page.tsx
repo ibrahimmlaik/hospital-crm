@@ -21,11 +21,9 @@ export default function LoginPage() {
     }, [state, router]);
 
     return (
-        <div className="min-h-screen bg-[#0f172a] flex flex-col justify-center items-center p-4 relative overflow-hidden">
+        <div className="min-h-screen bg-surface flex flex-col justify-center items-center p-4 relative overflow-hidden">
             {/* Background Blobs */}
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-                <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-teal-500/20 rounded-full blur-[100px]" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-indigo-500/20 rounded-full blur-[100px]" />
             </div>
 
             <motion.div
@@ -36,12 +34,12 @@ export default function LoginPage() {
                 {/* Header */}
                 <div className="text-center mb-8">
                     <div className="flex items-center justify-center gap-3 mb-4">
-                        <div className="p-3 bg-gradient-to-br from-teal-400 to-blue-600 rounded-xl shadow-lg shadow-teal-500/20">
+                        <div className="p-3 bg-accent hover:bg-accent-hover rounded-xl">
                             <Activity className="text-white w-8 h-8" />
                         </div>
-                        <h1 className="text-4xl font-bold tracking-tight text-white">Nexus Health</h1>
+                        <h1 className="text-2xl font-semibold tracking-tight text-white">Nexus Health</h1>
                     </div>
-                    <p className="text-lg text-indigo-200/80">
+                    <p className="text-lg text-slate-400/80">
                         Next-Generation Hospital Management System
                     </p>
                 </div>
@@ -50,41 +48,41 @@ export default function LoginPage() {
                 <GlassCard className="w-full">
                     <div className="text-center mb-8">
                         <h2 className="text-2xl font-bold text-white">Sign In</h2>
-                        <p className="text-indigo-200 text-sm mt-1">Access your secure portal</p>
+                        <p className="text-slate-400 text-sm mt-1">Access your secure portal</p>
                     </div>
 
                     <form action={formAction} className="space-y-6">
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-indigo-100 ml-1">Email Address</label>
+                            <label className="text-sm font-medium text-slate-300 ml-1">Email Address</label>
                             <div className="relative">
-                                <User className="absolute left-3 top-3.5 text-indigo-400 w-5 h-5" />
+                                <User className="absolute left-3 top-3.5 text-slate-500 w-5 h-5" />
                                 <input
                                     name="email"
                                     type="email"
                                     required
                                     autoComplete="email"
-                                    className="w-full bg-white/5 border border-white/10 rounded-xl px-10 py-3 text-white placeholder-indigo-300/30 focus:outline-none focus:ring-2 focus:ring-teal-500/50 focus:border-transparent transition-all"
+                                    className="w-full bg-white/5 border border-line rounded-xl px-10 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-transparent transition-all"
                                     placeholder="name@hospital.com"
                                 />
                             </div>
                         </div>
 
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-indigo-100 ml-1">Password</label>
+                            <label className="text-sm font-medium text-slate-300 ml-1">Password</label>
                             <div className="relative">
-                                <Lock className="absolute left-3 top-3.5 text-indigo-400 w-5 h-5" />
+                                <Lock className="absolute left-3 top-3.5 text-slate-500 w-5 h-5" />
                                 <input
                                     name="password"
                                     type={showPassword ? "text" : "password"}
                                     required
                                     autoComplete="current-password"
-                                    className="w-full bg-white/5 border border-white/10 rounded-xl px-10 py-3 text-white placeholder-indigo-300/30 focus:outline-none focus:ring-2 focus:ring-teal-500/50 focus:border-transparent transition-all"
+                                    className="w-full bg-white/5 border border-line rounded-xl px-10 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-transparent transition-all"
                                     placeholder="••••••••"
                                 />
                                 <button
                                     type="button"
                                     onClick={() => setShowPassword(!showPassword)}
-                                    className="absolute right-3 top-3.5 text-indigo-400 hover:text-white transition-colors"
+                                    className="absolute right-3 top-3.5 text-slate-500 hover:text-white transition-colors"
                                 >
                                     {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                                 </button>
@@ -100,7 +98,7 @@ export default function LoginPage() {
                         <button
                             type="submit"
                             disabled={isPending}
-                            className="w-full bg-gradient-to-r from-teal-500 to-blue-600 hover:from-teal-400 hover:to-blue-500 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-teal-900/20 transition-all flex items-center justify-center gap-2 group disabled:opacity-50"
+                            className="w-full bg-accent hover:bg-accent-hover text-white font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 group disabled:opacity-50"
                         >
                             {isPending ? (
                                 <>
@@ -118,7 +116,7 @@ export default function LoginPage() {
                             )}
                         </button>
 
-                        <p className="text-center text-indigo-300 text-sm">
+                        <p className="text-center text-slate-400 text-sm">
                             New staff member? <Link href="/signup" className="text-teal-400 hover:text-teal-300 font-medium">Create account</Link>
                         </p>
                     </form>

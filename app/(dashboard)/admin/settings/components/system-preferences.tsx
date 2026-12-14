@@ -68,7 +68,7 @@ export function SystemPreferences({ initialHospitalName }: SystemPreferencesProp
                 </h2>
                 <div className="space-y-4">
                     <div className="space-y-2">
-                        <label className="text-sm font-medium text-indigo-300">Hospital Name</label>
+                        <label className="text-sm font-medium text-slate-400">Hospital Name</label>
                         <input
                             value={hospitalName}
                             onChange={(e) => {
@@ -76,13 +76,13 @@ export function SystemPreferences({ initialHospitalName }: SystemPreferencesProp
                                 setSuccessMessage("");
                                 setErrorMessage("");
                             }}
-                            className="w-full bg-[#0f172a]/50 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-blue-500/50 transition-all"
+                            className="w-full bg-surface border border-line rounded-lg px-4 py-2 text-white focus:outline-none focus:border-blue-500/50 transition-all"
                         />
                         {hasChanges && (
                             <div className="flex items-center gap-2 text-xs">
-                                <span className="text-indigo-400">Current:</span>
-                                <span className="text-indigo-300 font-medium">{initialHospitalName}</span>
-                                <span className="text-indigo-400">→</span>
+                                <span className="text-slate-500">Current:</span>
+                                <span className="text-slate-400 font-medium">{initialHospitalName}</span>
+                                <span className="text-slate-500">→</span>
                                 <span className="text-teal-300 font-medium">{hospitalName.trim()}</span>
                             </div>
                         )}
@@ -106,7 +106,7 @@ export function SystemPreferences({ initialHospitalName }: SystemPreferencesProp
                         <button
                             onClick={handleSaveClick}
                             disabled={saving || !hasChanges}
-                            className="bg-blue-500 hover:bg-blue-400 text-white px-6 py-2 rounded-xl font-bold shadow-lg shadow-blue-500/20 transition-colors flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="bg-blue-500 hover:bg-blue-400 text-white px-6 py-2 rounded-xl font-bold transition-colors flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                             {saving ? 'Saving...' : 'Save Changes'}
@@ -118,9 +118,9 @@ export function SystemPreferences({ initialHospitalName }: SystemPreferencesProp
             {/* FIRST CONFIRMATION MODAL */}
             {confirmStep === 1 && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center">
-                    <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={handleCancel} />
-                    <div className="relative bg-[#1e293b] border border-white/10 rounded-2xl shadow-2xl p-8 max-w-md w-full mx-4 animate-in fade-in zoom-in duration-200">
-                        <button onClick={handleCancel} className="absolute top-4 right-4 text-indigo-300 hover:text-white transition-colors">
+                    <div className="absolute inset-0 bg-black/60" onClick={handleCancel} />
+                    <div className="relative bg-surface-raised border border-line rounded-xl shadow-2xl p-8 max-w-md w-full mx-4 animate-in fade-in zoom-in duration-200">
+                        <button onClick={handleCancel} className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors">
                             <X size={20} />
                         </button>
 
@@ -129,17 +129,17 @@ export function SystemPreferences({ initialHospitalName }: SystemPreferencesProp
                                 <AlertTriangle size={32} className="text-amber-400" />
                             </div>
                             <h3 className="text-xl font-bold text-white mb-2">Confirm Name Change</h3>
-                            <p className="text-indigo-300 text-sm mb-4">
+                            <p className="text-slate-400 text-sm mb-4">
                                 You are about to change the hospital name. This will be reflected across the entire system.
                             </p>
 
                             <div className="bg-white/5 rounded-lg p-4 mb-6 text-left">
                                 <div className="flex items-center gap-2 text-sm mb-2">
-                                    <span className="text-indigo-400">From:</span>
+                                    <span className="text-slate-500">From:</span>
                                     <span className="text-red-300 font-medium line-through">{initialHospitalName}</span>
                                 </div>
                                 <div className="flex items-center gap-2 text-sm">
-                                    <span className="text-indigo-400">To:</span>
+                                    <span className="text-slate-500">To:</span>
                                     <span className="text-emerald-300 font-bold">{hospitalName.trim()}</span>
                                 </div>
                             </div>
@@ -147,13 +147,13 @@ export function SystemPreferences({ initialHospitalName }: SystemPreferencesProp
                             <div className="flex gap-3 justify-center">
                                 <button
                                     onClick={handleCancel}
-                                    className="px-6 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-indigo-200 hover:text-white font-medium transition-all border border-white/10"
+                                    className="px-6 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white font-medium transition-all border border-line"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     onClick={handleFirstConfirm}
-                                    className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-bold shadow-lg shadow-amber-500/20 transition-all"
+                                    className="px-6 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-white font-bold transition-all"
                                 >
                                     Yes, Continue
                                 </button>
@@ -166,9 +166,9 @@ export function SystemPreferences({ initialHospitalName }: SystemPreferencesProp
             {/* SECOND (FINAL) CONFIRMATION MODAL */}
             {confirmStep === 2 && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center">
-                    <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={handleCancel} />
-                    <div className="relative bg-[#1e293b] border border-red-500/20 rounded-2xl shadow-2xl p-8 max-w-md w-full mx-4 animate-in fade-in zoom-in duration-200">
-                        <button onClick={handleCancel} className="absolute top-4 right-4 text-indigo-300 hover:text-white transition-colors">
+                    <div className="absolute inset-0 bg-black/60" onClick={handleCancel} />
+                    <div className="relative bg-surface-raised border border-red-500/20 rounded-xl shadow-2xl p-8 max-w-md w-full mx-4 animate-in fade-in zoom-in duration-200">
+                        <button onClick={handleCancel} className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors">
                             <X size={20} />
                         </button>
 
@@ -177,7 +177,7 @@ export function SystemPreferences({ initialHospitalName }: SystemPreferencesProp
                                 <ShieldAlert size={32} className="text-red-400" />
                             </div>
                             <h3 className="text-xl font-bold text-white mb-2">Final Confirmation</h3>
-                            <p className="text-indigo-300 text-sm mb-2">
+                            <p className="text-slate-400 text-sm mb-2">
                                 Are you <span className="text-white font-bold">absolutely sure</span> you want to rename the hospital?
                             </p>
                             <p className="text-red-300/80 text-xs mb-4">
@@ -185,20 +185,20 @@ export function SystemPreferences({ initialHospitalName }: SystemPreferencesProp
                             </p>
 
                             <div className="bg-red-500/5 border border-red-500/10 rounded-lg p-4 mb-6">
-                                <p className="text-sm text-indigo-300">New hospital name:</p>
+                                <p className="text-sm text-slate-400">New hospital name:</p>
                                 <p className="text-lg font-bold text-white mt-1">{hospitalName.trim()}</p>
                             </div>
 
                             <div className="flex gap-3 justify-center">
                                 <button
                                     onClick={handleCancel}
-                                    className="px-6 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-indigo-200 hover:text-white font-medium transition-all border border-white/10"
+                                    className="px-6 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white font-medium transition-all border border-line"
                                 >
                                     Go Back
                                 </button>
                                 <button
                                     onClick={handleSecondConfirm}
-                                    className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold shadow-lg shadow-red-500/20 transition-all"
+                                    className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold transition-all"
                                 >
                                     Confirm & Save
                                 </button>

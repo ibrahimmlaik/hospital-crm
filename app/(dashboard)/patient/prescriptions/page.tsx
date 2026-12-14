@@ -66,10 +66,10 @@ export default function MyPrescriptions() {
         return (
             <div className="space-y-8">
                 <div>
-                    <h1 className="text-3xl font-bold text-white">My Prescriptions</h1>
-                    <p className="text-indigo-200">History of medications and doctor notes</p>
+                    <h1 className="text-2xl font-semibold text-white">My Prescriptions</h1>
+                    <p className="text-slate-400">History of medications and doctor notes</p>
                 </div>
-                <div className="text-center text-indigo-300">Loading...</div>
+                <div className="text-center text-slate-400">Loading...</div>
             </div>
         );
     }
@@ -77,13 +77,13 @@ export default function MyPrescriptions() {
     return (
         <div className="space-y-8">
             <div>
-                <h1 className="text-3xl font-bold text-white">My Prescriptions</h1>
-                <p className="text-indigo-200">History of medications and doctor notes</p>
+                <h1 className="text-2xl font-semibold text-white">My Prescriptions</h1>
+                <p className="text-slate-400">History of medications and doctor notes</p>
             </div>
 
             <div className="space-y-4">
                 {prescriptions.length === 0 ? (
-                    <div className="text-center text-indigo-300 py-8">
+                    <div className="text-center text-slate-400 py-8">
                         No prescriptions found
                     </div>
                 ) : (
@@ -98,7 +98,7 @@ export default function MyPrescriptions() {
                         return (
                             <GlassCard key={rx.id} className="flex flex-col md:flex-row gap-6 md:items-center justify-between group">
                                 <div className="flex items-start gap-4">
-                                    <div className="p-4 bg-white/5 rounded-xl text-indigo-300 group-hover:bg-teal-500/20 group-hover:text-teal-300 transition-colors">
+                                    <div className="p-4 bg-white/5 rounded-xl text-slate-400 group-hover:bg-teal-500/20 group-hover:text-teal-300 transition-colors">
                                         <Pill size={24} />
                                     </div>
                                     <div>
@@ -106,12 +106,12 @@ export default function MyPrescriptions() {
                                             <h3 className="text-lg font-bold text-white">{date}</h3>
                                             <span className={`px-2 py-0.5 rounded text-[10px] uppercase font-bold border ${rx.status === 'PENDING'
                                                     ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
-                                                    : 'bg-white/5 text-slate-400 border-white/10'
+                                                    : 'bg-white/5 text-slate-400 border-line'
                                                 }`}>
                                                 {rx.status}
                                             </span>
                                         </div>
-                                        <p className="text-indigo-200 text-sm mb-2">
+                                        <p className="text-slate-400 text-sm mb-2">
                                             Prescribed by Dr. {rx.doctor.user.name}
                                         </p>
                                         <div className="flex flex-wrap gap-2">
@@ -126,7 +126,7 @@ export default function MyPrescriptions() {
 
                                 <button
                                     onClick={() => handleDownloadPDF(rx.id)}
-                                    className="flex items-center gap-2 px-4 py-2 rounded-lg border border-white/10 hover:bg-white/5 text-indigo-300 hover:text-white transition-colors text-sm font-medium"
+                                    className="flex items-center gap-2 px-4 py-2 rounded-lg border border-line hover:bg-white/5 text-slate-400 hover:text-white transition-colors text-sm font-medium"
                                 >
                                     <Download size={16} /> Download PDF
                                 </button>

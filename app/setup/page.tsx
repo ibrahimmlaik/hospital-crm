@@ -30,16 +30,16 @@ export default function SetupPage() {
             >
                 <GlassCard className="p-8">
                     <div className="text-center mb-8">
-                        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-teal-500 to-purple-600 mb-4">
+                        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-accent hover:bg-accent-hover mb-4">
                             <Shield className="text-white" size={32} />
                         </div>
-                        <h1 className="text-3xl font-bold text-white mb-2">Hospital CRM Setup</h1>
-                        <p className="text-indigo-300">Create your administrator account to get started</p>
+                        <h1 className="text-2xl font-semibold text-white mb-2">Hospital CRM Setup</h1>
+                        <p className="text-slate-400">Create your administrator account to get started</p>
                     </div>
 
                     <form action={formAction} className="space-y-5">
                         <div>
-                            <label className="text-sm font-medium text-indigo-300 mb-2 flex items-center gap-2">
+                            <label className="text-sm font-medium text-slate-400 mb-2 flex items-center gap-2">
                                 <User size={16} />
                                 Full Name
                             </label>
@@ -48,12 +48,12 @@ export default function SetupPage() {
                                 name="name"
                                 required
                                 placeholder="Dr. John Smith"
-                                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-indigo-400/50 focus:outline-none focus:border-teal-500/50 focus:ring-2 focus:ring-teal-500/20 transition-all"
+                                className="w-full bg-white/5 border border-line rounded-lg px-4 py-3 text-white placeholder:text-slate-500/50 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition-all"
                             />
                         </div>
 
                         <div>
-                            <label className="text-sm font-medium text-indigo-300 mb-2 flex items-center gap-2">
+                            <label className="text-sm font-medium text-slate-400 mb-2 flex items-center gap-2">
                                 <Mail size={16} />
                                 Email Address
                             </label>
@@ -62,12 +62,12 @@ export default function SetupPage() {
                                 name="email"
                                 required
                                 placeholder="admin@hospital.com"
-                                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-indigo-400/50 focus:outline-none focus:border-teal-500/50 focus:ring-2 focus:ring-teal-500/20 transition-all"
+                                className="w-full bg-white/5 border border-line rounded-lg px-4 py-3 text-white placeholder:text-slate-500/50 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition-all"
                             />
                         </div>
 
                         <div>
-                            <label className="text-sm font-medium text-indigo-300 mb-2 flex items-center gap-2">
+                            <label className="text-sm font-medium text-slate-400 mb-2 flex items-center gap-2">
                                 <Lock size={16} />
                                 Password
                             </label>
@@ -77,12 +77,12 @@ export default function SetupPage() {
                                 required
                                 minLength={8}
                                 placeholder="Minimum 8 characters"
-                                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-indigo-400/50 focus:outline-none focus:border-teal-500/50 focus:ring-2 focus:ring-teal-500/20 transition-all"
+                                className="w-full bg-white/5 border border-line rounded-lg px-4 py-3 text-white placeholder:text-slate-500/50 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition-all"
                             />
                         </div>
 
                         <div>
-                            <label className="text-sm font-medium text-indigo-300 mb-2 flex items-center gap-2">
+                            <label className="text-sm font-medium text-slate-400 mb-2 flex items-center gap-2">
                                 <Lock size={16} />
                                 Confirm Password
                             </label>
@@ -92,7 +92,7 @@ export default function SetupPage() {
                                 required
                                 minLength={8}
                                 placeholder="Re-enter your password"
-                                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-indigo-400/50 focus:outline-none focus:border-teal-500/50 focus:ring-2 focus:ring-teal-500/20 transition-all"
+                                className="w-full bg-white/5 border border-line rounded-lg px-4 py-3 text-white placeholder:text-slate-500/50 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition-all"
                             />
                         </div>
 
@@ -111,7 +111,7 @@ export default function SetupPage() {
                         <button
                             type="submit"
                             disabled={isPending || state?.success}
-                            className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-teal-500 to-purple-600 hover:from-teal-400 hover:to-purple-500 text-white rounded-lg font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-teal-500/20"
+                            className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-accent hover:bg-accent-hover text-white rounded-lg font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             <UserPlus size={20} />
                             {isPending ? "Creating Account..." : state?.success ? "Redirecting..." : "Create Admin Account"}

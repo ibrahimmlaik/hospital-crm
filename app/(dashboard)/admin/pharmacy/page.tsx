@@ -17,15 +17,13 @@ export default async function AdminPharmacyPage() {
         <div className="space-y-8">
             <div className="flex justify-between items-center">
                 <div>
-                    <h1 className="text-3xl font-bold text-white">Pharmacy Management</h1>
-                    <p className="text-indigo-200">Manage hospital pharmacies and their products</p>
+                    <h1 className="text-2xl font-semibold text-white">Pharmacy Management</h1>
+                    <p className="text-slate-400">Manage hospital pharmacies and their products</p>
                 </div>
-                <Link href="/admin/pharmacy/create">
-                    <button className="bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-white font-bold py-3 px-6 rounded-lg shadow-lg shadow-rose-500/20 transition-all flex items-center gap-2">
+                <Link href="/admin/pharmacy/create" className="bg-accent hover:bg-accent-hover text-white font-medium py-2 px-4 rounded-lg text-sm transition-all flex items-center gap-2">
                         <Plus size={20} />
                         Create Pharmacy
-                    </button>
-                </Link>
+                    </Link>
             </div>
 
             {/* Stats */}
@@ -36,7 +34,7 @@ export default async function AdminPharmacyPage() {
                             <Pill size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Total Pharmacies</p>
+                            <p className="text-sm text-slate-400">Total Pharmacies</p>
                             <h3 className="text-2xl font-bold text-white">{totalPharmacies}</h3>
                         </div>
                     </div>
@@ -48,7 +46,7 @@ export default async function AdminPharmacyPage() {
                             <MapPin size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Active Pharmacies</p>
+                            <p className="text-sm text-slate-400">Active Pharmacies</p>
                             <h3 className="text-2xl font-bold text-white">{activePharmacies}</h3>
                         </div>
                     </div>
@@ -60,7 +58,7 @@ export default async function AdminPharmacyPage() {
                             <Package size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Total Products</p>
+                            <p className="text-sm text-slate-400">Total Products</p>
                             <h3 className="text-2xl font-bold text-white">{totalProducts}</h3>
                         </div>
                     </div>

@@ -205,13 +205,13 @@ export default function PrescriptionPad() {
         <div className="max-w-6xl mx-auto space-y-8">
             <div className="flex justify-between items-center">
                 <div>
-                    <h1 className="text-3xl font-bold text-white flex items-center gap-3">
+                    <h1 className="text-2xl font-semibold text-white flex items-center gap-3">
                         <div className="p-2 rounded-xl bg-teal-500/20">
                             <FileText className="text-teal-400" size={28} />
                         </div>
                         Digital Prescription Pad
                     </h1>
-                    <p className="text-indigo-200 mt-1">Issue e-prescriptions with medicines & lab orders</p>
+                    <p className="text-slate-400 mt-1">Issue e-prescriptions with medicines & lab orders</p>
                 </div>
             </div>
 
@@ -229,29 +229,29 @@ export default function PrescriptionPad() {
                         <GlassCard>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div className="space-y-1">
-                                    <label className="text-xs text-indigo-300 uppercase font-bold tracking-wider flex items-center gap-1.5">
+                                    <label className="text-xs text-slate-400 uppercase font-bold tracking-wider flex items-center gap-1.5">
                                         <User size={12} /> Select Patient
                                     </label>
                                     <select
                                         value={selectedPatientId}
                                         onChange={(e) => setSelectedPatientId(e.target.value)}
                                         required
-                                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-teal-500/50 transition-colors"
+                                        className="w-full bg-white/5 border border-line rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-accent transition-colors"
                                     >
                                         <option value="">
                                             {loadingPatients ? "Loading patients..." : "Select a patient..."}
                                         </option>
                                         {patients.map(p => (
-                                            <option key={p.id} value={p.id} className="bg-[#0f172a]">
+                                            <option key={p.id} value={p.id} className="bg-surface">
                                                 {p.name} — {p.gender}, {p.age}yrs ({p.phone})
                                             </option>
                                         ))}
                                     </select>
                                 </div>
                                 <div className="space-y-1">
-                                    <label className="text-xs text-indigo-300 uppercase font-bold tracking-wider">Date</label>
+                                    <label className="text-xs text-slate-400 uppercase font-bold tracking-wider">Date</label>
                                     <input
-                                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-indigo-300 focus:outline-none"
+                                        className="w-full bg-white/5 border border-line rounded-lg px-4 py-2.5 text-slate-400 focus:outline-none"
                                         value={new Date().toLocaleDateString("en-PK", { year: "numeric", month: "long", day: "numeric" })}
                                         disabled
                                     />
@@ -263,8 +263,8 @@ export default function PrescriptionPad() {
                                         {selectedPatient.name.charAt(0).toUpperCase()}
                                     </div>
                                     <span className="text-white font-bold">{selectedPatient.name}</span>
-                                    <span className="text-indigo-400">{selectedPatient.gender}, {selectedPatient.age} yrs</span>
-                                    <span className="text-indigo-400">{selectedPatient.phone}</span>
+                                    <span className="text-slate-500">{selectedPatient.gender}, {selectedPatient.age} yrs</span>
+                                    <span className="text-slate-500">{selectedPatient.phone}</span>
                                 </div>
                             )}
                         </GlassCard>
@@ -276,11 +276,11 @@ export default function PrescriptionPad() {
                                     <Pill className="text-emerald-400" size={18} />
                                 </div>
                                 <h3 className="text-lg font-bold text-white">Prescribed Medicines</h3>
-                                <span className="ml-auto text-xs text-indigo-400">{validMedicines.length} medicine(s)</span>
+                                <span className="ml-auto text-xs text-slate-500">{validMedicines.length} medicine(s)</span>
                             </div>
 
                             {/* Column headers */}
-                            <div className="grid grid-cols-12 gap-2 text-[10px] text-indigo-400 font-bold uppercase mb-3 px-1">
+                            <div className="grid grid-cols-12 gap-2 text-[10px] text-slate-500 font-bold uppercase mb-3 px-1">
                                 <div className="col-span-5">Medicine Name</div>
                                 <div className="col-span-2">Dosage</div>
                                 <div className="col-span-2">Frequency</div>
@@ -315,7 +315,7 @@ export default function PrescriptionPad() {
                                     <FlaskConical className="text-violet-400" size={18} />
                                 </div>
                                 <h3 className="text-lg font-bold text-white">Lab Tests / Investigations</h3>
-                                <span className="ml-auto text-xs text-indigo-400">{selectedLabTests.length} test(s) ordered</span>
+                                <span className="ml-auto text-xs text-slate-500">{selectedLabTests.length} test(s) ordered</span>
                             </div>
 
                             {selectedLabTests.length > 0 && (
@@ -331,31 +331,31 @@ export default function PrescriptionPad() {
 
                             <div ref={labDropdownRef} className="relative">
                                 <div className="relative">
-                                    <Search className="absolute left-3 top-2.5 text-indigo-400" size={16} />
+                                    <Search className="absolute left-3 top-2.5 text-slate-500" size={16} />
                                     <input
                                         type="text"
                                         value={labSearchQuery}
                                         onChange={(e) => setLabSearchQuery(e.target.value)}
                                         onFocus={() => setShowLabDropdown(true)}
-                                        className="w-full bg-white/5 border border-white/10 rounded-lg pl-9 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-violet-500/50 transition-colors"
+                                        className="w-full bg-white/5 border border-line rounded-lg pl-9 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-violet-500/50 transition-colors"
                                         placeholder="Search lab tests (CBC, LFT, X-Ray, MRI...)"
                                     />
-                                    <button type="button" onClick={() => setShowLabDropdown(!showLabDropdown)} className="absolute right-2 top-2 p-1 text-indigo-400 hover:text-white transition-colors">
+                                    <button type="button" onClick={() => setShowLabDropdown(!showLabDropdown)} className="absolute right-2 top-2 p-1 text-slate-500 hover:text-white transition-colors">
                                         <ChevronDown size={16} className={`transition-transform ${showLabDropdown ? 'rotate-180' : ''}`} />
                                     </button>
                                 </div>
 
                                 {showLabDropdown && (
-                                    <div className="absolute z-30 w-full mt-1 bg-[#1e293b] border border-white/10 rounded-xl shadow-2xl max-h-60 overflow-y-auto">
+                                    <div className="absolute z-30 w-full mt-1 bg-surface-raised border border-line rounded-xl shadow-2xl max-h-60 overflow-y-auto">
                                         {filteredLabTests.length === 0 ? (
-                                            <div className="p-3 text-center text-indigo-400 text-sm">No tests found</div>
+                                            <div className="p-3 text-center text-slate-500 text-sm">No tests found</div>
                                         ) : (
                                             filteredLabTests.map(test => {
                                                 const isSelected = selectedLabTests.includes(test);
                                                 return (
                                                     <button key={test} type="button" onClick={() => toggleLabTest(test)}
-                                                        className={`w-full text-left px-4 py-2.5 text-sm hover:bg-white/5 transition-colors flex items-center gap-3 border-b border-white/5 last:border-0 ${isSelected ? 'text-violet-300 bg-violet-500/5' : 'text-white'}`}>
-                                                        <div className={`w-4 h-4 rounded border flex-shrink-0 flex items-center justify-center transition-colors ${isSelected ? 'bg-violet-500 border-violet-500' : 'border-white/20'}`}>
+                                                        className={`w-full text-left px-4 py-2.5 text-sm hover:bg-white/5 transition-colors flex items-center gap-3 border-b border-line last:border-0 ${isSelected ? 'text-violet-300 bg-violet-500/5' : 'text-white'}`}>
+                                                        <div className={`w-4 h-4 rounded border flex-shrink-0 flex items-center justify-center transition-colors ${isSelected ? 'bg-violet-500 border-violet-500' : 'border-line'}`}>
                                                             {isSelected && <CheckCircle size={10} className="text-white" />}
                                                         </div>
                                                         {test}
@@ -379,29 +379,29 @@ export default function PrescriptionPad() {
                             <textarea
                                 value={notes}
                                 onChange={(e) => setNotes(e.target.value)}
-                                className="w-full h-40 bg-white/5 border border-white/10 rounded-xl p-3 text-white text-sm focus:outline-none focus:border-teal-500/50 resize-none transition-colors"
+                                className="w-full h-40 bg-white/5 border border-line rounded-xl p-3 text-white text-sm focus:outline-none focus:border-accent resize-none transition-colors"
                                 placeholder="Diagnosis, clinical findings, patient instructions, follow-up advice..."
                             />
-                            <p className="text-[10px] text-indigo-400 mt-2">These notes will appear on the printed prescription</p>
+                            <p className="text-[10px] text-slate-500 mt-2">These notes will appear on the printed prescription</p>
                         </GlassCard>
 
                         <GlassCard className="bg-gradient-to-br from-teal-500/5 to-violet-500/5 border-teal-500/20">
-                            <h3 className="text-sm font-bold text-indigo-200 mb-3">Prescription Summary</h3>
+                            <h3 className="text-sm font-bold text-slate-400 mb-3">Prescription Summary</h3>
                             <div className="space-y-2 text-sm">
                                 <div className="flex justify-between">
-                                    <span className="text-indigo-400">Patient</span>
+                                    <span className="text-slate-500">Patient</span>
                                     <span className="text-white font-bold">{selectedPatient?.name || "—"}</span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span className="text-indigo-400">Medicines</span>
+                                    <span className="text-slate-500">Medicines</span>
                                     <span className="text-white font-bold">{validMedicines.length}</span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span className="text-indigo-400">Lab Tests</span>
+                                    <span className="text-slate-500">Lab Tests</span>
                                     <span className="text-white font-bold">{selectedLabTests.length}</span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span className="text-indigo-400">Notes</span>
+                                    <span className="text-slate-500">Notes</span>
                                     <span className="text-white font-bold">{notes ? "Yes" : "—"}</span>
                                 </div>
                             </div>
@@ -430,7 +430,7 @@ export default function PrescriptionPad() {
                             <button
                                 disabled={isPending || !selectedPatientId || validMedicines.length === 0}
                                 type="submit"
-                                className="bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-white w-full py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-teal-500/20 transition-all disabled:opacity-40"
+                                className="bg-accent hover:bg-accent-hover text-white w-full py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-all disabled:opacity-40"
                             >
                                 {isPending ? "Issuing..." : "Issue Prescription"}
                                 {!isPending && <Save size={18} />}
@@ -484,15 +484,15 @@ function MedicineRow({
                     value={item.name}
                     onChange={e => { updateRow(index, 'name', e.target.value); setShowSuggestions(true); }}
                     onFocus={() => item.name.length >= 2 && setShowSuggestions(true)}
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500/50 transition-colors"
+                    className="w-full bg-white/5 border border-line rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500/50 transition-colors"
                     placeholder="Type medicine name..."
                     required
                 />
                 {showSuggestions && suggestions.length > 0 && (
-                    <div className="absolute z-20 w-full mt-1 bg-[#1e293b] border border-white/10 rounded-lg shadow-2xl max-h-48 overflow-y-auto">
+                    <div className="absolute z-20 w-full mt-1 bg-surface-raised border border-line rounded-lg shadow-2xl max-h-48 overflow-y-auto">
                         {suggestions.map(med => (
                             <button key={med} type="button" onClick={() => { updateRow(index, 'name', med); setShowSuggestions(false); }}
-                                className="w-full text-left px-3 py-2 text-sm text-white hover:bg-teal-500/10 hover:text-teal-300 transition-colors border-b border-white/5 last:border-0">
+                                className="w-full text-left px-3 py-2 text-sm text-white hover:bg-teal-500/10 hover:text-teal-300 transition-colors border-b border-line last:border-0">
                                 {med}
                             </button>
                         ))}
@@ -501,11 +501,11 @@ function MedicineRow({
             </div>
             <div className="col-span-2">
                 <input value={item.dosage} onChange={e => updateRow(index, 'dosage', e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none" placeholder="500mg" />
+                    className="w-full bg-white/5 border border-line rounded-lg px-3 py-2 text-sm text-white focus:outline-none" placeholder="500mg" />
             </div>
             <div className="col-span-2">
                 <select value={item.freq} onChange={e => updateRow(index, 'freq', e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-2 py-2 text-sm text-white focus:outline-none">
+                    className="w-full bg-white/5 border border-line rounded-lg px-2 py-2 text-sm text-white focus:outline-none">
                     <option value="">Select</option>
                     <option value="1-0-0">1-0-0 (Morning)</option>
                     <option value="0-0-1">0-0-1 (Night)</option>
@@ -522,7 +522,7 @@ function MedicineRow({
             </div>
             <div className="col-span-2">
                 <select value={item.duration} onChange={e => updateRow(index, 'duration', e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-2 py-2 text-sm text-white focus:outline-none">
+                    className="w-full bg-white/5 border border-line rounded-lg px-2 py-2 text-sm text-white focus:outline-none">
                     <option value="">Select</option>
                     <option value="1 day">1 day</option>
                     <option value="3 days">3 days</option>
@@ -537,7 +537,7 @@ function MedicineRow({
             </div>
             <div className="col-span-1 text-center">
                 <button type="button" onClick={() => removeRow(index)} disabled={!canRemove}
-                    className="p-1.5 hover:bg-red-500/20 text-indigo-400 hover:text-red-400 rounded-lg transition-colors disabled:opacity-20">
+                    className="p-1.5 hover:bg-red-500/20 text-slate-500 hover:text-red-400 rounded-lg transition-colors disabled:opacity-20">
                     <Trash2 size={14} />
                 </button>
             </div>

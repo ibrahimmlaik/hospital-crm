@@ -43,39 +43,39 @@ export default function Billing() {
         <div className="space-y-8">
             <div className="flex justify-between items-center">
                 <div>
-                    <h1 className="text-3xl font-bold text-white">Billing & Invoices</h1>
-                    <p className="text-indigo-200">Manage patient payments and insurance claims</p>
+                    <h1 className="text-2xl font-semibold text-white">Billing & Invoices</h1>
+                    <p className="text-slate-400">Manage patient payments and insurance claims</p>
                 </div>
-                <button onClick={() => setShowForm(!showForm)} className="bg-teal-500 hover:bg-teal-400 text-white px-4 py-2 rounded-xl font-medium flex items-center gap-2 transition-colors">
+                <button onClick={() => setShowForm(!showForm)} className="bg-accent hover:bg-accent-hover text-white px-4 py-2 rounded-xl font-medium flex items-center gap-2 transition-colors">
                     <Plus size={18} /> New Invoice
                 </button>
             </div>
 
             <div className="flex gap-4">
                 <GlassCard className="flex-1 bg-gradient-to-r from-teal-500/10 to-teal-500/5 border-teal-500/20">
-                    <p className="text-indigo-200 text-sm">Total Revenue</p>
-                    <h3 className="text-3xl font-bold text-white mt-1">PKR {stats.totalRevenue.toLocaleString()}</h3>
+                    <p className="text-slate-400 text-sm">Total Revenue</p>
+                    <h3 className="text-2xl font-semibold text-white mt-1">PKR {stats.totalRevenue.toLocaleString()}</h3>
                 </GlassCard>
                 <GlassCard className="flex-1 bg-gradient-to-r from-red-500/10 to-red-500/5 border-red-500/20">
-                    <p className="text-indigo-200 text-sm">Pending Payments</p>
-                    <h3 className="text-3xl font-bold text-white mt-1">PKR {stats.pending.toLocaleString()}</h3>
+                    <p className="text-slate-400 text-sm">Pending Payments</p>
+                    <h3 className="text-2xl font-semibold text-white mt-1">PKR {stats.pending.toLocaleString()}</h3>
                 </GlassCard>
             </div>
 
             {showForm && (
                 <GlassCard className="border-teal-500/30">
                     <h3 className="text-xl font-bold text-white mb-4">Create New Invoice</h3>
-                    <form action={formAction} className="grid grid-cols-1 md:grid-cols-3 gap-4 border border-white/10 p-4 rounded-xl bg-slate-900/50">
-                        <select name="patientId" required className="bg-white/5 border border-white/10 rounded-lg p-3 text-white focus:border-teal-500 outline-none">
+                    <form action={formAction} className="grid grid-cols-1 md:grid-cols-3 gap-4 border border-line p-4 rounded-xl bg-slate-900/50">
+                        <select name="patientId" required className="bg-white/5 border border-line rounded-lg p-3 text-white focus:border-accent outline-none">
                             <option value="">Select Patient</option>
                             {stats.patients?.map(p => (
                                 <option key={p.id} value={p.id} className="bg-slate-800">{p.name} {p.phone ? `(${p.phone})` : ''}</option>
                             ))}
                         </select>
-                        <input name="amount" type="number" placeholder="Amount (PKR)" required className="bg-white/5 border border-white/10 rounded-lg p-3 text-white focus:border-teal-500 outline-none" />
-                        <input name="services" placeholder="Services (e.g. Consult, X-Ray)" className="bg-white/5 border border-white/10 rounded-lg p-3 text-white focus:border-teal-500 outline-none" />
+                        <input name="amount" type="number" placeholder="Amount (PKR)" required className="bg-white/5 border border-line rounded-lg p-3 text-white focus:border-accent outline-none" />
+                        <input name="services" placeholder="Services (e.g. Consult, X-Ray)" className="bg-white/5 border border-line rounded-lg p-3 text-white focus:border-accent outline-none" />
                         <div className="md:col-span-3 flex justify-end gap-2">
-                            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-indigo-300 hover:text-white">Cancel</button>
+                            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-slate-400 hover:text-white">Cancel</button>
                             <button disabled={isPending} type="submit" className="bg-teal-500 text-white px-6 py-2 rounded-lg font-bold">
                                 {isPending ? "Creating..." : "Generate Invoice"}
                             </button>
@@ -87,7 +87,7 @@ export default function Billing() {
             <GlassCard className="p-0 overflow-hidden">
                 <table className="w-full text-left border-collapse">
                     <thead>
-                        <tr className="bg-white/5 text-indigo-200 text-sm uppercase tracking-wider">
+                        <tr className="bg-white/5 text-slate-400 text-sm uppercase tracking-wider">
                             <th className="p-5 font-medium">Invoice ID</th>
                             <th className="p-5 font-medium">Patient</th>
                             <th className="p-5 font-medium">Date</th>
@@ -96,7 +96,7 @@ export default function Billing() {
                             <th className="p-5 font-medium text-right">Actions</th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/5 text-sm text-slate-300">
+                    <tbody className="divide-y divide-line text-sm text-slate-300">
                         {stats.bills.map((inv) => (
                             <tr key={inv.id} className="hover:bg-white/5 transition-colors">
                                 <td className="p-5 font-mono text-white text-xs">{inv.id.substring(0, 8)}...</td>
@@ -132,7 +132,7 @@ export default function Billing() {
                                                 <CheckCircle size={14} /> Paid
                                             </span>
                                         )}
-                                        <button className="p-2 hover:bg-white/10 text-indigo-300 hover:text-white rounded-lg transition-colors">
+                                        <button className="p-2 hover:bg-white/10 text-slate-400 hover:text-white rounded-lg transition-colors">
                                             <Download size={16} />
                                         </button>
                                     </div>
@@ -140,7 +140,7 @@ export default function Billing() {
                             </tr>
                         ))}
                         {stats.bills.length === 0 && (
-                            <tr><td colSpan={6} className="p-8 text-center text-indigo-300">No invoices found.</td></tr>
+                            <tr><td colSpan={6} className="p-8 text-center text-slate-400">No invoices found.</td></tr>
                         )}
                     </tbody>
                 </table>

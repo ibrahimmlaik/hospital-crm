@@ -17,15 +17,13 @@ export default async function AdminLabsPage() {
         <div className="space-y-8">
             <div className="flex justify-between items-center">
                 <div>
-                    <h1 className="text-3xl font-bold text-white">Lab Management</h1>
-                    <p className="text-indigo-200">Manage hospital laboratories and their tests/services</p>
+                    <h1 className="text-2xl font-semibold text-white">Lab Management</h1>
+                    <p className="text-slate-400">Manage hospital laboratories and their tests/services</p>
                 </div>
-                <Link href="/admin/labs/create">
-                    <button className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-white font-bold py-3 px-6 rounded-lg shadow-lg shadow-cyan-500/20 transition-all flex items-center gap-2">
+                <Link href="/admin/labs/create" className="bg-accent hover:bg-accent-hover text-white font-medium py-2 px-4 rounded-lg text-sm transition-all flex items-center gap-2">
                         <Plus size={20} />
                         Create Lab
-                    </button>
-                </Link>
+                    </Link>
             </div>
 
             {/* Stats */}
@@ -36,7 +34,7 @@ export default async function AdminLabsPage() {
                             <TestTube2 size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Total Labs</p>
+                            <p className="text-sm text-slate-400">Total Labs</p>
                             <h3 className="text-2xl font-bold text-white">{totalLabs}</h3>
                         </div>
                     </div>
@@ -48,7 +46,7 @@ export default async function AdminLabsPage() {
                             <MapPin size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Active Labs</p>
+                            <p className="text-sm text-slate-400">Active Labs</p>
                             <h3 className="text-2xl font-bold text-white">{activeLabs}</h3>
                         </div>
                     </div>
@@ -60,7 +58,7 @@ export default async function AdminLabsPage() {
                             <Package size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Total Tests/Services</p>
+                            <p className="text-sm text-slate-400">Total Tests/Services</p>
                             <h3 className="text-2xl font-bold text-white">{totalProducts}</h3>
                         </div>
                     </div>

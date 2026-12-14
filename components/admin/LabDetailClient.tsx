@@ -102,13 +102,13 @@ export default function LabDetailClient({ lab }: { lab: any }) {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                         {lab.phone && (
                             <div>
-                                <span className="text-indigo-300">Phone: </span>
+                                <span className="text-slate-400">Phone: </span>
                                 <span className="text-white">{lab.phone}</span>
                             </div>
                         )}
                         {lab.email && (
                             <div>
-                                <span className="text-indigo-300">Email: </span>
+                                <span className="text-slate-400">Email: </span>
                                 <span className="text-white">{lab.email}</span>
                             </div>
                         )}
@@ -122,7 +122,7 @@ export default function LabDetailClient({ lab }: { lab: any }) {
                     <h3 className="text-xl font-bold text-white">Tests & Services</h3>
                     <button
                         onClick={() => { setShowAddForm(true); setEditingProduct(null); }}
-                        className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-white font-bold py-2 px-4 rounded-lg shadow-lg shadow-cyan-500/20 transition-all flex items-center gap-2 text-sm"
+                        className="bg-accent hover:bg-accent-hover text-white font-medium py-2 px-4 rounded-lg transition-all flex items-center gap-2 text-sm"
                     >
                         <Plus size={16} />
                         Add Test/Service
@@ -140,19 +140,19 @@ export default function LabDetailClient({ lab }: { lab: any }) {
                     <div className="mb-6 p-6 rounded-xl border border-cyan-500/20 bg-cyan-500/5">
                         <div className="flex justify-between items-center mb-4">
                             <h4 className="text-lg font-bold text-white">Add New Test/Service</h4>
-                            <button onClick={() => setShowAddForm(false)} className="text-indigo-300 hover:text-white">
+                            <button onClick={() => setShowAddForm(false)} className="text-slate-400 hover:text-white">
                                 <X size={20} />
                             </button>
                         </div>
                         <form onSubmit={handleAddProduct} className="space-y-4">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Name *</label>
-                                    <input name="name" required className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white placeholder-indigo-300/50 focus:border-cyan-500/50 outline-none text-sm" placeholder="e.g. Complete Blood Count" />
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Name *</label>
+                                    <input name="name" required className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white placeholder-slate-500 focus:border-cyan-500/50 outline-none text-sm" placeholder="e.g. Complete Blood Count" />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Category</label>
-                                    <select name="category" className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:border-cyan-500/50 outline-none text-sm">
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Category</label>
+                                    <select name="category" className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white focus:border-cyan-500/50 outline-none text-sm">
                                         <option value="" className="bg-slate-800">Select category</option>
                                         {LAB_CATEGORIES.map(cat => (
                                             <option key={cat} value={cat} className="bg-slate-800">{formatCategory(cat)}</option>
@@ -161,21 +161,21 @@ export default function LabDetailClient({ lab }: { lab: any }) {
                                 </div>
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-indigo-200 mb-1">Description</label>
-                                <textarea name="description" rows={2} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white placeholder-indigo-300/50 focus:border-cyan-500/50 outline-none text-sm resize-none" placeholder="Test description..." />
+                                <label className="block text-sm font-medium text-slate-400 mb-1">Description</label>
+                                <textarea name="description" rows={2} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white placeholder-slate-500 focus:border-cyan-500/50 outline-none text-sm resize-none" placeholder="Test description..." />
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Price *</label>
-                                    <input name="price" type="number" step="0.01" min="0" required className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white placeholder-indigo-300/50 focus:border-cyan-500/50 outline-none text-sm" placeholder="0.00" />
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Price *</label>
+                                    <input name="price" type="number" step="0.01" min="0" required className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white placeholder-slate-500 focus:border-cyan-500/50 outline-none text-sm" placeholder="0.00" />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Turnaround Time</label>
-                                    <input name="turnaroundTime" className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white placeholder-indigo-300/50 focus:border-cyan-500/50 outline-none text-sm" placeholder="e.g. 24 hours" />
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Turnaround Time</label>
+                                    <input name="turnaroundTime" className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white placeholder-slate-500 focus:border-cyan-500/50 outline-none text-sm" placeholder="e.g. 24 hours" />
                                 </div>
                             </div>
                             <div className="flex gap-3">
-                                <button type="submit" disabled={loading} className="bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-bold py-2 px-6 rounded-lg text-sm disabled:opacity-50">
+                                <button type="submit" disabled={loading} className="bg-accent hover:bg-accent-hover text-white font-bold py-2 px-6 rounded-lg text-sm disabled:opacity-50">
                                     {loading ? "Adding..." : "Add Test/Service"}
                                 </button>
                                 <button type="button" onClick={() => setShowAddForm(false)} className="px-6 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white text-sm transition-all">
@@ -191,19 +191,19 @@ export default function LabDetailClient({ lab }: { lab: any }) {
                     <div className="mb-6 p-6 rounded-xl border border-amber-500/20 bg-amber-500/5">
                         <div className="flex justify-between items-center mb-4">
                             <h4 className="text-lg font-bold text-white">Edit: {editingProduct.name}</h4>
-                            <button onClick={() => setEditingProduct(null)} className="text-indigo-300 hover:text-white">
+                            <button onClick={() => setEditingProduct(null)} className="text-slate-400 hover:text-white">
                                 <X size={20} />
                             </button>
                         </div>
                         <form onSubmit={handleUpdateProduct} className="space-y-4">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Name *</label>
-                                    <input name="name" defaultValue={editingProduct.name} required className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:border-amber-500/50 outline-none text-sm" />
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Name *</label>
+                                    <input name="name" defaultValue={editingProduct.name} required className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white focus:border-amber-500/50 outline-none text-sm" />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Category</label>
-                                    <select name="category" defaultValue={editingProduct.category || ""} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:border-amber-500/50 outline-none text-sm">
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Category</label>
+                                    <select name="category" defaultValue={editingProduct.category || ""} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white focus:border-amber-500/50 outline-none text-sm">
                                         <option value="" className="bg-slate-800">Select category</option>
                                         {LAB_CATEGORIES.map(cat => (
                                             <option key={cat} value={cat} className="bg-slate-800">{formatCategory(cat)}</option>
@@ -212,28 +212,28 @@ export default function LabDetailClient({ lab }: { lab: any }) {
                                 </div>
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-indigo-200 mb-1">Description</label>
-                                <textarea name="description" defaultValue={editingProduct.description || ""} rows={2} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:border-amber-500/50 outline-none text-sm resize-none" />
+                                <label className="block text-sm font-medium text-slate-400 mb-1">Description</label>
+                                <textarea name="description" defaultValue={editingProduct.description || ""} rows={2} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white focus:border-amber-500/50 outline-none text-sm resize-none" />
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Price *</label>
-                                    <input name="price" type="number" step="0.01" min="0" defaultValue={editingProduct.price} required className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:border-amber-500/50 outline-none text-sm" />
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Price *</label>
+                                    <input name="price" type="number" step="0.01" min="0" defaultValue={editingProduct.price} required className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white focus:border-amber-500/50 outline-none text-sm" />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Turnaround Time</label>
-                                    <input name="turnaroundTime" defaultValue={editingProduct.turnaroundTime || ""} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:border-amber-500/50 outline-none text-sm" />
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Turnaround Time</label>
+                                    <input name="turnaroundTime" defaultValue={editingProduct.turnaroundTime || ""} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white focus:border-amber-500/50 outline-none text-sm" />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Status</label>
-                                    <select name="isActive" defaultValue={editingProduct.isActive ? "true" : "false"} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:border-amber-500/50 outline-none text-sm">
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Status</label>
+                                    <select name="isActive" defaultValue={editingProduct.isActive ? "true" : "false"} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white focus:border-amber-500/50 outline-none text-sm">
                                         <option value="true" className="bg-slate-800">Active</option>
                                         <option value="false" className="bg-slate-800">Inactive</option>
                                     </select>
                                 </div>
                             </div>
                             <div className="flex gap-3">
-                                <button type="submit" disabled={loading} className="bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold py-2 px-6 rounded-lg text-sm disabled:opacity-50">
+                                <button type="submit" disabled={loading} className="bg-accent hover:bg-accent-hover text-white font-bold py-2 px-6 rounded-lg text-sm disabled:opacity-50">
                                     {loading ? "Updating..." : "Update Test/Service"}
                                 </button>
                                 <button type="button" onClick={() => setEditingProduct(null)} className="px-6 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white text-sm transition-all">
@@ -246,7 +246,7 @@ export default function LabDetailClient({ lab }: { lab: any }) {
 
                 {/* Product List */}
                 {lab.products.length === 0 ? (
-                    <div className="text-center py-12 text-indigo-300">
+                    <div className="text-center py-12 text-slate-400">
                         <TestTube2 className="mx-auto mb-4 opacity-50" size={48} />
                         <p>No tests or services added yet</p>
                         <p className="text-sm mt-1">Click &quot;Add Test/Service&quot; to get started</p>
@@ -255,23 +255,23 @@ export default function LabDetailClient({ lab }: { lab: any }) {
                     <div className="overflow-x-auto">
                         <table className="w-full">
                             <thead>
-                                <tr className="border-b border-white/10">
-                                    <th className="text-left py-3 px-4 text-sm font-medium text-indigo-300">Name</th>
-                                    <th className="text-left py-3 px-4 text-sm font-medium text-indigo-300">Category</th>
-                                    <th className="text-left py-3 px-4 text-sm font-medium text-indigo-300">Price</th>
-                                    <th className="text-left py-3 px-4 text-sm font-medium text-indigo-300">Turnaround</th>
-                                    <th className="text-left py-3 px-4 text-sm font-medium text-indigo-300">Status</th>
-                                    <th className="text-right py-3 px-4 text-sm font-medium text-indigo-300">Actions</th>
+                                <tr className="border-b border-line">
+                                    <th className="text-left py-3 px-4 text-sm font-medium text-slate-400">Name</th>
+                                    <th className="text-left py-3 px-4 text-sm font-medium text-slate-400">Category</th>
+                                    <th className="text-left py-3 px-4 text-sm font-medium text-slate-400">Price</th>
+                                    <th className="text-left py-3 px-4 text-sm font-medium text-slate-400">Turnaround</th>
+                                    <th className="text-left py-3 px-4 text-sm font-medium text-slate-400">Status</th>
+                                    <th className="text-right py-3 px-4 text-sm font-medium text-slate-400">Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {lab.products.map((product: any) => (
-                                    <tr key={product.id} className="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                    <tr key={product.id} className="border-b border-line hover:bg-white/5 transition-colors">
                                         <td className="py-3 px-4">
                                             <div>
                                                 <p className="text-white font-medium">{product.name}</p>
                                                 {product.description && (
-                                                    <p className="text-xs text-indigo-300 mt-1 line-clamp-1">{product.description}</p>
+                                                    <p className="text-xs text-slate-400 mt-1 line-clamp-1">{product.description}</p>
                                                 )}
                                             </div>
                                         </td>
@@ -282,7 +282,7 @@ export default function LabDetailClient({ lab }: { lab: any }) {
                                                     {formatCategory(product.category)}
                                                 </span>
                                             ) : (
-                                                <span className="text-indigo-400 text-xs">—</span>
+                                                <span className="text-slate-500 text-xs">—</span>
                                             )}
                                         </td>
                                         <td className="py-3 px-4">
@@ -298,7 +298,7 @@ export default function LabDetailClient({ lab }: { lab: any }) {
                                                     {product.turnaroundTime}
                                                 </span>
                                             ) : (
-                                                <span className="text-indigo-400 text-xs">—</span>
+                                                <span className="text-slate-500 text-xs">—</span>
                                             )}
                                         </td>
                                         <td className="py-3 px-4">

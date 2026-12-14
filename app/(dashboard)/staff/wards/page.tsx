@@ -61,8 +61,8 @@ export default function WardsPage() {
     return (
         <div className="space-y-8">
             <div>
-                <h1 className="text-3xl font-bold text-white">Ward Management</h1>
-                <p className="text-indigo-200">Manage bed assignments and patient admissions</p>
+                <h1 className="text-2xl font-semibold text-white">Ward Management</h1>
+                <p className="text-slate-400">Manage bed assignments and patient admissions</p>
             </div>
 
             {/* Stats */}
@@ -74,7 +74,7 @@ export default function WardsPage() {
                                 <BedDouble size={24} />
                             </div>
                             <div>
-                                <p className="text-sm text-indigo-200">Total Beds</p>
+                                <p className="text-sm text-slate-400">Total Beds</p>
                                 <h3 className="text-2xl font-bold text-white">{stats.total}</h3>
                             </div>
                         </div>
@@ -85,7 +85,7 @@ export default function WardsPage() {
                                 <CheckCircle size={24} />
                             </div>
                             <div>
-                                <p className="text-sm text-indigo-200">Available</p>
+                                <p className="text-sm text-slate-400">Available</p>
                                 <h3 className="text-2xl font-bold text-white">{stats.available}</h3>
                             </div>
                         </div>
@@ -96,7 +96,7 @@ export default function WardsPage() {
                                 <AlertTriangle size={24} />
                             </div>
                             <div>
-                                <p className="text-sm text-indigo-200">Occupied</p>
+                                <p className="text-sm text-slate-400">Occupied</p>
                                 <h3 className="text-2xl font-bold text-white">{stats.occupied}</h3>
                             </div>
                         </div>
@@ -130,7 +130,7 @@ export default function WardsPage() {
                                 <p className="font-bold text-white text-sm">{bed.bedNumber}</p>
                                 {bed.patient && (
                                     <>
-                                        <p className="text-xs text-indigo-300 mt-2">{bed.patient.name}</p>
+                                        <p className="text-xs text-slate-400 mt-2">{bed.patient.name}</p>
                                         <button
                                             onClick={(e) => {
                                                 e.stopPropagation();
@@ -150,21 +150,21 @@ export default function WardsPage() {
 
             {/* Assign Bed Modal */}
             {selectedBed && (
-                <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50" onClick={() => setSelectedBed(null)}>
+                <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50" onClick={() => setSelectedBed(null)}>
                     <GlassCard className="max-w-md w-full mx-4" onClick={(e: any) => e.stopPropagation()}>
                         <h3 className="text-xl font-bold text-white mb-4">Assign Bed {selectedBed.bedNumber}</h3>
                         <form action={assignAction} className="space-y-4">
                             <input type="hidden" name="bedId" value={selectedBed.id} />
                             <div>
-                                <label className="text-sm font-medium text-indigo-300 mb-2 block">Select Patient</label>
+                                <label className="text-sm font-medium text-slate-400 mb-2 block">Select Patient</label>
                                 <select
                                     name="patientId"
                                     required
-                                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-teal-500/50"
+                                    className="w-full bg-white/5 border border-line rounded-lg px-4 py-2 text-white focus:outline-none focus:border-accent"
                                 >
                                     <option value="">Choose patient...</option>
                                     {patients.map(patient => (
-                                        <option key={patient.id} value={patient.id} className="bg-[#0f172a]">
+                                        <option key={patient.id} value={patient.id} className="bg-surface">
                                             {patient.name} - {patient.phone}
                                         </option>
                                     ))}
@@ -186,7 +186,7 @@ export default function WardsPage() {
                                 <button
                                     type="submit"
                                     disabled={assignPending}
-                                    className="flex-1 px-4 py-2 bg-teal-500 hover:bg-teal-400 text-white rounded-lg font-bold transition-colors disabled:opacity-50"
+                                    className="flex-1 px-4 py-2 bg-accent hover:bg-accent-hover text-white rounded-lg font-bold transition-colors disabled:opacity-50"
                                 >
                                     {assignPending ? "Assigning..." : "Assign Bed"}
                                 </button>

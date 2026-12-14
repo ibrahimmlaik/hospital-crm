@@ -32,7 +32,7 @@ export default function AttendanceTableClient({ attendance }: { attendance: any[
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
-                            <tr className="bg-white/5 text-indigo-200 text-sm uppercase tracking-wider">
+                            <tr className="bg-white/5 text-slate-400 text-sm uppercase tracking-wider">
                                 <th className="p-5 font-medium">Employee</th>
                                 <th className="p-5 font-medium">Role</th>
                                 <th className="p-5 font-medium">Date</th>
@@ -42,10 +42,10 @@ export default function AttendanceTableClient({ attendance }: { attendance: any[
                                 <th className="p-5 font-medium">Status</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-white/5">
+                        <tbody className="divide-y divide-line">
                             {filteredData.length === 0 ? (
                                 <tr>
-                                    <td colSpan={7} className="p-12 text-center text-indigo-300">
+                                    <td colSpan={7} className="p-12 text-center text-slate-400">
                                         No attendance records match your filters
                                     </td>
                                 </tr>
@@ -54,7 +54,7 @@ export default function AttendanceTableClient({ attendance }: { attendance: any[
                                     <tr key={record.id} className="hover:bg-white/5 transition-colors text-slate-300">
                                         <td className="p-5 font-medium text-white">{record.user.name}</td>
                                         <td className="p-5">
-                                            <span className="px-2 py-1 bg-indigo-500/20 text-indigo-300 rounded text-xs font-medium">
+                                            <span className="px-2 py-1 bg-indigo-500/20 text-slate-400 rounded text-xs font-medium">
                                                 {record.user.role}
                                             </span>
                                         </td>

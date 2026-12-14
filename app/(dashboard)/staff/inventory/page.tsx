@@ -49,12 +49,12 @@ export default function InventoryPage() {
         <div className="space-y-8">
             <div className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-3xl font-bold text-white">Inventory Management</h1>
-                    <p className="text-indigo-200">Track medicines, equipment, and supplies</p>
+                    <h1 className="text-2xl font-semibold text-white">Inventory Management</h1>
+                    <p className="text-slate-400">Track medicines, equipment, and supplies</p>
                 </div>
                 <button
                     onClick={() => setShowAddForm(!showAddForm)}
-                    className="flex items-center gap-2 px-4 py-2 bg-teal-500 hover:bg-teal-400 text-white rounded-lg font-bold transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 bg-accent hover:bg-accent-hover text-white rounded-lg font-bold transition-colors"
                 >
                     <Plus size={18} />
                     Add Item
@@ -69,7 +69,7 @@ export default function InventoryPage() {
                             <Package size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Total Items</p>
+                            <p className="text-sm text-slate-400">Total Items</p>
                             <h3 className="text-2xl font-bold text-white">{stats.total}</h3>
                         </div>
                     </div>
@@ -80,7 +80,7 @@ export default function InventoryPage() {
                             <AlertTriangle size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Low Stock</p>
+                            <p className="text-sm text-slate-400">Low Stock</p>
                             <h3 className="text-2xl font-bold text-white">{stats.lowStock}</h3>
                         </div>
                     </div>
@@ -91,7 +91,7 @@ export default function InventoryPage() {
                             <Package size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Medicines</p>
+                            <p className="text-sm text-slate-400">Medicines</p>
                             <h3 className="text-2xl font-bold text-white">{stats.medicines}</h3>
                         </div>
                     </div>
@@ -102,7 +102,7 @@ export default function InventoryPage() {
                             <Package size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Equipment</p>
+                            <p className="text-sm text-slate-400">Equipment</p>
                             <h3 className="text-2xl font-bold text-white">{stats.equipment}</h3>
                         </div>
                     </div>
@@ -136,58 +136,58 @@ export default function InventoryPage() {
                     <form action={addAction} className="space-y-4">
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <label className="text-sm font-medium text-indigo-300 mb-2 block">Item Name</label>
+                                <label className="text-sm font-medium text-slate-400 mb-2 block">Item Name</label>
                                 <input
                                     type="text"
                                     name="itemName"
                                     placeholder="e.g., Paracetamol 500mg"
                                     required
-                                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-teal-500/50"
+                                    className="w-full bg-white/5 border border-line rounded-lg px-4 py-2 text-white focus:outline-none focus:border-accent"
                                 />
                             </div>
                             <div>
-                                <label className="text-sm font-medium text-indigo-300 mb-2 block">Category</label>
+                                <label className="text-sm font-medium text-slate-400 mb-2 block">Category</label>
                                 <select
                                     name="category"
                                     required
-                                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-teal-500/50"
+                                    className="w-full bg-white/5 border border-line rounded-lg px-4 py-2 text-white focus:outline-none focus:border-accent"
                                 >
                                     <option value="">Select...</option>
-                                    <option value="MEDICINE" className="bg-[#0f172a]">Medicine</option>
-                                    <option value="EQUIPMENT" className="bg-[#0f172a]">Equipment</option>
-                                    <option value="SUPPLIES" className="bg-[#0f172a]">Supplies</option>
+                                    <option value="MEDICINE" className="bg-surface">Medicine</option>
+                                    <option value="EQUIPMENT" className="bg-surface">Equipment</option>
+                                    <option value="SUPPLIES" className="bg-surface">Supplies</option>
                                 </select>
                             </div>
                         </div>
                         <div className="grid grid-cols-3 gap-4">
                             <div>
-                                <label className="text-sm font-medium text-indigo-300 mb-2 block">Quantity</label>
+                                <label className="text-sm font-medium text-slate-400 mb-2 block">Quantity</label>
                                 <input
                                     type="number"
                                     name="quantity"
                                     placeholder="100"
                                     required
-                                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-teal-500/50"
+                                    className="w-full bg-white/5 border border-line rounded-lg px-4 py-2 text-white focus:outline-none focus:border-accent"
                                 />
                             </div>
                             <div>
-                                <label className="text-sm font-medium text-indigo-300 mb-2 block">Unit</label>
+                                <label className="text-sm font-medium text-slate-400 mb-2 block">Unit</label>
                                 <input
                                     type="text"
                                     name="unit"
                                     placeholder="tablets"
                                     required
-                                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-teal-500/50"
+                                    className="w-full bg-white/5 border border-line rounded-lg px-4 py-2 text-white focus:outline-none focus:border-accent"
                                 />
                             </div>
                             <div>
-                                <label className="text-sm font-medium text-indigo-300 mb-2 block">Reorder Level</label>
+                                <label className="text-sm font-medium text-slate-400 mb-2 block">Reorder Level</label>
                                 <input
                                     type="number"
                                     name="reorderLevel"
                                     placeholder="20"
                                     required
-                                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-teal-500/50"
+                                    className="w-full bg-white/5 border border-line rounded-lg px-4 py-2 text-white focus:outline-none focus:border-accent"
                                 />
                             </div>
                         </div>
@@ -207,7 +207,7 @@ export default function InventoryPage() {
                             <button
                                 type="submit"
                                 disabled={addPending}
-                                className="flex-1 px-4 py-2 bg-teal-500 hover:bg-teal-400 text-white rounded-lg font-bold transition-colors disabled:opacity-50"
+                                className="flex-1 px-4 py-2 bg-accent hover:bg-accent-hover text-white rounded-lg font-bold transition-colors disabled:opacity-50"
                             >
                                 {addPending ? "Adding..." : "Add Item"}
                             </button>
@@ -220,20 +220,20 @@ export default function InventoryPage() {
             <GlassCard>
                 <h2 className="text-xl font-bold text-white mb-4">All Items</h2>
                 {loading ? (
-                    <div className="text-center py-8 text-indigo-300">Loading...</div>
+                    <div className="text-center py-8 text-slate-400">Loading...</div>
                 ) : inventory.length === 0 ? (
-                    <div className="text-center py-8 text-indigo-300">No items in inventory</div>
+                    <div className="text-center py-8 text-slate-400">No items in inventory</div>
                 ) : (
                     <div className="overflow-x-auto">
                         <table className="w-full">
                             <thead>
-                                <tr className="border-b border-white/10">
-                                    <th className="text-left py-3 px-4 text-sm font-bold text-indigo-300">Item Name</th>
-                                    <th className="text-left py-3 px-4 text-sm font-bold text-indigo-300">Category</th>
-                                    <th className="text-left py-3 px-4 text-sm font-bold text-indigo-300">Quantity</th>
-                                    <th className="text-left py-3 px-4 text-sm font-bold text-indigo-300">Reorder Level</th>
-                                    <th className="text-left py-3 px-4 text-sm font-bold text-indigo-300">Status</th>
-                                    <th className="text-left py-3 px-4 text-sm font-bold text-indigo-300">Actions</th>
+                                <tr className="border-b border-line">
+                                    <th className="text-left py-3 px-4 text-sm font-bold text-slate-400">Item Name</th>
+                                    <th className="text-left py-3 px-4 text-sm font-bold text-slate-400">Category</th>
+                                    <th className="text-left py-3 px-4 text-sm font-bold text-slate-400">Quantity</th>
+                                    <th className="text-left py-3 px-4 text-sm font-bold text-slate-400">Reorder Level</th>
+                                    <th className="text-left py-3 px-4 text-sm font-bold text-slate-400">Status</th>
+                                    <th className="text-left py-3 px-4 text-sm font-bold text-slate-400">Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -243,7 +243,7 @@ export default function InventoryPage() {
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
                                         transition={{ delay: index * 0.02 }}
-                                        className="border-b border-white/5 hover:bg-white/5"
+                                        className="border-b border-line hover:bg-white/5"
                                     >
                                         <td className="py-3 px-4 text-white font-medium">{item.itemName}</td>
                                         <td className="py-3 px-4">
@@ -257,7 +257,7 @@ export default function InventoryPage() {
                                         <td className="py-3 px-4 text-white">
                                             {item.quantity} {item.unit}
                                         </td>
-                                        <td className="py-3 px-4 text-indigo-300">{item.reorderLevel}</td>
+                                        <td className="py-3 px-4 text-slate-400">{item.reorderLevel}</td>
                                         <td className="py-3 px-4">
                                             {item.quantity <= item.reorderLevel ? (
                                                 <span className="flex items-center gap-1 text-red-300 text-sm">
@@ -271,7 +271,7 @@ export default function InventoryPage() {
                                         <td className="py-3 px-4">
                                             <button
                                                 onClick={() => setEditingItem(item)}
-                                                className="flex items-center gap-1 px-3 py-1 bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 rounded text-sm font-medium transition-colors"
+                                                className="flex items-center gap-1 px-3 py-1 bg-accent/15 hover:bg-accent/25 text-blue-300 rounded text-sm font-medium transition-colors"
                                             >
                                                 <Edit size={14} />
                                                 Update
@@ -287,21 +287,21 @@ export default function InventoryPage() {
 
             {/* Update Stock Modal */}
             {editingItem && (
-                <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50" onClick={() => setEditingItem(null)}>
+                <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50" onClick={() => setEditingItem(null)}>
                     <GlassCard className="max-w-md w-full mx-4" onClick={(e: any) => e.stopPropagation()}>
                         <h3 className="text-xl font-bold text-white mb-4">Update Stock: {editingItem.itemName}</h3>
                         <form action={updateAction} className="space-y-4">
                             <input type="hidden" name="itemId" value={editingItem.id} />
                             <div>
-                                <label className="text-sm font-medium text-indigo-300 mb-2 block">New Quantity</label>
+                                <label className="text-sm font-medium text-slate-400 mb-2 block">New Quantity</label>
                                 <input
                                     type="number"
                                     name="quantity"
                                     defaultValue={editingItem.quantity}
                                     required
-                                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-teal-500/50"
+                                    className="w-full bg-white/5 border border-line rounded-lg px-4 py-2 text-white focus:outline-none focus:border-accent"
                                 />
-                                <p className="text-xs text-indigo-400 mt-1">Current: {editingItem.quantity} {editingItem.unit}</p>
+                                <p className="text-xs text-slate-500 mt-1">Current: {editingItem.quantity} {editingItem.unit}</p>
                             </div>
                             {updateState?.error && (
                                 <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-200 rounded-lg text-sm">
@@ -319,7 +319,7 @@ export default function InventoryPage() {
                                 <button
                                     type="submit"
                                     disabled={updatePending}
-                                    className="flex-1 px-4 py-2 bg-teal-500 hover:bg-teal-400 text-white rounded-lg font-bold transition-colors disabled:opacity-50"
+                                    className="flex-1 px-4 py-2 bg-accent hover:bg-accent-hover text-white rounded-lg font-bold transition-colors disabled:opacity-50"
                                 >
                                     {updatePending ? "Updating..." : "Update Stock"}
                                 </button>

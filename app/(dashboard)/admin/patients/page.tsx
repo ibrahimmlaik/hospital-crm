@@ -56,8 +56,8 @@ export default async function AdminPatientsPage() {
         <div className="space-y-6 sm:space-y-8">
             {/* Header */}
             <div>
-                <h1 className="text-2xl sm:text-3xl font-bold text-white">Registered Patients</h1>
-                <p className="text-indigo-200 text-sm sm:text-base">Complete list of all patients in the system</p>
+                <h1 className="text-2xl sm:text-2xl font-semibold text-white">Registered Patients</h1>
+                <p className="text-slate-400 text-sm sm:text-base">Complete list of all patients in the system</p>
             </div>
 
             {/* Stats */}
@@ -68,7 +68,7 @@ export default async function AdminPatientsPage() {
                             <Users size={20} />
                         </div>
                         <div>
-                            <p className="text-xs text-indigo-300">Total Patients</p>
+                            <p className="text-xs text-slate-400">Total Patients</p>
                             <h3 className="text-xl font-bold text-white">{totalPatients}</h3>
                         </div>
                     </div>
@@ -80,7 +80,7 @@ export default async function AdminPatientsPage() {
                             <UserPlus size={20} />
                         </div>
                         <div>
-                            <p className="text-xs text-indigo-300">Active</p>
+                            <p className="text-xs text-slate-400">Active</p>
                             <h3 className="text-xl font-bold text-white">{activePatients}</h3>
                         </div>
                     </div>
@@ -92,7 +92,7 @@ export default async function AdminPatientsPage() {
                             <Users size={20} />
                         </div>
                         <div>
-                            <p className="text-xs text-indigo-300">Male</p>
+                            <p className="text-xs text-slate-400">Male</p>
                             <h3 className="text-xl font-bold text-white">{maleCount}</h3>
                         </div>
                     </div>
@@ -104,7 +104,7 @@ export default async function AdminPatientsPage() {
                             <Users size={20} />
                         </div>
                         <div>
-                            <p className="text-xs text-indigo-300">Female</p>
+                            <p className="text-xs text-slate-400">Female</p>
                             <h3 className="text-xl font-bold text-white">{femaleCount}</h3>
                         </div>
                     </div>
@@ -116,7 +116,7 @@ export default async function AdminPatientsPage() {
                             <Calendar size={20} />
                         </div>
                         <div>
-                            <p className="text-xs text-indigo-300">Total Appointments</p>
+                            <p className="text-xs text-slate-400">Total Appointments</p>
                             <h3 className="text-xl font-bold text-white">{totalAppointments}</h3>
                         </div>
                     </div>

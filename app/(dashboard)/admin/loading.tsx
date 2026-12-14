@@ -8,16 +8,16 @@ export default function Loading() {
                 </div>
                 <div className="h-10 w-28 bg-white/10 rounded-xl" />
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 overflow-hidden">
+            <div className="rounded-xl border border-line bg-white/5 overflow-hidden">
                 {/* Table header */}
-                <div className="flex gap-4 px-6 py-4 border-b border-white/10">
+                <div className="flex gap-4 px-6 py-4 border-b border-line">
                     {[...Array(5)].map((_, i) => (
                         <div key={i} className="h-3 flex-1 bg-white/10 rounded" />
                     ))}
                 </div>
                 {/* Table rows */}
                 {[...Array(8)].map((_, i) => (
-                    <div key={i} className="flex gap-4 px-6 py-4 border-b border-white/5">
+                    <div key={i} className="flex gap-4 px-6 py-4 border-b border-line">
                         <div className="h-4 w-8 bg-white/5 rounded" />
                         <div className="h-4 flex-1 bg-white/5 rounded" />
                         <div className="h-4 flex-1 bg-white/5 rounded" />

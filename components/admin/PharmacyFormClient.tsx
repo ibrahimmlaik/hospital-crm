@@ -80,66 +80,66 @@ export default function PharmacyFormClient({ pharmacy }: PharmacyFormProps) {
             )}
 
             <div>
-                <label className="block text-sm font-medium text-indigo-200 mb-2">Pharmacy Name *</label>
+                <label className="block text-sm font-medium text-slate-400 mb-2">Pharmacy Name *</label>
                 <input
                     name="name"
                     defaultValue={pharmacy?.name || ""}
                     required
-                    className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-indigo-300/50 focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-lg bg-white/5 border border-line text-white placeholder-slate-500 focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 outline-none transition-all"
                     placeholder="e.g. Central Pharmacy"
                 />
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-indigo-200 mb-2">Description</label>
+                <label className="block text-sm font-medium text-slate-400 mb-2">Description</label>
                 <textarea
                     name="description"
                     defaultValue={pharmacy?.description || ""}
                     rows={3}
-                    className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-indigo-300/50 focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 outline-none transition-all resize-none"
+                    className="w-full px-4 py-3 rounded-lg bg-white/5 border border-line text-white placeholder-slate-500 focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 outline-none transition-all resize-none"
                     placeholder="Pharmacy description..."
                 />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label className="block text-sm font-medium text-indigo-200 mb-2">Location</label>
+                    <label className="block text-sm font-medium text-slate-400 mb-2">Location</label>
                     <input
                         name="location"
                         defaultValue={pharmacy?.location || ""}
-                        className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-indigo-300/50 focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-lg bg-white/5 border border-line text-white placeholder-slate-500 focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 outline-none transition-all"
                         placeholder="e.g. Ground Floor, Main Building"
                     />
                 </div>
                 <div>
-                    <label className="block text-sm font-medium text-indigo-200 mb-2">Phone</label>
+                    <label className="block text-sm font-medium text-slate-400 mb-2">Phone</label>
                     <input
                         name="phone"
                         defaultValue={pharmacy?.phone || ""}
-                        className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-indigo-300/50 focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-lg bg-white/5 border border-line text-white placeholder-slate-500 focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 outline-none transition-all"
                         placeholder="e.g. +1 234 567 8900"
                     />
                 </div>
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-indigo-200 mb-2">Email</label>
+                <label className="block text-sm font-medium text-slate-400 mb-2">Email</label>
                 <input
                     name="email"
                     type="email"
                     defaultValue={pharmacy?.email || ""}
-                    className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-indigo-300/50 focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-lg bg-white/5 border border-line text-white placeholder-slate-500 focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 outline-none transition-all"
                     placeholder="e.g. pharmacy@hospital.com"
                 />
             </div>
 
             {isEdit && (
                 <div>
-                    <label className="block text-sm font-medium text-indigo-200 mb-2">Status</label>
+                    <label className="block text-sm font-medium text-slate-400 mb-2">Status</label>
                     <select
                         name="isActive"
                         defaultValue={pharmacy?.isActive ? "true" : "false"}
-                        className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-lg bg-white/5 border border-line text-white focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 outline-none transition-all"
                     >
                         <option value="true" className="bg-slate-800">Active</option>
                         <option value="false" className="bg-slate-800">Inactive</option>
@@ -151,7 +151,7 @@ export default function PharmacyFormClient({ pharmacy }: PharmacyFormProps) {
                 <button
                     type="submit"
                     disabled={loading}
-                    className="bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-white font-bold py-3 px-8 rounded-lg shadow-lg shadow-rose-500/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-accent hover:bg-accent-hover text-white font-bold py-3 px-8 rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     {loading ? "Saving..." : isEdit ? "Update Pharmacy" : "Create Pharmacy"}
                 </button>
@@ -161,7 +161,7 @@ export default function PharmacyFormClient({ pharmacy }: PharmacyFormProps) {
                         type="button"
                         onClick={handleDelete}
                         disabled={loading}
-                        className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold py-3 px-8 rounded-lg shadow-lg shadow-red-500/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold py-3 px-8 rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         Deactivate Pharmacy
                     </button>

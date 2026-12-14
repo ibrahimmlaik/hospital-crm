@@ -110,13 +110,13 @@ export default function PharmacyDetailClient({ pharmacy }: { pharmacy: any }) {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                         {pharmacy.phone && (
                             <div>
-                                <span className="text-indigo-300">Phone: </span>
+                                <span className="text-slate-400">Phone: </span>
                                 <span className="text-white">{pharmacy.phone}</span>
                             </div>
                         )}
                         {pharmacy.email && (
                             <div>
-                                <span className="text-indigo-300">Email: </span>
+                                <span className="text-slate-400">Email: </span>
                                 <span className="text-white">{pharmacy.email}</span>
                             </div>
                         )}
@@ -130,7 +130,7 @@ export default function PharmacyDetailClient({ pharmacy }: { pharmacy: any }) {
                     <h3 className="text-xl font-bold text-white">Products & Medicines</h3>
                     <button
                         onClick={() => { setShowAddForm(true); setEditingProduct(null); }}
-                        className="bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-white font-bold py-2 px-4 rounded-lg shadow-lg shadow-rose-500/20 transition-all flex items-center gap-2 text-sm"
+                        className="bg-accent hover:bg-accent-hover text-white font-medium py-2 px-4 rounded-lg transition-all flex items-center gap-2 text-sm"
                     >
                         <Plus size={16} />
                         Add Product
@@ -148,19 +148,19 @@ export default function PharmacyDetailClient({ pharmacy }: { pharmacy: any }) {
                     <div className="mb-6 p-6 rounded-xl border border-rose-500/20 bg-rose-500/5">
                         <div className="flex justify-between items-center mb-4">
                             <h4 className="text-lg font-bold text-white">Add New Product</h4>
-                            <button onClick={() => setShowAddForm(false)} className="text-indigo-300 hover:text-white">
+                            <button onClick={() => setShowAddForm(false)} className="text-slate-400 hover:text-white">
                                 <X size={20} />
                             </button>
                         </div>
                         <form onSubmit={handleAddProduct} className="space-y-4">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Name *</label>
-                                    <input name="name" required className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white placeholder-indigo-300/50 focus:border-rose-500/50 outline-none text-sm" placeholder="e.g. Paracetamol 500mg" />
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Name *</label>
+                                    <input name="name" required className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white placeholder-slate-500 focus:border-rose-500/50 outline-none text-sm" placeholder="e.g. Paracetamol 500mg" />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Category</label>
-                                    <select name="category" className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:border-rose-500/50 outline-none text-sm">
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Category</label>
+                                    <select name="category" className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white focus:border-rose-500/50 outline-none text-sm">
                                         <option value="" className="bg-slate-800">Select category</option>
                                         {PHARMACY_CATEGORIES.map(cat => (
                                             <option key={cat} value={cat} className="bg-slate-800">{formatCategory(cat)}</option>
@@ -169,31 +169,31 @@ export default function PharmacyDetailClient({ pharmacy }: { pharmacy: any }) {
                                 </div>
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-indigo-200 mb-1">Description</label>
-                                <textarea name="description" rows={2} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white placeholder-indigo-300/50 focus:border-rose-500/50 outline-none text-sm resize-none" placeholder="Product description..." />
+                                <label className="block text-sm font-medium text-slate-400 mb-1">Description</label>
+                                <textarea name="description" rows={2} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white placeholder-slate-500 focus:border-rose-500/50 outline-none text-sm resize-none" placeholder="Product description..." />
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Manufacturer</label>
-                                    <input name="manufacturer" className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white placeholder-indigo-300/50 focus:border-rose-500/50 outline-none text-sm" placeholder="e.g. Pfizer" />
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Manufacturer</label>
+                                    <input name="manufacturer" className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white placeholder-slate-500 focus:border-rose-500/50 outline-none text-sm" placeholder="e.g. Pfizer" />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Price *</label>
-                                    <input name="price" type="number" step="0.01" min="0" required className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white placeholder-indigo-300/50 focus:border-rose-500/50 outline-none text-sm" placeholder="0.00" />
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Price *</label>
+                                    <input name="price" type="number" step="0.01" min="0" required className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white placeholder-slate-500 focus:border-rose-500/50 outline-none text-sm" placeholder="0.00" />
                                 </div>
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Stock Quantity</label>
-                                    <input name="stock" type="number" min="0" defaultValue="0" className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:border-rose-500/50 outline-none text-sm" />
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Stock Quantity</label>
+                                    <input name="stock" type="number" min="0" defaultValue="0" className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white focus:border-rose-500/50 outline-none text-sm" />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Unit</label>
-                                    <input name="unit" className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white placeholder-indigo-300/50 focus:border-rose-500/50 outline-none text-sm" placeholder="e.g. tablets, ml" />
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Unit</label>
+                                    <input name="unit" className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white placeholder-slate-500 focus:border-rose-500/50 outline-none text-sm" placeholder="e.g. tablets, ml" />
                                 </div>
                             </div>
                             <div className="flex gap-3">
-                                <button type="submit" disabled={loading} className="bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold py-2 px-6 rounded-lg text-sm disabled:opacity-50">
+                                <button type="submit" disabled={loading} className="bg-accent hover:bg-accent-hover text-white font-bold py-2 px-6 rounded-lg text-sm disabled:opacity-50">
                                     {loading ? "Adding..." : "Add Product"}
                                 </button>
                                 <button type="button" onClick={() => setShowAddForm(false)} className="px-6 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white text-sm transition-all">
@@ -209,19 +209,19 @@ export default function PharmacyDetailClient({ pharmacy }: { pharmacy: any }) {
                     <div className="mb-6 p-6 rounded-xl border border-amber-500/20 bg-amber-500/5">
                         <div className="flex justify-between items-center mb-4">
                             <h4 className="text-lg font-bold text-white">Edit: {editingProduct.name}</h4>
-                            <button onClick={() => setEditingProduct(null)} className="text-indigo-300 hover:text-white">
+                            <button onClick={() => setEditingProduct(null)} className="text-slate-400 hover:text-white">
                                 <X size={20} />
                             </button>
                         </div>
                         <form onSubmit={handleUpdateProduct} className="space-y-4">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Name *</label>
-                                    <input name="name" defaultValue={editingProduct.name} required className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:border-amber-500/50 outline-none text-sm" />
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Name *</label>
+                                    <input name="name" defaultValue={editingProduct.name} required className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white focus:border-amber-500/50 outline-none text-sm" />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Category</label>
-                                    <select name="category" defaultValue={editingProduct.category || ""} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:border-amber-500/50 outline-none text-sm">
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Category</label>
+                                    <select name="category" defaultValue={editingProduct.category || ""} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white focus:border-amber-500/50 outline-none text-sm">
                                         <option value="" className="bg-slate-800">Select category</option>
                                         {PHARMACY_CATEGORIES.map(cat => (
                                             <option key={cat} value={cat} className="bg-slate-800">{formatCategory(cat)}</option>
@@ -230,38 +230,38 @@ export default function PharmacyDetailClient({ pharmacy }: { pharmacy: any }) {
                                 </div>
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-indigo-200 mb-1">Description</label>
-                                <textarea name="description" defaultValue={editingProduct.description || ""} rows={2} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:border-amber-500/50 outline-none text-sm resize-none" />
+                                <label className="block text-sm font-medium text-slate-400 mb-1">Description</label>
+                                <textarea name="description" defaultValue={editingProduct.description || ""} rows={2} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white focus:border-amber-500/50 outline-none text-sm resize-none" />
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Manufacturer</label>
-                                    <input name="manufacturer" defaultValue={editingProduct.manufacturer || ""} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:border-amber-500/50 outline-none text-sm" />
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Manufacturer</label>
+                                    <input name="manufacturer" defaultValue={editingProduct.manufacturer || ""} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white focus:border-amber-500/50 outline-none text-sm" />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Price *</label>
-                                    <input name="price" type="number" step="0.01" min="0" defaultValue={editingProduct.price} required className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:border-amber-500/50 outline-none text-sm" />
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Price *</label>
+                                    <input name="price" type="number" step="0.01" min="0" defaultValue={editingProduct.price} required className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white focus:border-amber-500/50 outline-none text-sm" />
                                 </div>
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Stock</label>
-                                    <input name="stock" type="number" min="0" defaultValue={editingProduct.stock} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:border-amber-500/50 outline-none text-sm" />
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Stock</label>
+                                    <input name="stock" type="number" min="0" defaultValue={editingProduct.stock} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white focus:border-amber-500/50 outline-none text-sm" />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Unit</label>
-                                    <input name="unit" defaultValue={editingProduct.unit || ""} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:border-amber-500/50 outline-none text-sm" />
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Unit</label>
+                                    <input name="unit" defaultValue={editingProduct.unit || ""} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white focus:border-amber-500/50 outline-none text-sm" />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-indigo-200 mb-1">Status</label>
-                                    <select name="isActive" defaultValue={editingProduct.isActive ? "true" : "false"} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:border-amber-500/50 outline-none text-sm">
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Status</label>
+                                    <select name="isActive" defaultValue={editingProduct.isActive ? "true" : "false"} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-line text-white focus:border-amber-500/50 outline-none text-sm">
                                         <option value="true" className="bg-slate-800">Active</option>
                                         <option value="false" className="bg-slate-800">Inactive</option>
                                     </select>
                                 </div>
                             </div>
                             <div className="flex gap-3">
-                                <button type="submit" disabled={loading} className="bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold py-2 px-6 rounded-lg text-sm disabled:opacity-50">
+                                <button type="submit" disabled={loading} className="bg-accent hover:bg-accent-hover text-white font-bold py-2 px-6 rounded-lg text-sm disabled:opacity-50">
                                     {loading ? "Updating..." : "Update Product"}
                                 </button>
                                 <button type="button" onClick={() => setEditingProduct(null)} className="px-6 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white text-sm transition-all">
@@ -274,7 +274,7 @@ export default function PharmacyDetailClient({ pharmacy }: { pharmacy: any }) {
 
                 {/* Product List */}
                 {pharmacy.products.length === 0 ? (
-                    <div className="text-center py-12 text-indigo-300">
+                    <div className="text-center py-12 text-slate-400">
                         <Pill className="mx-auto mb-4 opacity-50" size={48} />
                         <p>No products added yet</p>
                         <p className="text-sm mt-1">Click &quot;Add Product&quot; to get started</p>
@@ -283,24 +283,24 @@ export default function PharmacyDetailClient({ pharmacy }: { pharmacy: any }) {
                     <div className="overflow-x-auto">
                         <table className="w-full">
                             <thead>
-                                <tr className="border-b border-white/10">
-                                    <th className="text-left py-3 px-4 text-sm font-medium text-indigo-300">Name</th>
-                                    <th className="text-left py-3 px-4 text-sm font-medium text-indigo-300">Category</th>
-                                    <th className="text-left py-3 px-4 text-sm font-medium text-indigo-300">Price</th>
-                                    <th className="text-left py-3 px-4 text-sm font-medium text-indigo-300">Stock</th>
-                                    <th className="text-left py-3 px-4 text-sm font-medium text-indigo-300">Manufacturer</th>
-                                    <th className="text-left py-3 px-4 text-sm font-medium text-indigo-300">Status</th>
-                                    <th className="text-right py-3 px-4 text-sm font-medium text-indigo-300">Actions</th>
+                                <tr className="border-b border-line">
+                                    <th className="text-left py-3 px-4 text-sm font-medium text-slate-400">Name</th>
+                                    <th className="text-left py-3 px-4 text-sm font-medium text-slate-400">Category</th>
+                                    <th className="text-left py-3 px-4 text-sm font-medium text-slate-400">Price</th>
+                                    <th className="text-left py-3 px-4 text-sm font-medium text-slate-400">Stock</th>
+                                    <th className="text-left py-3 px-4 text-sm font-medium text-slate-400">Manufacturer</th>
+                                    <th className="text-left py-3 px-4 text-sm font-medium text-slate-400">Status</th>
+                                    <th className="text-right py-3 px-4 text-sm font-medium text-slate-400">Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {pharmacy.products.map((product: any) => (
-                                    <tr key={product.id} className="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                    <tr key={product.id} className="border-b border-line hover:bg-white/5 transition-colors">
                                         <td className="py-3 px-4">
                                             <div>
                                                 <p className="text-white font-medium">{product.name}</p>
                                                 {product.description && (
-                                                    <p className="text-xs text-indigo-300 mt-1 line-clamp-1">{product.description}</p>
+                                                    <p className="text-xs text-slate-400 mt-1 line-clamp-1">{product.description}</p>
                                                 )}
                                             </div>
                                         </td>
@@ -311,7 +311,7 @@ export default function PharmacyDetailClient({ pharmacy }: { pharmacy: any }) {
                                                     {formatCategory(product.category)}
                                                 </span>
                                             ) : (
-                                                <span className="text-indigo-400 text-xs">—</span>
+                                                <span className="text-slate-500 text-xs">—</span>
                                             )}
                                         </td>
                                         <td className="py-3 px-4">
@@ -327,7 +327,7 @@ export default function PharmacyDetailClient({ pharmacy }: { pharmacy: any }) {
                                             </span>
                                         </td>
                                         <td className="py-3 px-4">
-                                            <span className="text-indigo-200 text-sm">{product.manufacturer || "—"}</span>
+                                            <span className="text-slate-400 text-sm">{product.manufacturer || "—"}</span>
                                         </td>
                                         <td className="py-3 px-4">
                                             <span className={`px-2 py-1 rounded-full text-xs font-bold ${product.isActive ? "bg-emerald-500/20 text-emerald-300" : "bg-red-500/20 text-red-300"}`}>

@@ -6,8 +6,8 @@ export default function PatientAppointmentsPage() {
     return (
         <div className="space-y-8">
             <div>
-                <h1 className="text-3xl font-bold text-white">Book Appointment</h1>
-                <p className="text-indigo-200">Schedule a consultation with our doctors</p>
+                <h1 className="text-2xl font-semibold text-white">Book Appointment</h1>
+                <p className="text-slate-400">Schedule a consultation with our doctors</p>
             </div>
 
             <BookAppointmentForm />

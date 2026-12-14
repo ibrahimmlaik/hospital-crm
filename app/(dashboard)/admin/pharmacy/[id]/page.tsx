@@ -25,25 +25,21 @@ export default async function PharmacyDetailPage({ params }: { params: Promise<{
     return (
         <div className="space-y-8">
             <div className="flex items-center gap-4">
-                <Link href="/admin/pharmacy">
-                    <button className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-all">
+                <Link href="/admin/pharmacy" className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-all">
                         <ArrowLeft size={20} />
-                    </button>
-                </Link>
+                    </Link>
                 <div className="flex-1">
                     <div className="flex items-center gap-3">
-                        <h1 className="text-3xl font-bold text-white">{pharmacy.name}</h1>
+                        <h1 className="text-2xl font-semibold text-white">{pharmacy.name}</h1>
                         <span className={`px-3 py-1 rounded-full text-xs font-bold ${pharmacy.isActive ? "bg-emerald-500/20 text-emerald-300" : "bg-red-500/20 text-red-300"}`}>
                             {pharmacy.isActive ? "Active" : "Inactive"}
                         </span>
                     </div>
-                    <p className="text-indigo-200">{pharmacy.description || "No description"}</p>
+                    <p className="text-slate-400">{pharmacy.description || "No description"}</p>
                 </div>
-                <Link href={`/admin/pharmacy/${id}/edit`}>
-                    <button className="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-bold py-3 px-6 rounded-lg shadow-lg shadow-amber-500/20 transition-all">
+                <Link href={`/admin/pharmacy/${id}/edit`} className="bg-accent hover:bg-accent-hover text-white font-medium py-2 px-4 rounded-lg text-sm transition-all">
                         Edit Pharmacy
-                    </button>
-                </Link>
+                    </Link>
             </div>
 
             {/* Pharmacy Info */}
@@ -54,7 +50,7 @@ export default async function PharmacyDetailPage({ params }: { params: Promise<{
                             <Pill size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Location</p>
+                            <p className="text-sm text-slate-400">Location</p>
                             <h3 className="text-lg font-bold text-white">{pharmacy.location || "N/A"}</h3>
                         </div>
                     </div>
@@ -66,7 +62,7 @@ export default async function PharmacyDetailPage({ params }: { params: Promise<{
                             <Package size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Products</p>
+                            <p className="text-sm text-slate-400">Products</p>
                             <h3 className="text-2xl font-bold text-white">{activeProducts}/{totalProducts}</h3>
                         </div>
                     </div>
@@ -78,7 +74,7 @@ export default async function PharmacyDetailPage({ params }: { params: Promise<{
                             <Boxes size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Total Stock</p>
+                            <p className="text-sm text-slate-400">Total Stock</p>
                             <h3 className="text-2xl font-bold text-white">{totalStock}</h3>
                         </div>
                     </div>
@@ -90,7 +86,7 @@ export default async function PharmacyDetailPage({ params }: { params: Promise<{
                             <DollarSign size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Avg. Price</p>
+                            <p className="text-sm text-slate-400">Avg. Price</p>
                             <h3 className="text-2xl font-bold text-white">${avgPrice}</h3>
                         </div>
                     </div>

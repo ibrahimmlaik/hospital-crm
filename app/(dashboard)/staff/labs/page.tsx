@@ -51,12 +51,12 @@ export default function LabsPage() {
         <div className="space-y-8">
             <div className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-3xl font-bold text-white">Lab Tests</h1>
-                    <p className="text-indigo-200">Manage laboratory test requests and results</p>
+                    <h1 className="text-2xl font-semibold text-white">Lab Tests</h1>
+                    <p className="text-slate-400">Manage laboratory test requests and results</p>
                 </div>
                 <button
                     onClick={() => setShowCreateForm(!showCreateForm)}
-                    className="flex items-center gap-2 px-4 py-2 bg-teal-500 hover:bg-teal-400 text-white rounded-lg font-bold transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 bg-accent hover:bg-accent-hover text-white rounded-lg font-bold transition-colors"
                 >
                     <Plus size={18} />
                     New Test
@@ -71,7 +71,7 @@ export default function LabsPage() {
                             <TestTube size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Total Tests</p>
+                            <p className="text-sm text-slate-400">Total Tests</p>
                             <h3 className="text-2xl font-bold text-white">{stats.total}</h3>
                         </div>
                     </div>
@@ -82,7 +82,7 @@ export default function LabsPage() {
                             <Clock size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Pending</p>
+                            <p className="text-sm text-slate-400">Pending</p>
                             <h3 className="text-2xl font-bold text-white">{stats.pending}</h3>
                         </div>
                     </div>
@@ -93,7 +93,7 @@ export default function LabsPage() {
                             <CheckCircle size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Completed</p>
+                            <p className="text-sm text-slate-400">Completed</p>
                             <h3 className="text-2xl font-bold text-white">{stats.completed}</h3>
                         </div>
                     </div>
@@ -107,28 +107,28 @@ export default function LabsPage() {
                     <form action={createAction} className="space-y-4">
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <label className="text-sm font-medium text-indigo-300 mb-2 block">Patient</label>
+                                <label className="text-sm font-medium text-slate-400 mb-2 block">Patient</label>
                                 <select
                                     name="patientId"
                                     required
-                                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-teal-500/50"
+                                    className="w-full bg-white/5 border border-line rounded-lg px-4 py-2 text-white focus:outline-none focus:border-accent"
                                 >
                                     <option value="">Select patient...</option>
                                     {patients.map(patient => (
-                                        <option key={patient.id} value={patient.id} className="bg-[#0f172a]">
+                                        <option key={patient.id} value={patient.id} className="bg-surface">
                                             {patient.name}
                                         </option>
                                     ))}
                                 </select>
                             </div>
                             <div>
-                                <label className="text-sm font-medium text-indigo-300 mb-2 block">Test Name</label>
+                                <label className="text-sm font-medium text-slate-400 mb-2 block">Test Name</label>
                                 <input
                                     type="text"
                                     name="testName"
                                     placeholder="e.g., Complete Blood Count"
                                     required
-                                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-teal-500/50"
+                                    className="w-full bg-white/5 border border-line rounded-lg px-4 py-2 text-white focus:outline-none focus:border-accent"
                                 />
                             </div>
                         </div>
@@ -148,7 +148,7 @@ export default function LabsPage() {
                             <button
                                 type="submit"
                                 disabled={createPending}
-                                className="flex-1 px-4 py-2 bg-teal-500 hover:bg-teal-400 text-white rounded-lg font-bold transition-colors disabled:opacity-50"
+                                className="flex-1 px-4 py-2 bg-accent hover:bg-accent-hover text-white rounded-lg font-bold transition-colors disabled:opacity-50"
                             >
                                 {createPending ? "Creating..." : "Create Test"}
                             </button>
@@ -161,9 +161,9 @@ export default function LabsPage() {
             <GlassCard>
                 <h2 className="text-xl font-bold text-white mb-4">All Lab Tests</h2>
                 {loading ? (
-                    <div className="text-center py-8 text-indigo-300">Loading...</div>
+                    <div className="text-center py-8 text-slate-400">Loading...</div>
                 ) : tests.length === 0 ? (
-                    <div className="text-center py-8 text-indigo-300">No lab tests found</div>
+                    <div className="text-center py-8 text-slate-400">No lab tests found</div>
                 ) : (
                     <div className="space-y-4">
                         {tests.map((test, index) => (
@@ -172,7 +172,7 @@ export default function LabsPage() {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: index * 0.03 }}
-                                className="p-4 bg-white/5 rounded-xl border border-white/10"
+                                className="p-4 bg-white/5 rounded-xl border border-line"
                             >
                                 <div className="flex items-start justify-between mb-3">
                                     <div className="flex gap-3">
@@ -181,8 +181,8 @@ export default function LabsPage() {
                                         </div>
                                         <div>
                                             <h3 className="font-bold text-white">{test.testName}</h3>
-                                            <p className="text-sm text-indigo-300">{test.patient.name}</p>
-                                            <p className="text-xs text-indigo-400 mt-1">
+                                            <p className="text-sm text-slate-400">{test.patient.name}</p>
+                                            <p className="text-xs text-slate-500 mt-1">
                                                 {new Date(test.date).toLocaleString()}
                                             </p>
                                         </div>
@@ -195,14 +195,14 @@ export default function LabsPage() {
                                 </div>
 
                                 {test.status === "PENDING" && (
-                                    <form action={updateAction} className="flex gap-3 pt-3 border-t border-white/10">
+                                    <form action={updateAction} className="flex gap-3 pt-3 border-t border-line">
                                         <input type="hidden" name="testId" value={test.id} />
                                         <input type="hidden" name="status" value="COMPLETED" />
                                         <input
                                             type="text"
                                             name="resultUrl"
                                             placeholder="Result URL (optional)"
-                                            className="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-500/50"
+                                            className="flex-1 bg-white/5 border border-line rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-accent"
                                         />
                                         <button
                                             type="submit"

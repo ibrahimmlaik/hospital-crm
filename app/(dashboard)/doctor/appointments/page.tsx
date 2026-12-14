@@ -69,7 +69,7 @@ export default async function DoctorAppointmentsDashboard() {
             <div className="min-h-screen p-6 md:p-8">
                 <div className="mx-auto max-w-7xl">
                     {/* Header Section */}
-                    <div className="mb-8 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100 dark:bg-slate-900 dark:ring-white/10">
+                    <div className="mb-8 rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-100 dark:bg-slate-900 dark:ring-white/10">
                         <h1 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">
                             My Schedule - {formattedToday}
                         </h1>
@@ -95,7 +95,7 @@ export default async function DoctorAppointmentsDashboard() {
 
                     {/* Body Section / Empty State */}
                     {activeAppointments.length === 0 ? (
-                        <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-300 dark:border-slate-800 bg-white dark:bg-slate-900/50 py-16 text-center">
+                        <div className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 dark:border-slate-800 bg-white dark:bg-slate-900/50 py-16 text-center">
                             <div className="rounded-full bg-gray-50 dark:bg-slate-800 p-4">
                                 <CalendarDays className="h-10 w-10 text-gray-400 dark:text-slate-500" />
                             </div>
@@ -117,7 +117,7 @@ export default async function DoctorAppointmentsDashboard() {
                                         className="flex flex-col justify-between rounded-xl bg-white dark:bg-slate-900 p-6 shadow-md transition-shadow hover:shadow-lg ring-1 ring-gray-100 dark:ring-white/10"
                                     >
                                         {/* Card Top Row: Time */}
-                                        <div className="mb-4 flex items-center justify-between border-b border-gray-100 dark:border-white/10 pb-4">
+                                        <div className="mb-4 flex items-center justify-between border-b border-gray-100 dark:border-line pb-4">
                                             <div className="flex items-center text-blue-600 dark:text-blue-400">
                                                 <Clock className="mr-2 h-5 w-5" />
                                                 <span className="text-xl font-bold">
@@ -166,7 +166,7 @@ export default async function DoctorAppointmentsDashboard() {
         return (
             <div className="min-h-screen p-6 md:p-8">
                 <div className="mx-auto max-w-7xl">
-                    <div className="flex flex-col items-center justify-center rounded-2xl bg-white dark:bg-slate-900 p-12 shadow-sm ring-1 ring-red-100 dark:ring-red-900/30">
+                    <div className="flex flex-col items-center justify-center rounded-xl bg-white dark:bg-slate-900 p-12 shadow-sm ring-1 ring-red-100 dark:ring-red-900/30">
                         <div className="rounded-full bg-red-50 dark:bg-red-500/10 p-3 mb-4">
                             <AlertCircle className="h-10 w-10 text-red-500 dark:text-red-400" />
                         </div>

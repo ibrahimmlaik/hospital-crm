@@ -7,7 +7,10 @@
     "prisma:generate": "prisma generate",
     "build": "npm run prisma:generate && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:local": "node scripts/local-db.mjs",
+    "db:push": "prisma db push",
+    "db:seed-admin": "node --env-file=.env scripts/seed-admin.mjs"
   },
   "dependencies": {
     "@prisma/client": "^5.19.0",
@@ -30,6 +33,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "embedded-postgres": "^19.0.0-beta.20",
     "eslint": "^9",
     "eslint-config-next": "16.1.4",
     "prisma": "^5.19.0",

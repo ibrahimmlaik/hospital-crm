@@ -67,36 +67,36 @@ export default function UserForm({ action, user, title, departments = [] }: User
                 {user && <input type="hidden" name="userId" value={user.id} />}
 
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-indigo-300">Full Name</label>
+                    <label className="text-sm font-medium text-slate-400">Full Name</label>
                     <input
                         name="name"
                         defaultValue={user?.name}
                         required
-                        className="w-full bg-[#0f172a]/50 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-teal-500/50"
+                        className="w-full bg-surface border border-line rounded-lg px-4 py-2 text-white focus:outline-none focus:border-accent"
                         placeholder="John Doe"
                     />
                 </div>
 
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-indigo-300">Email Address</label>
+                    <label className="text-sm font-medium text-slate-400">Email Address</label>
                     <input
                         name="email"
                         type="email"
                         defaultValue={user?.email}
                         required
-                        className="w-full bg-[#0f172a]/50 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-teal-500/50"
+                        className="w-full bg-surface border border-line rounded-lg px-4 py-2 text-white focus:outline-none focus:border-accent"
                         placeholder="john@example.com"
                     />
                 </div>
 
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-indigo-300">Role</label>
+                    <label className="text-sm font-medium text-slate-400">Role</label>
                     <select
                         name="role"
                         value={selectedRole}
                         onChange={(e) => setSelectedRole(e.target.value)}
                         required
-                        className="w-full bg-[#0f172a]/50 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-teal-500/50"
+                        className="w-full bg-surface border border-line rounded-lg px-4 py-2 text-white focus:outline-none focus:border-accent"
                     >
                         <option value="ADMIN">Admin</option>
                         <option value="DOCTOR">Doctor</option>
@@ -109,12 +109,12 @@ export default function UserForm({ action, user, title, departments = [] }: User
                 {/* Department Assignment (for all roles except Patient) */}
                 {selectedRole !== "PATIENT" && (
                     <div className="space-y-2">
-                        <label className="text-sm font-medium text-indigo-300">Department</label>
+                        <label className="text-sm font-medium text-slate-400">Department</label>
                         <select
                             name="specialization"
                             defaultValue={user?.specialization || ""}
                             required
-                            className="w-full bg-[#0f172a]/50 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-teal-500/50"
+                            className="w-full bg-surface border border-line rounded-lg px-4 py-2 text-white focus:outline-none focus:border-accent"
                         >
                             <option value="">Select Department</option>
                             {departments.map(dept => (
@@ -125,11 +125,11 @@ export default function UserForm({ action, user, title, departments = [] }: User
                 )}
 
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-indigo-300">Status</label>
+                    <label className="text-sm font-medium text-slate-400">Status</label>
                     <select
                         name="status"
                         defaultValue={user?.status || "PENDING"} // Default to PENDING if new/undefined
-                        className="w-full bg-[#0f172a]/50 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-teal-500/50"
+                        className="w-full bg-surface border border-line rounded-lg px-4 py-2 text-white focus:outline-none focus:border-accent"
                     >
                         <option value="ACTIVE">Active</option>
                         <option value="PENDING">Pending</option>
@@ -139,7 +139,7 @@ export default function UserForm({ action, user, title, departments = [] }: User
                 </div>
 
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-indigo-300">
+                    <label className="text-sm font-medium text-slate-400">
                         {user ? "New Password (leave blank to keep current)" : "Password"}
                     </label>
                     <div className="relative">
@@ -147,13 +147,13 @@ export default function UserForm({ action, user, title, departments = [] }: User
                             name="password"
                             type={showPassword ? "text" : "password"}
                             required={!user}
-                            className="w-full bg-[#0f172a]/50 border border-white/10 rounded-lg pl-4 pr-10 py-2 text-white focus:outline-none focus:border-teal-500/50"
+                            className="w-full bg-surface border border-line rounded-lg pl-4 pr-10 py-2 text-white focus:outline-none focus:border-accent"
                             placeholder="••••••••"
                         />
                         <button
                             type="button"
                             onClick={() => setShowPassword(!showPassword)}
-                            className="absolute right-3 top-2.5 text-indigo-400 hover:text-white transition-colors"
+                            className="absolute right-3 top-2.5 text-slate-500 hover:text-white transition-colors"
                         >
                             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                         </button>
@@ -163,14 +163,14 @@ export default function UserForm({ action, user, title, departments = [] }: User
                 <div className="flex gap-4 pt-4">
                     <Link
                         href="/admin/users"
-                        className="flex-1 py-2.5 rounded-xl border border-white/10 text-center text-indigo-300 hover:bg-white/5 transition-colors font-medium"
+                        className="flex-1 py-2.5 rounded-xl border border-line text-center text-slate-400 hover:bg-white/5 transition-colors font-medium"
                     >
                         Cancel
                     </Link>
                     <button
                         type="submit"
                         disabled={isLoading}
-                        className="flex-1 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-white font-bold shadow-lg shadow-teal-500/20 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="flex-1 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-white font-bold transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {isLoading ? (
                             <span>Saving...</span>

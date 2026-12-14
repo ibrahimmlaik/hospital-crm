@@ -22,7 +22,7 @@ export default function PharmacyGridClient({ pharmacies }: { pharmacies: any[] }
             {(filteredPharmacies) => (
                 <div className="p-6">
                     {filteredPharmacies.length === 0 ? (
-                        <div className="text-center py-12 text-indigo-300">
+                        <div className="text-center py-12 text-slate-400">
                             <Pill className="mx-auto mb-4 opacity-50" size={48} />
                             <p>No pharmacies match your search</p>
                         </div>
@@ -30,7 +30,7 @@ export default function PharmacyGridClient({ pharmacies }: { pharmacies: any[] }
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {filteredPharmacies.map((pharmacy: any) => (
                                 <Link key={pharmacy.id} href={`/admin/pharmacy/${pharmacy.id}`}>
-                                    <div className="p-6 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all cursor-pointer h-full group">
+                                    <div className="p-6 rounded-xl border border-line bg-white/5 hover:bg-white/10 transition-all cursor-pointer h-full group">
                                         <div className="flex items-start justify-between mb-4">
                                             <div className="p-3 bg-rose-500/20 rounded-full group-hover:bg-rose-500/30 transition-colors">
                                                 <Pill className="text-rose-300" size={24} />
@@ -44,7 +44,7 @@ export default function PharmacyGridClient({ pharmacies }: { pharmacies: any[] }
                                         </div>
 
                                         <h3 className="text-xl font-bold text-white mb-2">{pharmacy.name}</h3>
-                                        <p className="text-sm text-indigo-300 mb-4 line-clamp-2">
+                                        <p className="text-sm text-slate-400 mb-4 line-clamp-2">
                                             {pharmacy.description || "No description"}
                                         </p>
 

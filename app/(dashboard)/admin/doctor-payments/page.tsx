@@ -18,8 +18,8 @@ export default async function AdminDoctorPaymentsPage() {
     return (
         <div className="space-y-8">
             <div>
-                <h1 className="text-3xl font-bold text-white">Doctor Payment Recording</h1>
-                <p className="text-indigo-200 mt-1">Record payments for doctors and track patient loads</p>
+                <h1 className="text-2xl font-semibold text-white">Doctor Payment Recording</h1>
+                <p className="text-slate-400 mt-1">Record payments for doctors and track patient loads</p>
             </div>
 
             {/* Stats Row */}
@@ -30,7 +30,7 @@ export default async function AdminDoctorPaymentsPage() {
                             <DollarSign size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Total Paid Out</p>
+                            <p className="text-sm text-slate-400">Total Paid Out</p>
                             <h3 className="text-2xl font-bold text-white">PKR {totalPaidOut.toFixed(2)}</h3>
                         </div>
                     </div>
@@ -42,7 +42,7 @@ export default async function AdminDoctorPaymentsPage() {
                             <Stethoscope size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Active Doctors</p>
+                            <p className="text-sm text-slate-400">Active Doctors</p>
                             <h3 className="text-2xl font-bold text-white">{doctors.length}</h3>
                         </div>
                     </div>
@@ -54,7 +54,7 @@ export default async function AdminDoctorPaymentsPage() {
                             <Users size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Total Patients Seen</p>
+                            <p className="text-sm text-slate-400">Total Patients Seen</p>
                             <h3 className="text-2xl font-bold text-white">{totalPatients}</h3>
                         </div>
                     </div>
@@ -66,7 +66,7 @@ export default async function AdminDoctorPaymentsPage() {
                             <TrendingUp size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Payment Records</p>
+                            <p className="text-sm text-slate-400">Payment Records</p>
                             <h3 className="text-2xl font-bold text-white">{totalPayments}</h3>
                         </div>
                     </div>

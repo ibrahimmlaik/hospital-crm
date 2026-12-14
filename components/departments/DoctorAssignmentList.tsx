@@ -68,18 +68,18 @@ export function DoctorAssignmentList({ departmentId, assignedDoctors, availableD
 
             {/* Assigned Doctors List */}
             {assignedDoctors.length === 0 ? (
-                <div className="text-center py-8 text-indigo-300">
+                <div className="text-center py-8 text-slate-400">
                     <UserPlus className="mx-auto mb-2" size={32} />
                     <p>No doctors assigned to this department yet</p>
                 </div>
             ) : (
                 <div className="space-y-2">
                     {assignedDoctors.map((assignment) => (
-                        <div key={assignment.id} className="flex items-center justify-between p-4 bg-white/5 rounded-lg border border-white/10">
+                        <div key={assignment.id} className="flex items-center justify-between p-4 bg-white/5 rounded-lg border border-line">
                             <div>
                                 <p className="font-medium text-white">{assignment.doctor.user.name}</p>
-                                <p className="text-sm text-indigo-300">{assignment.doctor.user.email}</p>
-                                <p className="text-xs text-indigo-400 mt-1">Qualification: {assignment.doctor.qualification || "General"}</p>
+                                <p className="text-sm text-slate-400">{assignment.doctor.user.email}</p>
+                                <p className="text-xs text-slate-500 mt-1">Qualification: {assignment.doctor.qualification || "General"}</p>
                             </div>
                             <button
                                 onClick={() => handleRemove(assignment.doctorId)}
@@ -103,17 +103,17 @@ export function DoctorAssignmentList({ departmentId, assignedDoctors, availableD
                     Assign Doctor
                 </button>
             ) : (
-                <div className="p-4 bg-white/5 rounded-lg border border-white/10 space-y-4">
+                <div className="p-4 bg-white/5 rounded-lg border border-line space-y-4">
                     <h3 className="font-medium text-white">Assign New Doctor</h3>
 
                     {unassignedDoctors.length === 0 ? (
-                        <p className="text-indigo-300 text-sm">All available doctors are already assigned</p>
+                        <p className="text-slate-400 text-sm">All available doctors are already assigned</p>
                     ) : (
                         <>
                             <select
                                 value={selectedDoctor}
                                 onChange={(e) => setSelectedDoctor(e.target.value)}
-                                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                className="w-full px-4 py-3 bg-white/5 border border-line rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                             >
                                 <option value="">Select a doctor...</option>
                                 {unassignedDoctors.map((doctor) => (
@@ -127,7 +127,7 @@ export function DoctorAssignmentList({ departmentId, assignedDoctors, availableD
                                 <button
                                     onClick={handleAssign}
                                     disabled={isPending}
-                                    className="flex-1 bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-400 hover:to-indigo-400 disabled:from-gray-500 disabled:to-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-all disabled:cursor-not-allowed"
+                                    className="flex-1 bg-accent hover:bg-accent-hover disabled:from-gray-500 disabled:to-gray-600 text-white font-medium py-2 px-4 rounded-lg transition-all disabled:cursor-not-allowed"
                                 >
                                     {isPending ? "Assigning..." : "Assign"}
                                 </button>

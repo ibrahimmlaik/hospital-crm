@@ -24,25 +24,21 @@ export default async function LabDetailPage({ params }: { params: Promise<{ id: 
     return (
         <div className="space-y-8">
             <div className="flex items-center gap-4">
-                <Link href="/admin/labs">
-                    <button className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-all">
+                <Link href="/admin/labs" className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-all">
                         <ArrowLeft size={20} />
-                    </button>
-                </Link>
+                    </Link>
                 <div className="flex-1">
                     <div className="flex items-center gap-3">
-                        <h1 className="text-3xl font-bold text-white">{lab.name}</h1>
+                        <h1 className="text-2xl font-semibold text-white">{lab.name}</h1>
                         <span className={`px-3 py-1 rounded-full text-xs font-bold ${lab.isActive ? "bg-emerald-500/20 text-emerald-300" : "bg-red-500/20 text-red-300"}`}>
                             {lab.isActive ? "Active" : "Inactive"}
                         </span>
                     </div>
-                    <p className="text-indigo-200">{lab.description || "No description"}</p>
+                    <p className="text-slate-400">{lab.description || "No description"}</p>
                 </div>
-                <Link href={`/admin/labs/${id}/edit`}>
-                    <button className="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-bold py-3 px-6 rounded-lg shadow-lg shadow-amber-500/20 transition-all">
+                <Link href={`/admin/labs/${id}/edit`} className="bg-accent hover:bg-accent-hover text-white font-medium py-2 px-4 rounded-lg text-sm transition-all">
                         Edit Lab
-                    </button>
-                </Link>
+                    </Link>
             </div>
 
             {/* Lab Info */}
@@ -53,7 +49,7 @@ export default async function LabDetailPage({ params }: { params: Promise<{ id: 
                             <TestTube2 size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Location</p>
+                            <p className="text-sm text-slate-400">Location</p>
                             <h3 className="text-lg font-bold text-white">{lab.location || "N/A"}</h3>
                         </div>
                     </div>
@@ -65,7 +61,7 @@ export default async function LabDetailPage({ params }: { params: Promise<{ id: 
                             <Package size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Total Tests</p>
+                            <p className="text-sm text-slate-400">Total Tests</p>
                             <h3 className="text-2xl font-bold text-white">{totalProducts}</h3>
                         </div>
                     </div>
@@ -77,7 +73,7 @@ export default async function LabDetailPage({ params }: { params: Promise<{ id: 
                             <Clock size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Active Tests</p>
+                            <p className="text-sm text-slate-400">Active Tests</p>
                             <h3 className="text-2xl font-bold text-white">{activeProducts}</h3>
                         </div>
                     </div>
@@ -89,7 +85,7 @@ export default async function LabDetailPage({ params }: { params: Promise<{ id: 
                             <DollarSign size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Avg. Price</p>
+                            <p className="text-sm text-slate-400">Avg. Price</p>
                             <h3 className="text-2xl font-bold text-white">${avgPrice}</h3>
                         </div>
                     </div>

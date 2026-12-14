@@ -39,17 +39,17 @@ export function SecuritySettings({ userId, initialData }: SecuritySettingsProps)
                 <Lock size={20} className="text-teal-400" /> Security Settings
             </h2>
             <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/10">
+                <div className="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-line">
                     <div>
                         <h3 className="text-white font-medium">Two-Factor Authentication</h3>
-                        <p className="text-xs text-indigo-300">Add an extra layer of security to your account</p>
+                        <p className="text-xs text-slate-400">Add an extra layer of security to your account</p>
                     </div>
                     <button
                         onClick={() => handleToggle('twoFactorEnabled')}
                         disabled={loading}
                         className={`w-12 h-6 rounded-full border flex items-center px-1 transition-all ${settings.twoFactorEnabled
                             ? 'bg-teal-500/20 border-teal-500/30'
-                            : 'bg-slate-700/50 border-white/10'
+                            : 'bg-slate-700/50 border-line'
                             }`}
                     >
                         <div className={`w-4 h-4 rounded-full shadow-lg transition-all ${settings.twoFactorEnabled
@@ -58,17 +58,17 @@ export function SecuritySettings({ userId, initialData }: SecuritySettingsProps)
                             }`} />
                     </button>
                 </div>
-                <div className="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/10">
+                <div className="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-line">
                     <div>
                         <h3 className="text-white font-medium">Password Expiry</h3>
-                        <p className="text-xs text-indigo-300">Force users to update password every 90 days</p>
+                        <p className="text-xs text-slate-400">Force users to update password every 90 days</p>
                     </div>
                     <button
                         onClick={() => handleToggle('passwordExpiry')}
                         disabled={loading}
                         className={`w-12 h-6 rounded-full border flex items-center px-1 transition-all ${settings.passwordExpiry
                             ? 'bg-teal-500/20 border-teal-500/30'
-                            : 'bg-slate-700/50 border-white/10'
+                            : 'bg-slate-700/50 border-line'
                             }`}
                     >
                         <div className={`w-4 h-4 rounded-full shadow-lg transition-all ${settings.passwordExpiry

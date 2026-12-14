@@ -29,7 +29,7 @@ export default function PatientHistoryPage() {
     if (loading) {
         return (
             <div className="flex items-center justify-center min-h-[400px]">
-                <div className="text-indigo-300">Loading your medical history...</div>
+                <div className="text-slate-400">Loading your medical history...</div>
             </div>
         );
     }
@@ -37,7 +37,7 @@ export default function PatientHistoryPage() {
     if (!history) {
         return (
             <div className="flex items-center justify-center min-h-[400px]">
-                <div className="text-indigo-300">No medical history found</div>
+                <div className="text-slate-400">No medical history found</div>
             </div>
         );
     }
@@ -52,8 +52,8 @@ export default function PatientHistoryPage() {
     return (
         <div className="space-y-8">
             <div>
-                <h1 className="text-3xl font-bold text-white">My Medical History</h1>
-                <p className="text-indigo-200">Complete timeline of your healthcare journey</p>
+                <h1 className="text-2xl font-semibold text-white">My Medical History</h1>
+                <p className="text-slate-400">Complete timeline of your healthcare journey</p>
             </div>
 
             {/* Tabs */}
@@ -66,7 +66,7 @@ export default function PatientHistoryPage() {
                             onClick={() => setActiveTab(tab.id)}
                             className={`flex items-center gap-2 px-4 py-3 rounded-lg font-medium transition-all whitespace-nowrap ${activeTab === tab.id
                                     ? "bg-teal-500 text-white"
-                                    : "bg-white/5 text-indigo-300 hover:bg-white/10"
+                                    : "bg-white/5 text-slate-400 hover:bg-white/10"
                                 }`}
                         >
                             <Icon size={18} />
@@ -82,7 +82,7 @@ export default function PatientHistoryPage() {
                 <GlassCard>
                     <h2 className="text-xl font-bold text-white mb-4">Appointment History</h2>
                     {history.appointments.length === 0 ? (
-                        <div className="text-center py-8 text-indigo-300">No appointments yet</div>
+                        <div className="text-center py-8 text-slate-400">No appointments yet</div>
                     ) : (
                         <div className="space-y-4">
                             {history.appointments.map((apt: any, index: number) => (
@@ -91,7 +91,7 @@ export default function PatientHistoryPage() {
                                     initial={{ opacity: 0, x: -20 }}
                                     animate={{ opacity: 1, x: 0 }}
                                     transition={{ delay: index * 0.05 }}
-                                    className="p-4 bg-white/5 rounded-xl border border-white/10"
+                                    className="p-4 bg-white/5 rounded-xl border border-line"
                                 >
                                     <div className="flex items-start justify-between">
                                         <div className="flex gap-3">
@@ -100,11 +100,11 @@ export default function PatientHistoryPage() {
                                             </div>
                                             <div>
                                                 <h3 className="font-bold text-white">Dr. {apt.doctor.user.name}</h3>
-                                                <p className="text-sm text-indigo-300">
+                                                <p className="text-sm text-slate-400">
                                                     {new Date(apt.date).toLocaleDateString()} at {new Date(apt.date).toLocaleTimeString()}
                                                 </p>
                                                 {apt.notes && (
-                                                    <p className="text-sm text-indigo-200 mt-2 bg-white/5 p-2 rounded">
+                                                    <p className="text-sm text-slate-400 mt-2 bg-white/5 p-2 rounded">
                                                         Notes: {apt.notes}
                                                     </p>
                                                 )}
@@ -129,7 +129,7 @@ export default function PatientHistoryPage() {
                 <GlassCard>
                     <h2 className="text-xl font-bold text-white mb-4">Prescription History</h2>
                     {history.prescriptions.length === 0 ? (
-                        <div className="text-center py-8 text-indigo-300">No prescriptions yet</div>
+                        <div className="text-center py-8 text-slate-400">No prescriptions yet</div>
                     ) : (
                         <div className="space-y-4">
                             {history.prescriptions.map((rx: any, index: number) => {
@@ -140,12 +140,12 @@ export default function PatientHistoryPage() {
                                         initial={{ opacity: 0, x: -20 }}
                                         animate={{ opacity: 1, x: 0 }}
                                         transition={{ delay: index * 0.05 }}
-                                        className="p-4 bg-white/5 rounded-xl border border-white/10"
+                                        className="p-4 bg-white/5 rounded-xl border border-line"
                                     >
                                         <div className="flex items-start justify-between mb-3">
                                             <div>
                                                 <h3 className="font-bold text-white">Dr. {rx.doctor.user.name}</h3>
-                                                <p className="text-sm text-indigo-300">
+                                                <p className="text-sm text-slate-400">
                                                     {new Date(rx.createdAt).toLocaleDateString()}
                                                 </p>
                                             </div>
@@ -157,15 +157,15 @@ export default function PatientHistoryPage() {
                                         </div>
                                         <div className="space-y-2">
                                             {medicines.map((med: any, i: number) => (
-                                                <div key={i} className="flex items-center gap-2 text-sm text-indigo-200 bg-white/5 p-2 rounded">
+                                                <div key={i} className="flex items-center gap-2 text-sm text-slate-400 bg-white/5 p-2 rounded">
                                                     <Pill size={14} className="text-teal-400" />
                                                     <span className="font-medium">{med.name}</span>
-                                                    <span className="text-indigo-400">• {med.dosage} • {med.freq} • {med.duration}</span>
+                                                    <span className="text-slate-500">• {med.dosage} • {med.freq} • {med.duration}</span>
                                                 </div>
                                             ))}
                                         </div>
                                         {rx.notes && (
-                                            <p className="text-sm text-indigo-200 mt-2 bg-white/5 p-2 rounded">
+                                            <p className="text-sm text-slate-400 mt-2 bg-white/5 p-2 rounded">
                                                 Notes: {rx.notes}
                                             </p>
                                         )}
@@ -182,7 +182,7 @@ export default function PatientHistoryPage() {
                 <GlassCard>
                     <h2 className="text-xl font-bold text-white mb-4">Lab Test Results</h2>
                     {history.labTests.length === 0 ? (
-                        <div className="text-center py-8 text-indigo-300">No lab tests yet</div>
+                        <div className="text-center py-8 text-slate-400">No lab tests yet</div>
                     ) : (
                         <div className="space-y-4">
                             {history.labTests.map((test: any, index: number) => (
@@ -191,7 +191,7 @@ export default function PatientHistoryPage() {
                                     initial={{ opacity: 0, x: -20 }}
                                     animate={{ opacity: 1, x: 0 }}
                                     transition={{ delay: index * 0.05 }}
-                                    className="p-4 bg-white/5 rounded-xl border border-white/10"
+                                    className="p-4 bg-white/5 rounded-xl border border-line"
                                 >
                                     <div className="flex items-start justify-between">
                                         <div className="flex gap-3">
@@ -200,7 +200,7 @@ export default function PatientHistoryPage() {
                                             </div>
                                             <div>
                                                 <h3 className="font-bold text-white">{test.testName}</h3>
-                                                <p className="text-sm text-indigo-300">
+                                                <p className="text-sm text-slate-400">
                                                     {new Date(test.date).toLocaleDateString()}
                                                 </p>
                                                 {test.resultUrl && (
@@ -233,7 +233,7 @@ export default function PatientHistoryPage() {
                 <GlassCard>
                     <h2 className="text-xl font-bold text-white mb-4">Vital Signs History</h2>
                     {history.vitals.length === 0 ? (
-                        <div className="text-center py-8 text-indigo-300">No vitals recorded yet</div>
+                        <div className="text-center py-8 text-slate-400">No vitals recorded yet</div>
                     ) : (
                         <div className="space-y-4">
                             {history.vitals.map((vital: any, index: number) => (
@@ -242,35 +242,35 @@ export default function PatientHistoryPage() {
                                     initial={{ opacity: 0, x: -20 }}
                                     animate={{ opacity: 1, x: 0 }}
                                     transition={{ delay: index * 0.05 }}
-                                    className="p-4 bg-white/5 rounded-xl border border-white/10"
+                                    className="p-4 bg-white/5 rounded-xl border border-line"
                                 >
                                     <div className="flex items-start justify-between mb-3">
-                                        <p className="text-sm text-indigo-300">
+                                        <p className="text-sm text-slate-400">
                                             {new Date(vital.recordedAt).toLocaleString()}
                                         </p>
                                     </div>
                                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                                         <div className="bg-white/5 p-3 rounded-lg">
-                                            <p className="text-xs text-indigo-400">Blood Pressure</p>
+                                            <p className="text-xs text-slate-500">Blood Pressure</p>
                                             <p className="text-lg font-bold text-white">{vital.bloodPressure}</p>
                                         </div>
                                         <div className="bg-white/5 p-3 rounded-lg">
-                                            <p className="text-xs text-indigo-400">Temperature</p>
+                                            <p className="text-xs text-slate-500">Temperature</p>
                                             <p className="text-lg font-bold text-white">{vital.temperature}°C</p>
                                         </div>
                                         <div className="bg-white/5 p-3 rounded-lg">
-                                            <p className="text-xs text-indigo-400">Pulse</p>
+                                            <p className="text-xs text-slate-500">Pulse</p>
                                             <p className="text-lg font-bold text-white">{vital.pulse} BPM</p>
                                         </div>
                                         {vital.oxygenLevel && (
                                             <div className="bg-white/5 p-3 rounded-lg">
-                                                <p className="text-xs text-indigo-400">SpO2</p>
+                                                <p className="text-xs text-slate-500">SpO2</p>
                                                 <p className="text-lg font-bold text-white">{vital.oxygenLevel}%</p>
                                             </div>
                                         )}
                                     </div>
                                     {vital.notes && (
-                                        <p className="text-sm text-indigo-200 mt-3 bg-white/5 p-2 rounded">
+                                        <p className="text-sm text-slate-400 mt-3 bg-white/5 p-2 rounded">
                                             Notes: {vital.notes}
                                         </p>
                                     )}

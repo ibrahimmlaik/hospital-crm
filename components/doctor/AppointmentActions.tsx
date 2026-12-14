@@ -34,7 +34,7 @@ export default function AppointmentActions({ appointmentId, patientId }: Appoint
     };
 
     return (
-        <div className="flex gap-2 mt-4 pt-4 border-t border-white/10">
+        <div className="flex gap-2 mt-4 pt-4 border-t border-line">
             <button
                 onClick={() => handleStatusUpdate("COMPLETED")}
                 disabled={loading}
@@ -43,12 +43,10 @@ export default function AppointmentActions({ appointmentId, patientId }: Appoint
                 <CheckCircle size={16} />
                 Mark Complete
             </button>
-            <Link href={`/doctor/prescriptions/create?patientId=${patientId}`}>
-                <button className="flex items-center gap-2 px-4 py-2 bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 rounded-lg transition-colors text-sm font-medium">
+            <Link href={`/doctor/prescriptions/create?patientId=${patientId}`} className="flex items-center gap-2 px-4 py-2 bg-accent/15 hover:bg-accent/25 text-blue-300 rounded-lg transition-colors text-sm font-medium">
                     <Pill size={16} />
                     Create Prescription
-                </button>
-            </Link>
+                </Link>
             <button
                 onClick={() => handleStatusUpdate("CANCELLED")}
                 disabled={loading}

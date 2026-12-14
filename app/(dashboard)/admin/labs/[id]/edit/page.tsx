@@ -18,14 +18,12 @@ export default async function EditLabPage({ params }: { params: Promise<{ id: st
     return (
         <div className="space-y-8">
             <div className="flex items-center gap-4">
-                <Link href={`/admin/labs/${id}`}>
-                    <button className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-all">
+                <Link href={`/admin/labs/${id}`} className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-all">
                         <ArrowLeft size={20} />
-                    </button>
-                </Link>
+                    </Link>
                 <div>
-                    <h1 className="text-3xl font-bold text-white">Edit Lab</h1>
-                    <p className="text-indigo-200">Update lab details for {lab.name}</p>
+                    <h1 className="text-2xl font-semibold text-white">Edit Lab</h1>
+                    <p className="text-slate-400">Update lab details for {lab.name}</p>
                 </div>
             </div>
 

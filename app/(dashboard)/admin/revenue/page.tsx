@@ -9,8 +9,8 @@ export default async function AdminRevenuePage() {
     return (
         <div className="space-y-8">
             <div>
-                <h1 className="text-3xl font-bold text-white">Revenue Dashboard</h1>
-                <p className="text-indigo-200">Track hospital income from patient payments</p>
+                <h1 className="text-2xl font-semibold text-white">Revenue Dashboard</h1>
+                <p className="text-slate-400">Track hospital income from patient payments</p>
             </div>
 
             {/* Summary Cards */}
@@ -21,7 +21,7 @@ export default async function AdminRevenuePage() {
                             <DollarSign size={24} />
                         </div>
                         <div>
-                            <p className="text-xs text-indigo-300 uppercase tracking-wider">Total Revenue</p>
+                            <p className="text-xs text-slate-400 uppercase tracking-wider">Total Revenue</p>
                             <h3 className="text-2xl font-bold text-white">PKR {stats.totalRevenue.toLocaleString()}</h3>
                         </div>
                     </div>
@@ -33,7 +33,7 @@ export default async function AdminRevenuePage() {
                             <TrendingUp size={24} />
                         </div>
                         <div>
-                            <p className="text-xs text-indigo-300 uppercase tracking-wider">This Month</p>
+                            <p className="text-xs text-slate-400 uppercase tracking-wider">This Month</p>
                             <h3 className="text-2xl font-bold text-white">PKR {stats.monthlyRevenue.toLocaleString()}</h3>
                         </div>
                     </div>
@@ -45,7 +45,7 @@ export default async function AdminRevenuePage() {
                             <CheckCircle size={24} />
                         </div>
                         <div>
-                            <p className="text-xs text-indigo-300 uppercase tracking-wider">Paid Invoices</p>
+                            <p className="text-xs text-slate-400 uppercase tracking-wider">Paid Invoices</p>
                             <h3 className="text-2xl font-bold text-white">{stats.paidCount}</h3>
                         </div>
                     </div>
@@ -57,7 +57,7 @@ export default async function AdminRevenuePage() {
                             <XCircle size={24} />
                         </div>
                         <div>
-                            <p className="text-xs text-indigo-300 uppercase tracking-wider">Unpaid Invoices</p>
+                            <p className="text-xs text-slate-400 uppercase tracking-wider">Unpaid Invoices</p>
                             <h3 className="text-2xl font-bold text-white">{stats.unpaidCount}</h3>
                         </div>
                     </div>
@@ -70,15 +70,15 @@ export default async function AdminRevenuePage() {
                     <h3 className="font-bold text-white mb-4 flex items-center gap-2">
                         <BarChart3 size={20} className="text-teal-400" /> Payment Collection Rate
                     </h3>
-                    <div className="w-full bg-white/5 rounded-full h-6 overflow-hidden border border-white/10">
+                    <div className="w-full bg-white/5 rounded-full h-6 overflow-hidden border border-line">
                         <div
-                            className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-1000 flex items-center justify-center text-[11px] font-bold text-white"
+                            className="h-full bg-accent hover:bg-accent-hover rounded-full transition-all duration-1000 flex items-center justify-center text-[11px] font-bold text-white"
                             style={{ width: `${Math.round((stats.paidCount / stats.totalBills) * 100)}%` }}
                         >
                             {Math.round((stats.paidCount / stats.totalBills) * 100)}% Collected
                         </div>
                     </div>
-                    <div className="flex justify-between mt-2 text-xs text-indigo-300">
+                    <div className="flex justify-between mt-2 text-xs text-slate-400">
                         <span>{stats.paidCount} Paid</span>
                         <span>{stats.unpaidCount} Unpaid</span>
                     </div>

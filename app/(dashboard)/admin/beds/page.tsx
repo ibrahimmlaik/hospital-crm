@@ -22,12 +22,12 @@ export default async function BedsManagementPage() {
         <div className="space-y-8">
             <div className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-3xl font-bold text-white">Bed Management</h1>
-                    <p className="text-indigo-200">Configure and manage hospital beds</p>
+                    <h1 className="text-2xl font-semibold text-white">Bed Management</h1>
+                    <p className="text-slate-400">Configure and manage hospital beds</p>
                 </div>
                 <Link
                     href="/admin/beds/create"
-                    className="flex items-center gap-2 px-4 py-2 bg-teal-500 hover:bg-teal-400 text-white rounded-lg font-bold transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 bg-accent hover:bg-accent-hover text-white rounded-lg font-bold transition-colors"
                 >
                     <Plus size={20} />
                     Add Bed
@@ -43,7 +43,7 @@ export default async function BedsManagementPage() {
                                 <BedDouble size={24} />
                             </div>
                             <div>
-                                <p className="text-sm text-indigo-200">Total Beds</p>
+                                <p className="text-sm text-slate-400">Total Beds</p>
                                 <h3 className="text-2xl font-bold text-white">{stats.total}</h3>
                             </div>
                         </div>
@@ -54,7 +54,7 @@ export default async function BedsManagementPage() {
                                 <BedDouble size={24} />
                             </div>
                             <div>
-                                <p className="text-sm text-indigo-200">Available</p>
+                                <p className="text-sm text-slate-400">Available</p>
                                 <h3 className="text-2xl font-bold text-white">{stats.available}</h3>
                             </div>
                         </div>
@@ -65,7 +65,7 @@ export default async function BedsManagementPage() {
                                 <BedDouble size={24} />
                             </div>
                             <div>
-                                <p className="text-sm text-indigo-200">Occupied</p>
+                                <p className="text-sm text-slate-400">Occupied</p>
                                 <h3 className="text-2xl font-bold text-white">{stats.occupied}</h3>
                             </div>
                         </div>
@@ -76,18 +76,18 @@ export default async function BedsManagementPage() {
                                 <BedDouble size={24} />
                             </div>
                             <div>
-                                <p className="text-sm text-indigo-200">ICU</p>
+                                <p className="text-sm text-slate-400">ICU</p>
                                 <h3 className="text-2xl font-bold text-white">{stats.icu}</h3>
                             </div>
                         </div>
                     </GlassCard>
                     <GlassCard className="bg-indigo-500/10 border-indigo-500/20">
                         <div className="flex items-center gap-4">
-                            <div className="p-3 rounded-full bg-indigo-500/20 text-indigo-300">
+                            <div className="p-3 rounded-full bg-indigo-500/20 text-slate-400">
                                 <BedDouble size={24} />
                             </div>
                             <div>
-                                <p className="text-sm text-indigo-200">General</p>
+                                <p className="text-sm text-slate-400">General</p>
                                 <h3 className="text-2xl font-bold text-white">{stats.general}</h3>
                             </div>
                         </div>
@@ -100,7 +100,7 @@ export default async function BedsManagementPage() {
                 <GlassCard key={wardType}>
                     <h2 className="text-xl font-bold text-white mb-6">{wardType} Ward ({(wardBeds as any[]).length} beds)</h2>
                     {(wardBeds as any[]).length === 0 ? (
-                        <div className="text-center py-12 text-indigo-300">
+                        <div className="text-center py-12 text-slate-400">
                             <BedDouble className="mx-auto mb-4 opacity-50" size={48} />
                             <p>No beds in this ward</p>
                         </div>
@@ -122,7 +122,7 @@ export default async function BedsManagementPage() {
                                             />
                                             <div>
                                                 <p className="font-bold text-white">{bed.bedNumber}</p>
-                                                <p className="text-xs text-indigo-300">{bed.wardType}</p>
+                                                <p className="text-xs text-slate-400">{bed.wardType}</p>
                                             </div>
                                         </div>
                                         <span
@@ -137,9 +137,9 @@ export default async function BedsManagementPage() {
                                     {bed.patient && (
                                         <div className="mb-3 p-2 bg-white/5 rounded">
                                             <p className="text-sm text-white font-medium">{bed.patient.name}</p>
-                                            <p className="text-xs text-indigo-300">{bed.patient.phone}</p>
+                                            <p className="text-xs text-slate-400">{bed.patient.phone}</p>
                                             {bed.assignedAt && (
-                                                <p className="text-xs text-indigo-400 mt-1">
+                                                <p className="text-xs text-slate-500 mt-1">
                                                     Admitted: {new Date(bed.assignedAt).toLocaleDateString()}
                                                 </p>
                                             )}

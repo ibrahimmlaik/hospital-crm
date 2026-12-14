@@ -37,7 +37,7 @@ export default function UserTableClient({ users }: { users: any[] }) {
                 <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse min-w-[600px]">
                     <thead>
-                        <tr className="bg-white/5 text-indigo-200 text-sm uppercase tracking-wider">
+                        <tr className="bg-white/5 text-slate-400 text-sm uppercase tracking-wider">
                             <th className="p-4 sm:p-5 font-medium">Name</th>
                             <th className="p-4 sm:p-5 font-medium">Role</th>
                             <th className="p-4 sm:p-5 font-medium hidden sm:table-cell">Email</th>
@@ -45,12 +45,12 @@ export default function UserTableClient({ users }: { users: any[] }) {
                             <th className="p-4 sm:p-5 font-medium text-right">Actions</th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/5">
+                    <tbody className="divide-y divide-line">
                         {filteredUsers.map((user: any) => (
                             <tr key={user.id} className="hover:bg-white/5 transition-colors text-slate-300">
                                 <td className="p-4 sm:p-5 font-medium text-white">{user.name}</td>
                                 <td className="p-4 sm:p-5">
-                                    <span className="px-2 py-1 rounded text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 whitespace-nowrap">
+                                    <span className="px-2 py-1 rounded text-xs font-bold bg-indigo-500/20 text-slate-400 border border-indigo-500/30 whitespace-nowrap">
                                         {user.role.replace(/_/g, ' ')}
                                     </span>
                                 </td>
@@ -99,7 +99,7 @@ export default function UserTableClient({ users }: { users: any[] }) {
                         ))}
                         {filteredUsers.length === 0 && (
                             <tr>
-                                <td colSpan={5} className="p-8 text-center text-indigo-300">No users match your filters.</td>
+                                <td colSpan={5} className="p-8 text-center text-slate-400">No users match your filters.</td>
                             </tr>
                         )}
                     </tbody>

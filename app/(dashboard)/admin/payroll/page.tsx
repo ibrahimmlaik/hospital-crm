@@ -20,8 +20,8 @@ export default async function AdminPayrollPage() {
     return (
         <div className="space-y-8">
             <div>
-                <h1 className="text-3xl font-bold text-white">Payroll Management</h1>
-                <p className="text-indigo-200">Manage employee salaries and payroll</p>
+                <h1 className="text-2xl font-semibold text-white">Payroll Management</h1>
+                <p className="text-slate-400">Manage employee salaries and payroll</p>
             </div>
 
             {/* Stats */}
@@ -32,7 +32,7 @@ export default async function AdminPayrollPage() {
                             <DollarSign size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Total Payroll</p>
+                            <p className="text-sm text-slate-400">Total Payroll</p>
                             <h3 className="text-2xl font-bold text-white">PKR {totalPayroll.toFixed(2)}</h3>
                         </div>
                     </div>
@@ -44,7 +44,7 @@ export default async function AdminPayrollPage() {
                             <Clock size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Pending</p>
+                            <p className="text-sm text-slate-400">Pending</p>
                             <h3 className="text-2xl font-bold text-white">{pending}</h3>
                         </div>
                     </div>
@@ -56,7 +56,7 @@ export default async function AdminPayrollPage() {
                             <CheckCircle size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Approved</p>
+                            <p className="text-sm text-slate-400">Approved</p>
                             <h3 className="text-2xl font-bold text-white">{approved}</h3>
                         </div>
                     </div>
@@ -68,7 +68,7 @@ export default async function AdminPayrollPage() {
                             <Users size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Paid</p>
+                            <p className="text-sm text-slate-400">Paid</p>
                             <h3 className="text-2xl font-bold text-white">{paid}</h3>
                         </div>
                     </div>

@@ -87,14 +87,14 @@ export function StaffAssignmentList({ departmentId, assignedStaff, availableStaf
 
             {/* Assigned Staff List */}
             {assignedStaff.length === 0 ? (
-                <div className="text-center py-8 text-indigo-300">
+                <div className="text-center py-8 text-slate-400">
                     <Users className="mx-auto mb-2" size={32} />
                     <p>No staff assigned to this department yet</p>
                 </div>
             ) : (
                 <div className="space-y-2">
                     {assignedStaff.map((assignment) => (
-                        <div key={assignment.id} className="flex items-center justify-between p-4 bg-white/5 rounded-lg border border-white/10">
+                        <div key={assignment.id} className="flex items-center justify-between p-4 bg-white/5 rounded-lg border border-line">
                             <div>
                                 <div className="flex items-center gap-2">
                                     <p className="font-medium text-white">{assignment.user.name}</p>
@@ -102,7 +102,7 @@ export function StaffAssignmentList({ departmentId, assignedStaff, availableStaf
                                         {formatRole(assignment.user.role)}
                                     </span>
                                 </div>
-                                <p className="text-sm text-indigo-300">{assignment.user.email}</p>
+                                <p className="text-sm text-slate-400">{assignment.user.email}</p>
                             </div>
                             <button
                                 onClick={() => handleRemove(assignment.userId)}
@@ -126,17 +126,17 @@ export function StaffAssignmentList({ departmentId, assignedStaff, availableStaf
                     Assign Staff
                 </button>
             ) : (
-                <div className="p-4 bg-white/5 rounded-lg border border-white/10 space-y-4">
+                <div className="p-4 bg-white/5 rounded-lg border border-line space-y-4">
                     <h3 className="font-medium text-white">Assign New Staff</h3>
 
                     {unassignedStaff.length === 0 ? (
-                        <p className="text-indigo-300 text-sm">All available staff are already assigned</p>
+                        <p className="text-slate-400 text-sm">All available staff are already assigned</p>
                     ) : (
                         <>
                             <select
                                 value={selectedStaff}
                                 onChange={(e) => setSelectedStaff(e.target.value)}
-                                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                className="w-full px-4 py-3 bg-white/5 border border-line rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                             >
                                 <option value="">Select a staff member...</option>
                                 {unassignedStaff.map((staff) => (
@@ -150,7 +150,7 @@ export function StaffAssignmentList({ departmentId, assignedStaff, availableStaf
                                 <button
                                     onClick={handleAssign}
                                     disabled={isPending}
-                                    className="flex-1 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-400 hover:to-pink-400 disabled:from-gray-500 disabled:to-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-all disabled:cursor-not-allowed"
+                                    className="flex-1 bg-accent hover:bg-accent-hover disabled:from-gray-500 disabled:to-gray-600 text-white font-medium py-2 px-4 rounded-lg transition-all disabled:cursor-not-allowed"
                                 >
                                     {isPending ? "Assigning..." : "Assign"}
                                 </button>

@@ -47,12 +47,12 @@ export default function StaffAppointmentsPage() {
         <div className="space-y-8">
             <div className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-3xl font-bold text-white">Appointments</h1>
-                    <p className="text-indigo-200">Schedule and manage patient appointments</p>
+                    <h1 className="text-2xl font-semibold text-white">Appointments</h1>
+                    <p className="text-slate-400">Schedule and manage patient appointments</p>
                 </div>
                 <button
                     onClick={() => setShowCreateForm(!showCreateForm)}
-                    className="flex items-center gap-2 px-4 py-2 bg-teal-500 hover:bg-teal-400 text-white rounded-lg font-bold transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 bg-accent hover:bg-accent-hover text-white rounded-lg font-bold transition-colors"
                 >
                     <Plus size={18} />
                     Book Appointment
@@ -66,30 +66,30 @@ export default function StaffAppointmentsPage() {
                     <form action={formAction} className="space-y-4">
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <label className="text-sm font-medium text-indigo-300 mb-2 block">Patient</label>
+                                <label className="text-sm font-medium text-slate-400 mb-2 block">Patient</label>
                                 <select
                                     name="patientId"
                                     required
-                                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-teal-500/50"
+                                    className="w-full bg-white/5 border border-line rounded-lg px-4 py-2 text-white focus:outline-none focus:border-accent"
                                 >
                                     <option value="">Select patient...</option>
                                     {patients.map(patient => (
-                                        <option key={patient.id} value={patient.id} className="bg-[#0f172a]">
+                                        <option key={patient.id} value={patient.id} className="bg-surface">
                                             {patient.name} - {patient.phone}
                                         </option>
                                     ))}
                                 </select>
                             </div>
                             <div>
-                                <label className="text-sm font-medium text-indigo-300 mb-2 block">Doctor</label>
+                                <label className="text-sm font-medium text-slate-400 mb-2 block">Doctor</label>
                                 <select
                                     name="doctorId"
                                     required
-                                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-teal-500/50"
+                                    className="w-full bg-white/5 border border-line rounded-lg px-4 py-2 text-white focus:outline-none focus:border-accent"
                                 >
                                     <option value="">Select doctor...</option>
                                     {doctors.map(doctor => (
-                                        <option key={doctor.id} value={doctor.id} className="bg-[#0f172a]">
+                                        <option key={doctor.id} value={doctor.id} className="bg-surface">
                                             Dr. {doctor.user.name} - {doctor.specialization}
                                         </option>
                                     ))}
@@ -99,32 +99,32 @@ export default function StaffAppointmentsPage() {
 
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <label className="text-sm font-medium text-indigo-300 mb-2 block">Date</label>
+                                <label className="text-sm font-medium text-slate-400 mb-2 block">Date</label>
                                 <input
                                     type="date"
                                     name="date"
                                     required
                                     min={new Date().toISOString().split('T')[0]}
-                                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-teal-500/50"
+                                    className="w-full bg-white/5 border border-line rounded-lg px-4 py-2 text-white focus:outline-none focus:border-accent"
                                 />
                             </div>
                             <div>
-                                <label className="text-sm font-medium text-indigo-300 mb-2 block">Time</label>
+                                <label className="text-sm font-medium text-slate-400 mb-2 block">Time</label>
                                 <input
                                     type="time"
                                     name="time"
                                     required
-                                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-teal-500/50"
+                                    className="w-full bg-white/5 border border-line rounded-lg px-4 py-2 text-white focus:outline-none focus:border-accent"
                                 />
                             </div>
                         </div>
 
                         <div>
-                            <label className="text-sm font-medium text-indigo-300 mb-2 block">Service</label>
+                            <label className="text-sm font-medium text-slate-400 mb-2 block">Service</label>
                             <select
                                 name="service"
                                 required
-                                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-teal-500/50"
+                                className="w-full bg-white/5 border border-line rounded-lg px-4 py-2 text-white focus:outline-none focus:border-accent"
                             >
                                 <option value="">Select service...</option>
 
@@ -171,12 +171,12 @@ export default function StaffAppointmentsPage() {
                         </div>
 
                         <div>
-                            <label className="text-sm font-medium text-indigo-300 mb-2 block">Reason (Optional)</label>
+                            <label className="text-sm font-medium text-slate-400 mb-2 block">Reason (Optional)</label>
                             <textarea
                                 name="reason"
                                 rows={3}
                                 placeholder="Reason for visit..."
-                                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-teal-500/50"
+                                className="w-full bg-white/5 border border-line rounded-lg px-4 py-2 text-white focus:outline-none focus:border-accent"
                             />
                         </div>
 
@@ -202,7 +202,7 @@ export default function StaffAppointmentsPage() {
                             <button
                                 type="submit"
                                 disabled={isPending}
-                                className="flex-1 px-4 py-2 bg-teal-500 hover:bg-teal-400 text-white rounded-lg font-bold transition-colors disabled:opacity-50"
+                                className="flex-1 px-4 py-2 bg-accent hover:bg-accent-hover text-white rounded-lg font-bold transition-colors disabled:opacity-50"
                             >
                                 {isPending ? "Booking..." : "Book Appointment"}
                             </button>
@@ -215,9 +215,9 @@ export default function StaffAppointmentsPage() {
             <GlassCard>
                 <h2 className="text-xl font-bold text-white mb-4">Recent Appointments</h2>
                 {loading ? (
-                    <div className="text-center py-8 text-indigo-300">Loading...</div>
+                    <div className="text-center py-8 text-slate-400">Loading...</div>
                 ) : appointments.length === 0 ? (
-                    <div className="text-center py-8 text-indigo-300">No appointments found</div>
+                    <div className="text-center py-8 text-slate-400">No appointments found</div>
                 ) : (
                     <div className="space-y-3">
                         {appointments.map((appointment, index) => (
@@ -226,7 +226,7 @@ export default function StaffAppointmentsPage() {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: index * 0.02 }}
-                                className="p-4 bg-white/5 rounded-xl border border-white/10"
+                                className="p-4 bg-white/5 rounded-xl border border-line"
                             >
                                 <div className="flex items-start justify-between">
                                     <div className="flex gap-3 flex-1">
@@ -235,17 +235,17 @@ export default function StaffAppointmentsPage() {
                                         </div>
                                         <div className="flex-1">
                                             <h3 className="font-bold text-white">{appointment.patient.name}</h3>
-                                            <p className="text-sm text-indigo-300">
+                                            <p className="text-sm text-slate-400">
                                                 Dr. {appointment.doctor.user.name}
                                             </p>
-                                            <div className="flex items-center gap-2 mt-2 text-xs text-indigo-400">
+                                            <div className="flex items-center gap-2 mt-2 text-xs text-slate-500">
                                                 <Calendar size={14} />
                                                 {new Date(appointment.date).toLocaleDateString()}
                                                 <Clock size={14} className="ml-2" />
                                                 {new Date(appointment.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                             </div>
                                             {appointment.reason && (
-                                                <p className="text-sm text-indigo-200 mt-2 bg-white/5 p-2 rounded">
+                                                <p className="text-sm text-slate-400 mt-2 bg-white/5 p-2 rounded">
                                                     {appointment.reason}
                                                 </p>
                                             )}

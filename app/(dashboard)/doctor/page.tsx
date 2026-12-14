@@ -14,7 +14,7 @@ export default async function DoctorDashboard() {
                 <GlassCard className="p-8 text-center">
                     <AlertTriangle className="mx-auto text-red-400 mb-4" size={48} />
                     <h3 className="text-xl font-bold text-white mb-2">Access Denied</h3>
-                    <p className="text-indigo-300">Unable to load doctor data.</p>
+                    <p className="text-slate-400">Unable to load doctor data.</p>
                 </GlassCard>
             </div>
         );
@@ -29,8 +29,8 @@ export default async function DoctorDashboard() {
     return (
         <div className="space-y-8">
             <div>
-                <h1 className="text-3xl font-bold text-white">{greeting}, Dr. {doctor.user.name}</h1>
-                <p className="text-indigo-200">Here is your daily overview • {doctor.departments?.[0]?.department?.name || "General"}</p>
+                <h1 className="text-2xl font-semibold text-white">{greeting}, Dr. {doctor.user.name}</h1>
+                <p className="text-slate-400">Here is your daily overview • {doctor.departments?.[0]?.department?.name || "General"}</p>
             </div>
 
             {/* Stats */}
@@ -41,7 +41,7 @@ export default async function DoctorDashboard() {
                             <Calendar size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Today's Appointments</p>
+                            <p className="text-sm text-slate-400">Today's Appointments</p>
                             <h3 className="text-2xl font-bold text-white">{stats.todayAppointments}</h3>
                         </div>
                     </div>
@@ -52,18 +52,18 @@ export default async function DoctorDashboard() {
                             <Clock size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Total Appointments</p>
+                            <p className="text-sm text-slate-400">Total Appointments</p>
                             <h3 className="text-2xl font-bold text-white">{stats.totalAppointments}</h3>
                         </div>
                     </div>
                 </GlassCard>
                 <GlassCard className="bg-indigo-500/10 border-indigo-500/20">
                     <div className="flex items-center gap-4">
-                        <div className="p-3 rounded-full bg-indigo-500/20 text-indigo-300">
+                        <div className="p-3 rounded-full bg-indigo-500/20 text-slate-400">
                             <CheckCircle size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Completed</p>
+                            <p className="text-sm text-slate-400">Completed</p>
                             <h3 className="text-2xl font-bold text-white">{stats.completedAppointments}</h3>
                         </div>
                     </div>
@@ -77,7 +77,7 @@ export default async function DoctorDashboard() {
             <GlassCard>
                 <h3 className="text-xl font-bold text-white mb-6">Today's Schedule</h3>
                 {todayAppointments.length === 0 ? (
-                    <div className="text-center py-12 text-indigo-300">
+                    <div className="text-center py-12 text-slate-400">
                         <Calendar className="mx-auto mb-4 opacity-50" size={48} />
                         <p>No appointments scheduled for today</p>
                     </div>
@@ -86,7 +86,7 @@ export default async function DoctorDashboard() {
                         {todayAppointments.map((appointment) => (
                             <div
                                 key={appointment.id}
-                                className="flex items-center justify-between p-4 bg-white/5 rounded-lg border border-white/10 hover:bg-white/10 transition-all"
+                                className="flex items-center justify-between p-4 bg-white/5 rounded-lg border border-line hover:bg-white/10 transition-all"
                             >
                                 <div className="flex items-center gap-4">
                                     <div className="p-3 bg-teal-500/20 rounded-lg">
@@ -94,7 +94,7 @@ export default async function DoctorDashboard() {
                                     </div>
                                     <div>
                                         <p className="font-medium text-white">{appointment.patient.user?.name || "Unknown Patient"}</p>
-                                        <p className="text-sm text-indigo-300">{appointment.reason || "General Consultation"}</p>
+                                        <p className="text-sm text-slate-400">{appointment.reason || "General Consultation"}</p>
                                     </div>
                                 </div>
                                 <div className="text-right">

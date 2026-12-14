@@ -68,20 +68,20 @@ export default function AdminFilterWrapper({
 
     return (
         <>
-            <div className="p-4 border-b border-white/10 bg-white/5 space-y-3">
+            <div className="p-4 border-b border-line bg-white/5 space-y-3">
                 <div className="flex gap-3">
                     <div className="relative flex-1">
-                        <Search className="absolute left-3 top-2.5 text-indigo-400 w-4 h-4" />
+                        <Search className="absolute left-3 top-2.5 text-slate-500 w-4 h-4" />
                         <input
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder={searchPlaceholder}
-                            className="w-full bg-[#0f172a]/50 border border-white/10 rounded-lg pl-9 pr-4 py-2 text-sm text-white focus:outline-none focus:border-teal-500/50 transition-colors"
+                            className="w-full bg-surface border border-line rounded-lg pl-9 pr-4 py-2 text-sm text-white focus:outline-none focus:border-accent transition-colors"
                         />
                         {searchQuery && (
                             <button
                                 onClick={() => setSearchQuery("")}
-                                className="absolute right-3 top-2.5 text-indigo-400 hover:text-white transition-colors"
+                                className="absolute right-3 top-2.5 text-slate-500 hover:text-white transition-colors"
                             >
                                 <X size={14} />
                             </button>
@@ -92,7 +92,7 @@ export default function AdminFilterWrapper({
                             onClick={() => setShowFilters(!showFilters)}
                             className={`flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition-colors ${activeFilterCount > 0
                                     ? "bg-teal-500/20 border-teal-500/30 text-teal-300"
-                                    : "bg-white/5 border-white/10 text-indigo-300 hover:text-white hover:bg-white/10"
+                                    : "bg-white/5 border-line text-slate-400 hover:text-white hover:bg-white/10"
                                 }`}
                         >
                             <Filter size={14} />
@@ -113,11 +113,11 @@ export default function AdminFilterWrapper({
                                 key={filter.key}
                                 value={activeFilters[filter.key] || ""}
                                 onChange={(e) => setActiveFilters(prev => ({ ...prev, [filter.key]: e.target.value }))}
-                                className="bg-[#0f172a]/50 border border-white/10 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-teal-500/50"
+                                className="bg-surface border border-line rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-accent"
                             >
                                 <option value="">{filter.label}</option>
                                 {filter.options.map(opt => (
-                                    <option key={opt.value} value={opt.value} className="bg-[#0f172a]">{opt.label}</option>
+                                    <option key={opt.value} value={opt.value} className="bg-surface">{opt.label}</option>
                                 ))}
                             </select>
                         ))}
@@ -134,7 +134,7 @@ export default function AdminFilterWrapper({
 
                 {/* Results Count */}
                 <div className="flex items-center justify-between">
-                    <p className="text-xs text-indigo-400">
+                    <p className="text-xs text-slate-500">
                         Showing {filteredData.length} of {data.length} results
                         {(searchQuery || activeFilterCount > 0) && (
                             <span className="text-teal-400 ml-1">(filtered)</span>

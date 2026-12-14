@@ -29,7 +29,7 @@ export default function RecordVitalsClient({ patientId }: { patientId: string })
         return (
             <button
                 onClick={() => setIsOpen(true)}
-                className="flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-white px-4 py-2 rounded-lg font-medium shadow-lg shadow-teal-500/20 transition-all hover:scale-105"
+                className="flex items-center gap-2 bg-accent hover:bg-accent-hover text-white px-4 py-2 rounded-lg font-medium transition-all hover:scale-105"
             >
                 <Plus size={18} /> Record New Vitals
             </button>
@@ -37,8 +37,8 @@ export default function RecordVitalsClient({ patientId }: { patientId: string })
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-            <div className="bg-[#1e293b] border border-white/10 p-6 rounded-2xl w-full max-w-md shadow-2xl relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
+            <div className="bg-surface-raised border border-line p-6 rounded-xl w-full max-w-md shadow-2xl relative">
                 <button
                     onClick={() => setIsOpen(false)}
                     className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors"
@@ -51,40 +51,40 @@ export default function RecordVitalsClient({ patientId }: { patientId: string })
                         <Activity className="text-teal-400" />
                         Log New Vitals
                     </h2>
-                    <p className="text-sm text-indigo-200 mt-1">Updates the patient's medical tracking history directly.</p>
+                    <p className="text-sm text-slate-400 mt-1">Updates the patient's medical tracking history directly.</p>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-indigo-100 ml-1">Heart Rate (bpm)</label>
+                            <label className="text-sm font-medium text-slate-300 ml-1">Heart Rate (bpm)</label>
                             <div className="relative">
                                 <Heart className="absolute left-3 top-3 text-rose-400 w-5 h-5 pointer-events-none" />
-                                <input name="pulse" type="number" required placeholder="72" className="w-full bg-slate-800 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-teal-500/50" />
+                                <input name="pulse" type="number" required placeholder="72" className="w-full bg-slate-800 border border-line rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-accent" />
                             </div>
                         </div>
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-indigo-100 ml-1">Temperature (°C)</label>
+                            <label className="text-sm font-medium text-slate-300 ml-1">Temperature (°C)</label>
                             <div className="relative">
                                 <Thermometer className="absolute left-3 top-3 text-amber-500 w-5 h-5 pointer-events-none" />
-                                <input name="temperature" type="number" step="0.1" required placeholder="37.0" className="w-full bg-slate-800 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-teal-500/50" />
+                                <input name="temperature" type="number" step="0.1" required placeholder="37.0" className="w-full bg-slate-800 border border-line rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-accent" />
                             </div>
                         </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-indigo-100 ml-1">Blood Pressure</label>
+                            <label className="text-sm font-medium text-slate-300 ml-1">Blood Pressure</label>
                             <div className="relative">
                                 <Activity className="absolute left-3 top-3 text-emerald-400 w-5 h-5 pointer-events-none" />
-                                <input name="bloodPressure" type="text" required placeholder="120/80" className="w-full bg-slate-800 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-teal-500/50" />
+                                <input name="bloodPressure" type="text" required placeholder="120/80" className="w-full bg-slate-800 border border-line rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-accent" />
                             </div>
                         </div>
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-indigo-100 ml-1">SpO2 (%) Optional</label>
+                            <label className="text-sm font-medium text-slate-300 ml-1">SpO2 (%) Optional</label>
                             <div className="relative">
                                 <Wind className="absolute left-3 top-3 text-sky-400 w-5 h-5 pointer-events-none" />
-                                <input name="oxygenLevel" type="number" placeholder="98" className="w-full bg-slate-800 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-teal-500/50" />
+                                <input name="oxygenLevel" type="number" placeholder="98" className="w-full bg-slate-800 border border-line rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-accent" />
                             </div>
                         </div>
                     </div>
@@ -96,10 +96,10 @@ export default function RecordVitalsClient({ patientId }: { patientId: string })
                     )}
 
                     <div className="pt-2 flex gap-3">
-                        <button type="button" onClick={() => setIsOpen(false)} className="flex-1 py-3 rounded-xl border border-white/10 text-white hover:bg-white/5 font-medium transition-colors">
+                        <button type="button" onClick={() => setIsOpen(false)} className="flex-1 py-3 rounded-xl border border-line text-white hover:bg-white/5 font-medium transition-colors">
                             Cancel
                         </button>
-                        <button type="submit" disabled={isPending} className="flex-1 flex justify-center items-center gap-2 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-white font-bold shadow-lg shadow-teal-500/20 transition-colors disabled:opacity-50">
+                        <button type="submit" disabled={isPending} className="flex-1 flex justify-center items-center gap-2 py-3 rounded-xl bg-accent hover:bg-accent-hover text-white font-bold transition-colors disabled:opacity-50">
                             {isPending ? <Loader2 className="w-5 h-5 animate-spin" /> : "Save Vitals"}
                         </button>
                     </div>

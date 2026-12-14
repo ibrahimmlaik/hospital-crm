@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getAdminDashboardStats, getMonthlyRevenueData, getSystemAlerts } from "@/actions/admin-dashboard";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Users, Activity, DollarSign, Calendar, Building2, Clock, AlertTriangle } from "lucide-react";
@@ -5,24 +6,35 @@ import { RevenueChart } from "@/components/admin/RevenueChart";
 
 export const dynamic = "force-dynamic";
 
+const COLOR_CLASSES: Record<string, string> = {
+    emerald: "bg-emerald-500/15 text-emerald-400",
+    blue: "bg-blue-500/15 text-blue-400",
+    violet: "bg-violet-500/15 text-violet-400",
+    teal: "bg-teal-500/15 text-teal-400",
+    pink: "bg-pink-500/15 text-pink-400",
+    orange: "bg-orange-500/15 text-orange-400",
+    red: "bg-red-500/15 text-red-400",
+};
+
 const StatCard = ({ title, value, icon: Icon, color, subtitle }: any) => (
-    <GlassCard className="flex items-center gap-4 relative overflow-hidden group">
-        <div className={`p-4 rounded-xl bg-${color}-500/20 text-${color}-400 group-hover:scale-110 transition-transform duration-300`}>
-            <Icon size={24} />
+    <GlassCard className="flex items-start justify-between gap-4 !p-4">
+        <div className="min-w-0">
+            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{title}</p>
+            <h3 className="text-2xl font-semibold text-white mt-1.5 tabular-nums">{value}</h3>
+            {subtitle && <p className="text-xs text-slate-400 mt-1">{subtitle}</p>}
         </div>
-        <div>
-            <p className="text-indigo-200 text-sm font-medium">{title}</p>
-            <h3 className="text-2xl font-bold text-white mt-1">{value}</h3>
-            {subtitle && <p className="text-xs text-indigo-300 mt-1">{subtitle}</p>}
+        <div className={`p-2 rounded-lg flex-shrink-0 ${COLOR_CLASSES[color] ?? COLOR_CLASSES.blue}`}>
+            <Icon size={18} />
         </div>
-        <div className={`absolute -right-4 -bottom-4 w-24 h-24 bg-${color}-500/10 rounded-full blur-2xl group-hover:bg-${color}-500/20 transition-colors`} />
     </GlassCard>
 );
 
 export default async function AdminDashboard() {
-    const stats = await getAdminDashboardStats();
-    const monthlyRevenue = await getMonthlyRevenueData();
-    const alerts = await getSystemAlerts();
+    const [stats, monthlyRevenue, alerts] = await Promise.all([
+        getAdminDashboardStats(),
+        getMonthlyRevenueData(),
+        getSystemAlerts(),
+    ]);
 
     // If stats is null, user is unauthorized or error occurred
     if (!stats) {
@@ -30,23 +42,23 @@ export default async function AdminDashboard() {
             <div className="flex items-center justify-center h-96">
                 <GlassCard className="p-8 text-center">
                     <AlertTriangle className="mx-auto text-red-400 mb-4" size={48} />
-                    <h3 className="text-xl font-bold text-white mb-2">Access Denied</h3>
-                    <p className="text-indigo-300">You don't have permission to view this page.</p>
+                    <h3 className="text-base font-semibold text-white mb-2">Access Denied</h3>
+                    <p className="text-slate-400">You don't have permission to view this page.</p>
                 </GlassCard>
             </div>
         );
     }
 
     return (
-        <div className="space-y-8">
+        <div className="space-y-6">
             {/* Header */}
             <div>
-                <h1 className="text-3xl font-bold text-white">Admin Overview</h1>
-                <p className="text-indigo-200">Real-time hospital statistics from database</p>
+                <h1 className="text-2xl font-semibold text-white">Admin Overview</h1>
+                <p className="text-sm text-slate-400">Real-time hospital statistics</p>
             </div>
 
             {/* Stats Grid - 100% Database Driven */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 <StatCard
                     title="Today's Revenue"
                     value={`PKR ${stats.todayRevenue.toLocaleString()}`}
@@ -78,7 +90,7 @@ export default async function AdminDashboard() {
             </div>
 
             {/* Secondary Stats */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <StatCard
                     title="Total Patients"
                     value={stats.totalPatients}
@@ -101,11 +113,11 @@ export default async function AdminDashboard() {
                 />
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 {/* Revenue Chart - Real Data */}
                 <GlassCard className="lg:col-span-2">
                     <div className="flex justify-between items-center mb-6">
-                        <h3 className="text-xl font-bold text-white">Monthly Revenue</h3>
+                        <h3 className="text-base font-semibold text-white">Monthly Revenue</h3>
                         <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">
                             {new Date().getFullYear()}
                         </span>
@@ -115,10 +127,10 @@ export default async function AdminDashboard() {
 
                 {/* System Alerts - Real Data */}
                 <GlassCard>
-                    <h3 className="text-xl font-bold text-white mb-6">System Alerts</h3>
+                    <h3 className="text-base font-semibold text-white mb-6">System Alerts</h3>
                     <div className="space-y-4">
                         {alerts.length === 0 ? (
-                            <div className="text-center py-8 text-indigo-300">
+                            <div className="text-center py-8 text-slate-400">
                                 <AlertTriangle className="mx-auto mb-2 opacity-50" size={32} />
                                 <p className="text-sm">No active alerts</p>
                             </div>
@@ -135,8 +147,8 @@ export default async function AdminDashboard() {
                                     />
                                     <div className="flex-1">
                                         <p className="text-sm text-slate-200 font-medium">{alert.title}</p>
-                                        <p className="text-xs text-indigo-300 mt-1">{alert.message}</p>
-                                        <p className="text-xs text-indigo-400 mt-1">
+                                        <p className="text-xs text-slate-400 mt-1">{alert.message}</p>
+                                        <p className="text-xs text-slate-500 mt-1">
                                             {new Date(alert.createdAt).toLocaleString()}
                                         </p>
                                     </div>
@@ -145,9 +157,9 @@ export default async function AdminDashboard() {
                         )}
                     </div>
                     {alerts.length > 0 && (
-                        <button className="w-full mt-6 py-2 rounded-lg bg-indigo-500/20 text-indigo-300 text-sm hover:bg-indigo-500/30 transition-colors">
+                        <Link href="/admin/settings" className="block text-center w-full mt-4 py-2 rounded-lg bg-indigo-500/20 text-slate-400 text-sm hover:bg-indigo-500/30 transition-colors">
                             View All Alerts
-                        </button>
+                        </Link>
                     )}
                 </GlassCard>
             </div>
@@ -156,14 +168,14 @@ export default async function AdminDashboard() {
             {stats.totalUsers === 0 && (
                 <GlassCard className="p-8 text-center border-2 border-amber-500/30">
                     <AlertTriangle className="mx-auto text-amber-400 mb-4" size={48} />
-                    <h3 className="text-xl font-bold text-white mb-2">No Data Available</h3>
-                    <p className="text-indigo-300 mb-4">
+                    <h3 className="text-base font-semibold text-white mb-2">No Data Available</h3>
+                    <p className="text-slate-400 mb-4">
                         The database is empty. Start by creating users, doctors, and patients.
                     </p>
                     <div className="flex gap-4 justify-center">
-                        <a href="/admin/users" className="px-4 py-2 bg-teal-500 hover:bg-teal-400 text-white rounded-lg transition-all">
+                        <Link href="/admin/users" className="px-4 py-2 bg-accent hover:bg-accent-hover text-white rounded-lg transition-all">
                             Create Users
-                        </a>
+                        </Link>
                     </div>
                 </GlassCard>
             )}

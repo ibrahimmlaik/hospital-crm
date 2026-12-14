@@ -24,8 +24,8 @@ export default async function EditUserPage({ params }: { params: Promise<{ id: s
     return (
         <div className="space-y-6">
             <div>
-                <h1 className="text-3xl font-bold text-white">Edit User</h1>
-                <p className="text-indigo-200">Update account details and permissions</p>
+                <h1 className="text-2xl font-semibold text-white">Edit User</h1>
+                <p className="text-slate-400">Update account details and permissions</p>
             </div>
 
             <UserForm

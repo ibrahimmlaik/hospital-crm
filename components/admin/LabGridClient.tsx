@@ -22,7 +22,7 @@ export default function LabGridClient({ labs }: { labs: any[] }) {
             {(filteredLabs) => (
                 <div className="p-6">
                     {filteredLabs.length === 0 ? (
-                        <div className="text-center py-12 text-indigo-300">
+                        <div className="text-center py-12 text-slate-400">
                             <TestTube2 className="mx-auto mb-4 opacity-50" size={48} />
                             <p>No labs match your search</p>
                         </div>
@@ -30,7 +30,7 @@ export default function LabGridClient({ labs }: { labs: any[] }) {
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {filteredLabs.map((lab: any) => (
                                 <Link key={lab.id} href={`/admin/labs/${lab.id}`}>
-                                    <div className="p-6 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all cursor-pointer h-full group">
+                                    <div className="p-6 rounded-xl border border-line bg-white/5 hover:bg-white/10 transition-all cursor-pointer h-full group">
                                         <div className="flex items-start justify-between mb-4">
                                             <div className="p-3 bg-cyan-500/20 rounded-full group-hover:bg-cyan-500/30 transition-colors">
                                                 <TestTube2 className="text-cyan-300" size={24} />
@@ -44,7 +44,7 @@ export default function LabGridClient({ labs }: { labs: any[] }) {
                                         </div>
 
                                         <h3 className="text-xl font-bold text-white mb-2">{lab.name}</h3>
-                                        <p className="text-sm text-indigo-300 mb-4 line-clamp-2">
+                                        <p className="text-sm text-slate-400 mb-4 line-clamp-2">
                                             {lab.description || "No description"}
                                         </p>
 

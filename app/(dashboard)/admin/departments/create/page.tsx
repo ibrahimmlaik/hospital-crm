@@ -7,14 +7,12 @@ export default function CreateDepartmentPage() {
     return (
         <div className="space-y-8">
             <div className="flex items-center gap-4">
-                <Link href="/admin/departments">
-                    <button className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-all">
+                <Link href="/admin/departments" className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-all">
                         <ArrowLeft size={20} />
-                    </button>
-                </Link>
+                    </Link>
                 <div>
-                    <h1 className="text-3xl font-bold text-white">Create Department</h1>
-                    <p className="text-indigo-200">Add a new department to the hospital</p>
+                    <h1 className="text-2xl font-semibold text-white">Create Department</h1>
+                    <p className="text-slate-400">Add a new department to the hospital</p>
                 </div>
             </div>
 

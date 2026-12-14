@@ -80,13 +80,13 @@ export default function PatientTableClient({ patients }: { patients: Patient[] }
             <GlassCard className="!p-4">
                 <div className="flex flex-col md:flex-row gap-4 items-start md:items-center">
                     <div className="relative flex-1 w-full">
-                        <Search className="absolute left-3 top-2.5 text-indigo-400" size={18} />
+                        <Search className="absolute left-3 top-2.5 text-slate-500" size={18} />
                         <input
                             type="text"
                             placeholder="Search by name, phone, email, address..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full bg-[#0f172a]/50 border border-white/10 rounded-lg pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-teal-500/50 transition-colors"
+                            className="w-full bg-surface border border-line rounded-lg pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-accent transition-colors"
                         />
                     </div>
 
@@ -94,7 +94,7 @@ export default function PatientTableClient({ patients }: { patients: Patient[] }
                         <select
                             value={genderFilter}
                             onChange={(e) => setGenderFilter(e.target.value)}
-                            className="bg-[#0f172a]/50 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-500/50"
+                            className="bg-surface border border-line rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-accent"
                         >
                             <option value="">All Genders</option>
                             <option value="Male">Male</option>
@@ -105,7 +105,7 @@ export default function PatientTableClient({ patients }: { patients: Patient[] }
                         <select
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className="bg-[#0f172a]/50 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-500/50"
+                            className="bg-surface border border-line rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-accent"
                         >
                             <option value="">All Statuses</option>
                             <option value="ACTIVE">Active</option>
@@ -124,7 +124,7 @@ export default function PatientTableClient({ patients }: { patients: Patient[] }
                     </div>
                 </div>
 
-                <div className="mt-3 text-xs text-indigo-400">
+                <div className="mt-3 text-xs text-slate-500">
                     Showing {filteredPatients.length} of {patients.length} patients
                     {activeFiltersCount > 0 && ` • ${activeFiltersCount} filter${activeFiltersCount > 1 ? 's' : ''} active`}
                 </div>
@@ -135,7 +135,7 @@ export default function PatientTableClient({ patients }: { patients: Patient[] }
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
-                            <tr className="bg-white/5 text-indigo-200 text-xs uppercase tracking-wider">
+                            <tr className="bg-white/5 text-slate-400 text-xs uppercase tracking-wider">
                                 <th className="p-5 font-medium">Patient</th>
                                 <th className="p-5 font-medium">Contact</th>
                                 <th className="p-5 font-medium">Age / DOB</th>
@@ -147,13 +147,13 @@ export default function PatientTableClient({ patients }: { patients: Patient[] }
                                 <th className="p-5 font-medium">Registered</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-white/5 text-sm text-slate-300">
+                        <tbody className="divide-y divide-line text-sm text-slate-300">
                             {filteredPatients.length === 0 ? (
                                 <tr>
                                     <td colSpan={9} className="p-12 text-center">
                                         <User className="mx-auto mb-3 opacity-30" size={40} />
-                                        <p className="text-indigo-300">No patients found</p>
-                                        <p className="text-xs text-indigo-400 mt-1">Try adjusting your search or filters</p>
+                                        <p className="text-slate-400">No patients found</p>
+                                        <p className="text-xs text-slate-500 mt-1">Try adjusting your search or filters</p>
                                     </td>
                                 </tr>
                             ) : (
@@ -167,7 +167,7 @@ export default function PatientTableClient({ patients }: { patients: Patient[] }
                                                 <div>
                                                     <p className="font-bold text-white">{patient.name}</p>
                                                     {patient.address && (
-                                                        <p className="text-xs text-indigo-400 flex items-center gap-1 mt-0.5">
+                                                        <p className="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
                                                             <MapPin size={10} /> {patient.address}
                                                         </p>
                                                     )}
@@ -178,17 +178,17 @@ export default function PatientTableClient({ patients }: { patients: Patient[] }
                                             <div className="space-y-1">
                                                 {patient.phone && (
                                                     <p className="flex items-center gap-1.5 text-white">
-                                                        <Phone size={12} className="text-indigo-400" /> {patient.phone}
+                                                        <Phone size={12} className="text-slate-500" /> {patient.phone}
                                                     </p>
                                                 )}
                                                 {patient.user?.email && (
-                                                    <p className="text-xs text-indigo-400">{patient.user.email}</p>
+                                                    <p className="text-xs text-slate-500">{patient.user.email}</p>
                                                 )}
                                             </div>
                                         </td>
                                         <td className="p-5">
                                             <p className="text-white font-medium">{calculateAge(patient.dob)} yrs</p>
-                                            <p className="text-xs text-indigo-400">{formatDate(patient.dob)}</p>
+                                            <p className="text-xs text-slate-500">{formatDate(patient.dob)}</p>
                                         </td>
                                         <td className="p-5">
                                             <span className={`px-2.5 py-1 rounded-full text-xs font-bold border ${patient.gender === "Male"
@@ -225,7 +225,7 @@ export default function PatientTableClient({ patients }: { patients: Patient[] }
                                         <td className="p-5 text-center">
                                             <span className="text-white font-bold">{patient._count.bills}</span>
                                         </td>
-                                        <td className="p-5 text-indigo-300 text-xs">
+                                        <td className="p-5 text-slate-400 text-xs">
                                             {patient.user?.createdAt
                                                 ? formatDate(patient.user.createdAt)
                                                 : "—"

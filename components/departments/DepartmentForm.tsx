@@ -48,7 +48,7 @@ export function DepartmentForm({ department }: DepartmentFormProps) {
             )}
 
             <div>
-                <label htmlFor="name" className="block text-sm font-medium text-indigo-200 mb-2">
+                <label htmlFor="name" className="block text-sm font-medium text-slate-400 mb-2">
                     Department Name *
                 </label>
                 <input
@@ -57,13 +57,13 @@ export function DepartmentForm({ department }: DepartmentFormProps) {
                     name="name"
                     defaultValue={department?.name}
                     required
-                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-indigo-300/50 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                    className="w-full px-4 py-3 bg-white/5 border border-line rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-transparent"
                     placeholder="e.g., Cardiology, Orthopedics"
                 />
             </div>
 
             <div>
-                <label htmlFor="description" className="block text-sm font-medium text-indigo-200 mb-2">
+                <label htmlFor="description" className="block text-sm font-medium text-slate-400 mb-2">
                     Description
                 </label>
                 <textarea
@@ -71,7 +71,7 @@ export function DepartmentForm({ department }: DepartmentFormProps) {
                     name="description"
                     defaultValue={department?.description || ""}
                     rows={4}
-                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-indigo-300/50 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent resize-none"
+                    className="w-full px-4 py-3 bg-white/5 border border-line rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-transparent resize-none"
                     placeholder="Brief description of the department..."
                 />
             </div>
@@ -84,9 +84,9 @@ export function DepartmentForm({ department }: DepartmentFormProps) {
                         name="isActive"
                         value="true"
                         defaultChecked={department.isActive}
-                        className="w-5 h-5 rounded bg-white/5 border-white/10 text-teal-500 focus:ring-2 focus:ring-teal-500"
+                        className="w-5 h-5 rounded bg-white/5 border-line text-teal-500 focus:ring-2 focus:ring-accent/30"
                     />
-                    <label htmlFor="isActive" className="text-sm font-medium text-indigo-200">
+                    <label htmlFor="isActive" className="text-sm font-medium text-slate-400">
                         Department is active
                     </label>
                 </div>
@@ -96,7 +96,7 @@ export function DepartmentForm({ department }: DepartmentFormProps) {
                 <button
                     type="submit"
                     disabled={isPending}
-                    className="flex-1 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 disabled:from-gray-500 disabled:to-gray-600 text-white font-bold py-3 px-6 rounded-lg shadow-lg shadow-teal-500/20 transition-all disabled:cursor-not-allowed"
+                    className="flex-1 bg-accent hover:bg-accent-hover disabled:from-gray-500 disabled:to-gray-600 text-white font-medium py-2 px-4 rounded-lg text-sm transition-all disabled:cursor-not-allowed"
                 >
                     {isPending ? "Saving..." : department ? "Update Department" : "Create Department"}
                 </button>

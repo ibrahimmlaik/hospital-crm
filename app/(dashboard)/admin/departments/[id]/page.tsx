@@ -25,14 +25,12 @@ export default async function DepartmentDetailPage({ params }: { params: Promise
             {/* Header */}
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                    <Link href="/admin/departments">
-                        <button className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-all">
+                    <Link href="/admin/departments" className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-all">
                             <ArrowLeft size={20} />
-                        </button>
-                    </Link>
+                        </Link>
                     <div>
                         <div className="flex items-center gap-3">
-                            <h1 className="text-3xl font-bold text-white">{department.name}</h1>
+                            <h1 className="text-2xl font-semibold text-white">{department.name}</h1>
                             <span className={`px-3 py-1 rounded-full text-xs font-bold ${department.isActive
                                 ? "bg-emerald-500/20 text-emerald-300"
                                 : "bg-red-500/20 text-red-300"
@@ -40,15 +38,13 @@ export default async function DepartmentDetailPage({ params }: { params: Promise
                                 {department.isActive ? "Active" : "Inactive"}
                             </span>
                         </div>
-                        <p className="text-indigo-200">{department.description || "No description"}</p>
+                        <p className="text-slate-400">{department.description || "No description"}</p>
                     </div>
                 </div>
-                <Link href={`/admin/departments/${departmentId}/edit`}>
-                    <button className="bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-400 hover:to-indigo-400 text-white font-bold py-3 px-6 rounded-lg shadow-lg shadow-blue-500/20 transition-all flex items-center gap-2">
+                <Link href={`/admin/departments/${departmentId}/edit`} className="bg-accent hover:bg-accent-hover text-white font-medium py-2 px-4 rounded-lg text-sm transition-all flex items-center gap-2">
                         <Edit size={20} />
                         Edit Department
-                    </button>
-                </Link>
+                    </Link>
             </div>
 
             {/* Stats */}
@@ -60,7 +56,7 @@ export default async function DepartmentDetailPage({ params }: { params: Promise
                                 <UserPlus size={24} />
                             </div>
                             <div>
-                                <p className="text-sm text-indigo-200">Doctors</p>
+                                <p className="text-sm text-slate-400">Doctors</p>
                                 <h3 className="text-2xl font-bold text-white">{stats.totalDoctors}</h3>
                             </div>
                         </div>
@@ -72,7 +68,7 @@ export default async function DepartmentDetailPage({ params }: { params: Promise
                                 <Users size={24} />
                             </div>
                             <div>
-                                <p className="text-sm text-indigo-200">Staff</p>
+                                <p className="text-sm text-slate-400">Staff</p>
                                 <h3 className="text-2xl font-bold text-white">{stats.totalStaff}</h3>
                             </div>
                         </div>
@@ -84,7 +80,7 @@ export default async function DepartmentDetailPage({ params }: { params: Promise
                                 <Building2 size={24} />
                             </div>
                             <div>
-                                <p className="text-sm text-indigo-200">Total Employees</p>
+                                <p className="text-sm text-slate-400">Total Employees</p>
                                 <h3 className="text-2xl font-bold text-white">{stats.totalEmployees}</h3>
                             </div>
                         </div>
@@ -96,7 +92,7 @@ export default async function DepartmentDetailPage({ params }: { params: Promise
                                 <Activity size={24} />
                             </div>
                             <div>
-                                <p className="text-sm text-indigo-200">Appointments (This Month)</p>
+                                <p className="text-sm text-slate-400">Appointments (This Month)</p>
                                 <h3 className="text-2xl font-bold text-white">{stats.totalAppointments}</h3>
                             </div>
                         </div>

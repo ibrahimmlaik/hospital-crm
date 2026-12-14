@@ -2,6 +2,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
+import { unstable_cache } from "next/cache";
 
 /**
  * Get Admin Dashboard Stats - 100% Database Driven
@@ -11,103 +12,62 @@ export async function getAdminDashboardStats() {
     if (!user || user.role !== "ADMIN") {
         return null;
     }
+    return getCachedDashboardStats();
+}
 
+// Shared by all admins; refreshed at most every 30 seconds.
+const getCachedDashboardStats = unstable_cache(loadDashboardStats, ["admin-dashboard-stats"], {
+    revalidate: 30,
+    tags: ["admin-dashboard"],
+});
+
+async function loadDashboardStats() {
     try {
         const today = new Date();
         today.setHours(0, 0, 0, 0);
         const tomorrow = new Date(today);
         tomorrow.setDate(tomorrow.getDate() + 1);
 
-        // Get real counts from database
-        const [
-            totalUsers,
-            totalDoctors,
-            totalPatients,
-            todayAppointments,
-            totalAppointments,
-            completedAppointments,
-            pendingAppointments,
-            totalBills,
-            paidBills,
-            pendingBills,
-            totalRevenue,
-            todayRevenue,
-            activeDoctors,
-            activeStaff,
-            totalDepartments,
-            todayAttendance
-        ] = await Promise.all([
-            prisma.user.count({ where: { status: "ACTIVE" } }),
-            prisma.doctor.count(),
-            prisma.patient.count(),
-            prisma.appointment.count({
-                where: {
-                    date: {
-                        gte: today,
-                        lt: tomorrow
-                    }
-                }
-            }),
-            prisma.appointment.count(),
-            prisma.appointment.count({ where: { status: "COMPLETED" } }),
-            prisma.appointment.count({ where: { status: "PENDING" } }),
-            prisma.bill.count(),
-            prisma.bill.count({ where: { status: "PAID" } }),
-            prisma.bill.count({ where: { status: "PENDING" } }),
-            prisma.bill.aggregate({
-                where: { status: "PAID" },
-                _sum: { amount: true }
-            }),
-            prisma.bill.aggregate({
-                where: {
-                    status: "PAID",
-                    date: {
-                        gte: today,
-                        lt: tomorrow
-                    }
-                },
-                _sum: { amount: true }
-            }),
-            prisma.user.count({
-                where: {
-                    role: "DOCTOR",
-                    status: "ACTIVE"
-                }
-            }),
-            prisma.user.count({
-                where: {
-                    role: { in: ["STAFF_NURSE", "STAFF_RECEPTION", "STAFF_LAB", "STAFF_PHARMACY"] },
-                    status: "ACTIVE"
-                }
-            }),
-            prisma.department.count({ where: { isActive: true } }),
-            prisma.attendance.count({
-                where: {
-                    date: {
-                        gte: today,
-                        lt: tomorrow
-                    }
-                }
-            })
-        ]);
+        // One round trip instead of 16 separate queries: on serverless the
+        // connection pool is often 1, so separate queries ran one after another.
+        const [r] = await prisma.$queryRaw<Array<Record<string, number | null>>>`
+            SELECT
+                (SELECT COUNT(*) FROM "User" WHERE status = 'ACTIVE')::int AS "totalUsers",
+                (SELECT COUNT(*) FROM "Doctor")::int AS "totalDoctors",
+                (SELECT COUNT(*) FROM "Patient")::int AS "totalPatients",
+                (SELECT COUNT(*) FROM "Appointment" WHERE date >= ${today} AND date < ${tomorrow})::int AS "todayAppointments",
+                (SELECT COUNT(*) FROM "Appointment")::int AS "totalAppointments",
+                (SELECT COUNT(*) FROM "Appointment" WHERE status = 'COMPLETED')::int AS "completedAppointments",
+                (SELECT COUNT(*) FROM "Appointment" WHERE status = 'PENDING')::int AS "pendingAppointments",
+                (SELECT COUNT(*) FROM "Bill")::int AS "totalBills",
+                (SELECT COUNT(*) FROM "Bill" WHERE status = 'PAID')::int AS "paidBills",
+                (SELECT COUNT(*) FROM "Bill" WHERE status = 'PENDING')::int AS "pendingBills",
+                (SELECT COALESCE(SUM(amount), 0) FROM "Bill" WHERE status = 'PAID')::float8 AS "totalRevenue",
+                (SELECT COALESCE(SUM(amount), 0) FROM "Bill" WHERE status = 'PAID' AND date >= ${today} AND date < ${tomorrow})::float8 AS "todayRevenue",
+                (SELECT COUNT(*) FROM "User" WHERE role = 'DOCTOR' AND status = 'ACTIVE')::int AS "activeDoctors",
+                (SELECT COUNT(*) FROM "User" WHERE role IN ('STAFF_NURSE', 'STAFF_RECEPTION', 'STAFF_LAB', 'STAFF_PHARMACY') AND status = 'ACTIVE')::int AS "activeStaff",
+                (SELECT COUNT(*) FROM "Department" WHERE "isActive" = true)::int AS "totalDepartments",
+                (SELECT COUNT(*) FROM "Attendance" WHERE date >= ${today} AND date < ${tomorrow})::int AS "todayAttendance"
+        `;
 
+        const n = (k: string) => Number(r[k] ?? 0);
         return {
-            totalUsers,
-            totalDoctors,
-            totalPatients,
-            todayAppointments,
-            totalAppointments,
-            completedAppointments,
-            pendingAppointments,
-            totalBills,
-            paidBills,
-            pendingBills,
-            totalRevenue: totalRevenue._sum.amount || 0,
-            todayRevenue: todayRevenue._sum.amount || 0,
-            activeDoctors,
-            activeStaff,
-            totalDepartments,
-            todayAttendance
+            totalUsers: n("totalUsers"),
+            totalDoctors: n("totalDoctors"),
+            totalPatients: n("totalPatients"),
+            todayAppointments: n("todayAppointments"),
+            totalAppointments: n("totalAppointments"),
+            completedAppointments: n("completedAppointments"),
+            pendingAppointments: n("pendingAppointments"),
+            totalBills: n("totalBills"),
+            paidBills: n("paidBills"),
+            pendingBills: n("pendingBills"),
+            totalRevenue: n("totalRevenue"),
+            todayRevenue: n("todayRevenue"),
+            activeDoctors: n("activeDoctors"),
+            activeStaff: n("activeStaff"),
+            totalDepartments: n("totalDepartments"),
+            todayAttendance: n("todayAttendance"),
         };
     } catch (error) {
         console.error("Error fetching admin dashboard stats:", error);

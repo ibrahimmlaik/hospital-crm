@@ -12,8 +12,8 @@ export default function RegistrationClient({ doctors }: { doctors: any[] }) {
     return (
         <div className="max-w-4xl mx-auto space-y-8">
             <div>
-                <h1 className="text-3xl font-bold text-white">New Patient Registration</h1>
-                <p className="text-indigo-200">Enter patient details to generate ID</p>
+                <h1 className="text-2xl font-semibold text-white">New Patient Registration</h1>
+                <p className="text-slate-400">Enter patient details to generate ID</p>
             </div>
 
             <GlassCard>
@@ -21,29 +21,29 @@ export default function RegistrationClient({ doctors }: { doctors: any[] }) {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {/* Personal Info */}
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-indigo-100 ml-1">Full Name</label>
+                            <label className="text-sm font-medium text-slate-300 ml-1">Full Name</label>
                             <div className="relative">
-                                <User className="absolute left-3 top-3 text-indigo-400 w-5 h-5" />
-                                <input name="name" type="text" required className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-teal-500/50" placeholder="John Doe" />
+                                <User className="absolute left-3 top-3 text-slate-500 w-5 h-5" />
+                                <input name="name" type="text" required className="w-full bg-white/5 border border-line rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-accent" placeholder="John Doe" />
                             </div>
                         </div>
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-indigo-100 ml-1">Phone Number</label>
+                            <label className="text-sm font-medium text-slate-300 ml-1">Phone Number</label>
                             <div className="relative">
-                                <Phone className="absolute left-3 top-3 text-indigo-400 w-5 h-5" />
-                                <input name="phone" type="tel" required className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-teal-500/50" placeholder="+1 234 567 890" />
+                                <Phone className="absolute left-3 top-3 text-slate-500 w-5 h-5" />
+                                <input name="phone" type="tel" required className="w-full bg-white/5 border border-line rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-accent" placeholder="+1 234 567 890" />
                             </div>
                         </div>
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-indigo-100 ml-1">Date of Birth</label>
+                            <label className="text-sm font-medium text-slate-300 ml-1">Date of Birth</label>
                             <div className="relative">
-                                <Calendar className="absolute left-3 top-3 text-indigo-400 w-5 h-5" />
-                                <input name="dob" type="date" required className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-teal-500/50" />
+                                <Calendar className="absolute left-3 top-3 text-slate-500 w-5 h-5" />
+                                <input name="dob" type="date" required className="w-full bg-white/5 border border-line rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-accent" />
                             </div>
                         </div>
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-indigo-100 ml-1">Gender</label>
-                            <select name="gender" className="w-full bg-[#0f172a]/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-teal-500/50 appearance-none">
+                            <label className="text-sm font-medium text-slate-300 ml-1">Gender</label>
+                            <select name="gender" className="w-full bg-surface border border-line rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent appearance-none">
                                 <option>Male</option>
                                 <option>Female</option>
                                 <option>Other</option>
@@ -52,34 +52,34 @@ export default function RegistrationClient({ doctors }: { doctors: any[] }) {
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-sm font-medium text-indigo-100 ml-1">Address</label>
+                        <label className="text-sm font-medium text-slate-300 ml-1">Address</label>
                         <div className="relative">
-                            <MapPin className="absolute left-3 top-3 text-indigo-400 w-5 h-5" />
-                            <textarea name="address" className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-teal-500/50 h-24" placeholder="123 Main St, City..." />
+                            <MapPin className="absolute left-3 top-3 text-slate-500 w-5 h-5" />
+                            <textarea name="address" className="w-full bg-white/5 border border-line rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-accent h-24" placeholder="123 Main St, City..." />
                         </div>
                     </div>
 
-                    <div className="pt-4 border-t border-white/10">
+                    <div className="pt-4 border-t border-line">
                         <div className="flex items-center gap-3 mb-4">
                             <input
                                 type="checkbox"
                                 id="isDoctorFamily"
                                 checked={isDoctorFamily}
                                 onChange={(e) => setIsDoctorFamily(e.target.checked)}
-                                className="w-5 h-5 rounded border-white/10 bg-white/5 text-teal-500 focus:ring-teal-500 focus:ring-offset-[#0f172a]"
+                                className="w-5 h-5 rounded border-line bg-white/5 text-teal-500 focus:ring-accent/30 focus:ring-offset-[#0f172a]"
                             />
-                            <label htmlFor="isDoctorFamily" className="text-sm font-medium text-indigo-100">
+                            <label htmlFor="isDoctorFamily" className="text-sm font-medium text-slate-300">
                                 This patient is a Doctor or a Doctor's Family Member
                             </label>
                         </div>
 
                         {isDoctorFamily && (
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-4 bg-white/5 rounded-xl border border-white/10">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-4 bg-white/5 rounded-xl border border-line">
                                 <div className="space-y-2">
-                                    <label className="text-sm font-medium text-indigo-100 ml-1">Select Doctor</label>
+                                    <label className="text-sm font-medium text-slate-300 ml-1">Select Doctor</label>
                                     <div className="relative">
-                                        <Stethoscope className="absolute left-3 top-3 text-indigo-400 w-5 h-5 pointer-events-none" />
-                                        <select name="relatedDoctorId" className="w-full bg-[#0f172a]/80 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-teal-500/50 appearance-none">
+                                        <Stethoscope className="absolute left-3 top-3 text-slate-500 w-5 h-5 pointer-events-none" />
+                                        <select name="relatedDoctorId" className="w-full bg-surface border border-line rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-accent appearance-none">
                                             <option value="">Select a doctor...</option>
                                             {doctors.map(doc => (
                                                 <option key={doc.id} value={doc.id}>
@@ -90,12 +90,12 @@ export default function RegistrationClient({ doctors }: { doctors: any[] }) {
                                     </div>
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-sm font-medium text-indigo-100 ml-1">Family Title / Relation (Optional)</label>
+                                    <label className="text-sm font-medium text-slate-300 ml-1">Family Title / Relation (Optional)</label>
                                     <div className="relative">
-                                        <Users className="absolute left-3 top-3 text-indigo-400 w-5 h-5" />
-                                        <input name="familyMemberName" type="text" className="w-full bg-[#0f172a]/80 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-teal-500/50" placeholder="e.g. Spouse, Son, Mother" />
+                                        <Users className="absolute left-3 top-3 text-slate-500 w-5 h-5" />
+                                        <input name="familyMemberName" type="text" className="w-full bg-surface border border-line rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-accent" placeholder="e.g. Spouse, Son, Mother" />
                                     </div>
-                                    <p className="text-xs text-indigo-300 ml-1">Leave blank if the patient is the doctor themselves.</p>
+                                    <p className="text-xs text-slate-400 ml-1">Leave blank if the patient is the doctor themselves.</p>
                                 </div>
                             </div>
                         )}
@@ -113,10 +113,10 @@ export default function RegistrationClient({ doctors }: { doctors: any[] }) {
                     )}
 
                     <div className="pt-4 flex gap-4">
-                        <button type="button" onClick={() => window.history.back()} className="flex-1 py-3 rounded-xl border border-white/10 text-white hover:bg-white/5 font-medium transition-colors">
+                        <button type="button" onClick={() => window.history.back()} className="flex-1 py-3 rounded-xl border border-line text-white hover:bg-white/5 font-medium transition-colors">
                             Cancel
                         </button>
-                        <button type="submit" disabled={isPending} className="flex-1 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-white font-bold shadow-lg shadow-teal-500/20 transition-colors disabled:opacity-50">
+                        <button type="submit" disabled={isPending} className="flex-1 py-3 rounded-xl bg-accent hover:bg-accent-hover text-white font-bold transition-colors disabled:opacity-50">
                             {isPending ? "Registering..." : "Register Patient"}
                         </button>
                     </div>

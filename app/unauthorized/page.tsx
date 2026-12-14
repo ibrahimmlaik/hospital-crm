@@ -6,11 +6,9 @@ import { motion } from "framer-motion";
 
 export default function UnauthorizedPage() {
     return (
-        <div className="min-h-screen bg-[#0f172a] text-white flex items-center justify-center relative overflow-hidden">
+        <div className="min-h-screen bg-surface text-white flex items-center justify-center relative overflow-hidden">
             {/* Background Gradients */}
             <div className="absolute inset-0 z-0">
-                <div className="absolute top-[20%] right-[10%] w-[500px] h-[500px] bg-red-500/10 rounded-full blur-[120px]" />
-                <div className="absolute bottom-[20%] left-[10%] w-[400px] h-[400px] bg-orange-500/10 rounded-full blur-[100px]" />
             </div>
 
             <div className="relative z-10 max-w-2xl mx-auto px-6 text-center">
@@ -29,10 +27,10 @@ export default function UnauthorizedPage() {
 
                     {/* Error Code */}
                     <div>
-                        <h1 className="text-8xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-red-400 to-orange-400 mb-4">
+                        <h1 className="text-8xl font-bold bg-clip-text text-transparent bg-accent hover:bg-accent-hover mb-4">
                             403
                         </h1>
-                        <h2 className="text-3xl font-bold text-white mb-4">
+                        <h2 className="text-2xl font-semibold text-white mb-4">
                             Access Denied
                         </h2>
                         <p className="text-lg text-slate-400 max-w-md mx-auto">
@@ -42,15 +40,13 @@ export default function UnauthorizedPage() {
 
                     {/* Action Buttons */}
                     <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
-                        <Link href="/">
-                            <button className="px-6 py-3 rounded-xl bg-gradient-to-r from-teal-500 to-blue-600 hover:from-teal-400 hover:to-blue-500 text-white font-bold shadow-lg shadow-teal-500/25 flex items-center gap-2 transition-all transform hover:scale-105">
+                        <Link href="/" className="px-6 py-3 rounded-xl bg-accent hover:bg-accent-hover text-white font-bold flex items-center gap-2 transition-all transform hover:scale-105">
                                 <Home className="w-5 h-5" />
                                 Go to Home
-                            </button>
-                        </Link>
+                            </Link>
                         <button
                             onClick={() => window.history.back()}
-                            className="px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold backdrop-blur-md transition-all flex items-center gap-2"
+                            className="px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-line text-white font-semibold transition-all flex items-center gap-2"
                         >
                             <ArrowLeft className="w-5 h-5" />
                             Go Back
@@ -58,7 +54,7 @@ export default function UnauthorizedPage() {
                     </div>
 
                     {/* Additional Info */}
-                    <div className="pt-8 border-t border-white/10">
+                    <div className="pt-8 border-t border-line">
                         <p className="text-sm text-slate-500">
                             Error Code: <span className="text-red-400 font-mono">UNAUTHORIZED_ACCESS</span>
                         </p>

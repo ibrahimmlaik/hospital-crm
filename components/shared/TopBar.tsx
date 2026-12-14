@@ -35,11 +35,14 @@ export default function TopBar() {
             .catch(() => {});
     }, [loadNotifications]);
 
-    // Poll every 30 seconds
+    
     useEffect(() => {
         if (!userId) return;
-        const interval = setInterval(() => loadNotifications(userId), 30000);
-        return () => clearInterval(interval);
+        // Poll every 60s, only while the tab is visible; refresh on return.
+        const tick = () => { if (document.visibilityState === "visible") loadNotifications(userId); };
+        const interval = setInterval(tick, 60000);
+        document.addEventListener("visibilitychange", tick);
+        return () => { clearInterval(interval); document.removeEventListener("visibilitychange", tick); };
     }, [userId, loadNotifications]);
 
     const handleNotificationClick = async (notifId: string) => {
@@ -63,12 +66,12 @@ export default function TopBar() {
     const unreadCount = notifications.filter(n => !n.read).length;
 
     return (
-        <header className="h-14 sm:h-16 border-b border-white/10 bg-[#0f172a]/95 backdrop-blur-md sticky top-0 z-40 flex items-center gap-3 px-3 sm:px-6">
+        <header className="h-14 sm:h-16 border-b border-line bg-surface sticky top-0 z-40 flex items-center gap-3 px-3 sm:px-6">
 
             {/* ── Hamburger — mobile only ── */}
             <button
                 onClick={toggle}
-                className="lg:hidden p-2 rounded-lg hover:bg-white/5 text-indigo-300 hover:text-white transition-colors flex-shrink-0"
+                className="lg:hidden p-2 rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-colors flex-shrink-0"
                 aria-label="Open navigation menu"
             >
                 <Menu size={22} />
@@ -85,7 +88,7 @@ export default function TopBar() {
                 {/* Notifications */}
                 <button
                     onClick={() => setShowNotifications(!showNotifications)}
-                    className="relative p-2 rounded-lg hover:bg-white/5 text-indigo-300 hover:text-white transition-colors"
+                    className="relative p-2 rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-colors"
                     aria-label="Notifications"
                 >
                     <Bell size={18} />
@@ -110,24 +113,24 @@ export default function TopBar() {
 
                 {/* Notifications Dropdown */}
                 {showNotifications && (
-                    <div className="absolute top-12 right-0 w-[calc(100vw-2rem)] max-w-xs sm:w-80 bg-[#1e293b] border border-white/10 rounded-xl shadow-xl overflow-hidden z-50">
-                        <div className="p-4 border-b border-white/10 flex justify-between items-center">
+                    <div className="absolute top-12 right-0 w-[calc(100vw-2rem)] max-w-xs sm:w-80 bg-surface-raised border border-line rounded-xl shadow-xl overflow-hidden z-50">
+                        <div className="p-4 border-b border-line flex justify-between items-center">
                             <h3 className="font-bold text-white text-sm">Notifications</h3>
-                            <button onClick={() => setShowNotifications(false)} className="text-xs text-indigo-300 hover:text-white">Close</button>
+                            <button onClick={() => setShowNotifications(false)} className="text-xs text-slate-400 hover:text-white">Close</button>
                         </div>
                         <div className="max-h-64 overflow-y-auto">
                             {notifications.length === 0 ? (
-                                <div className="p-4 text-center text-indigo-400 text-sm">No notifications</div>
+                                <div className="p-4 text-center text-slate-500 text-sm">No notifications</div>
                             ) : (
                                 notifications.map((n) => (
                                     <div
                                         key={n.id}
                                         onClick={() => handleNotificationClick(n.id)}
-                                        className={`p-3 border-b border-white/5 hover:bg-white/5 cursor-pointer transition-colors ${!n.read ? 'bg-teal-500/5' : ''}`}
+                                        className={`p-3 border-b border-line hover:bg-white/5 cursor-pointer transition-colors ${!n.read ? 'bg-teal-500/5' : ''}`}
                                     >
                                         <p className="text-sm text-white font-medium">{n.title}</p>
-                                        <p className="text-xs text-indigo-300 mt-1 line-clamp-2">{n.message}</p>
-                                        <p className="text-xs text-indigo-400 mt-1">{formatTime(n.createdAt)}</p>
+                                        <p className="text-xs text-slate-400 mt-1 line-clamp-2">{n.message}</p>
+                                        <p className="text-xs text-slate-500 mt-1">{formatTime(n.createdAt)}</p>
                                     </div>
                                 ))
                             )}

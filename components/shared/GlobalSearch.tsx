@@ -82,24 +82,24 @@ export function GlobalSearch() {
             case "department": return "bg-blue-500/20 text-blue-300";
             case "appointment": return "bg-amber-500/20 text-amber-300";
             case "invoice": return "bg-emerald-500/20 text-emerald-300";
-            default: return "bg-indigo-500/20 text-indigo-300";
+            default: return "bg-indigo-500/20 text-slate-400";
         }
     };
 
     return (
         <div className="relative w-full max-w-xs sm:max-w-sm lg:max-w-xl" ref={containerRef}>
             <div className="relative group z-50">
-                <Search className="absolute left-3 top-2.5 text-indigo-400 w-4 h-4 sm:w-5 sm:h-5 group-focus-within:text-teal-400 transition-colors" />
+                <Search className="absolute left-3 top-2.5 text-slate-500 w-4 h-4 sm:w-5 sm:h-5 group-focus-within:text-teal-400 transition-colors" />
                 <input
                     type="text"
                     placeholder="Search..."
-                    className="w-full bg-[#0f172a]/50 border border-white/10 rounded-xl pl-9 sm:pl-10 pr-4 py-2 sm:py-2.5 text-sm text-indigo-100 placeholder-indigo-400/50 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500/40 transition-all"
+                    className="w-full bg-surface border border-line rounded-xl pl-9 sm:pl-10 pr-4 py-2 sm:py-2.5 text-sm text-slate-300 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all"
                     value={query}
                     onChange={(e) => handleChange(e.target.value)}
                     onFocus={() => setIsOpen(true)}
                 />
                 {query && (
-                    <button onClick={() => { setQuery(""); setResults([]); setIsOpen(false); }} className="absolute right-3 top-2.5 text-indigo-400 hover:text-white">
+                    <button onClick={() => { setQuery(""); setResults([]); setIsOpen(false); }} className="absolute right-3 top-2.5 text-slate-500 hover:text-white">
                         <X size={16} />
                     </button>
                 )}
@@ -111,16 +111,16 @@ export function GlobalSearch() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 10 }}
-                        className="absolute top-full left-0 right-0 mt-2 bg-[#1e293b] border border-white/10 rounded-xl shadow-2xl overflow-hidden z-[60]"
+                        className="absolute top-full left-0 right-0 mt-2 bg-surface-raised border border-line rounded-xl shadow-2xl overflow-hidden z-[60]"
                     >
                         {loading ? (
-                            <div className="p-6 flex items-center justify-center gap-2 text-indigo-300">
+                            <div className="p-6 flex items-center justify-center gap-2 text-slate-400">
                                 <Loader2 size={18} className="animate-spin" />
                                 <span className="text-sm">Searching...</span>
                             </div>
                         ) : results.length > 0 ? (
                             <div className="p-2">
-                                <div className="text-xs font-bold text-indigo-300 uppercase px-3 py-2">
+                                <div className="text-xs font-bold text-slate-400 uppercase px-3 py-2">
                                     {results.length} Result{results.length !== 1 ? "s" : ""} Found
                                 </div>
                                 {results.map((r, i) => (
@@ -134,17 +134,17 @@ export function GlobalSearch() {
                                         </div>
                                         <div className="flex-1 min-w-0">
                                             <h4 className="text-white font-medium text-sm group-hover:text-teal-300 transition-colors truncate">{r.title}</h4>
-                                            <p className="text-xs text-indigo-400 truncate">{r.subtitle}</p>
+                                            <p className="text-xs text-slate-500 truncate">{r.subtitle}</p>
                                         </div>
                                         <ArrowRight size={16} className="text-indigo-500 group-hover:text-white opacity-0 group-hover:opacity-100 transition-all -translate-x-2 group-hover:translate-x-0 flex-shrink-0" />
                                     </div>
                                 ))}
                             </div>
                         ) : (
-                            <div className="p-8 text-center text-indigo-300">
+                            <div className="p-8 text-center text-slate-400">
                                 <Search size={24} className="mx-auto mb-2 opacity-40" />
                                 <p className="text-sm">No results found for "{query}"</p>
-                                <p className="text-xs text-indigo-400 mt-1">Try searching by name, email, or department</p>
+                                <p className="text-xs text-slate-500 mt-1">Try searching by name, email, or department</p>
                             </div>
                         )}
                     </motion.div>

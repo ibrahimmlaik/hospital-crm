@@ -17,8 +17,8 @@ export default async function AdminAttendancePage() {
     return (
         <div className="space-y-8">
             <div>
-                <h1 className="text-3xl font-bold text-white">Attendance Management</h1>
-                <p className="text-indigo-200">Track and manage employee attendance</p>
+                <h1 className="text-2xl font-semibold text-white">Attendance Management</h1>
+                <p className="text-slate-400">Track and manage employee attendance</p>
             </div>
 
             {/* Stats */}
@@ -29,7 +29,7 @@ export default async function AdminAttendancePage() {
                             <Users size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Total Records</p>
+                            <p className="text-sm text-slate-400">Total Records</p>
                             <h3 className="text-2xl font-bold text-white">{totalRecords}</h3>
                         </div>
                     </div>
@@ -41,7 +41,7 @@ export default async function AdminAttendancePage() {
                             <Calendar size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Present</p>
+                            <p className="text-sm text-slate-400">Present</p>
                             <h3 className="text-2xl font-bold text-white">{present}</h3>
                         </div>
                     </div>
@@ -53,7 +53,7 @@ export default async function AdminAttendancePage() {
                             <Clock size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Total Hours</p>
+                            <p className="text-sm text-slate-400">Total Hours</p>
                             <h3 className="text-2xl font-bold text-white">{Math.round(totalHours)}</h3>
                         </div>
                     </div>
@@ -65,7 +65,7 @@ export default async function AdminAttendancePage() {
                             <TrendingUp size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Avg Hours/Day</p>
+                            <p className="text-sm text-slate-400">Avg Hours/Day</p>
                             <h3 className="text-2xl font-bold text-white">
                                 {totalRecords > 0 ? (totalHours / totalRecords).toFixed(1) : 0}
                             </h3>

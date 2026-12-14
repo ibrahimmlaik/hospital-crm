@@ -56,7 +56,7 @@ export default function BookAppointmentForm() {
     return (
         <GlassCard className="max-w-3xl mx-auto p-8">
             <h2 className="text-2xl font-bold text-white mb-2">Book an Appointment</h2>
-            <p className="text-indigo-200 mb-8">Schedule a consultation with our specialists.</p>
+            <p className="text-slate-400 mb-8">Schedule a consultation with our specialists.</p>
 
             {bookingStatus && (
                 <div className={`p-4 rounded-xl mb-6 flex items-center gap-3 ${bookingStatus.success ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400' : 'bg-red-500/10 border border-red-500/20 text-red-400'}`}>
@@ -69,13 +69,13 @@ export default function BookAppointmentForm() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Specialization */}
                     <div className="space-y-2">
-                        <label className="text-sm font-medium text-indigo-300 flex items-center gap-2">
+                        <label className="text-sm font-medium text-slate-400 flex items-center gap-2">
                             <Stethoscope size={16} /> Department
                         </label>
                         <select
                             value={selectedSpec}
                             onChange={(e) => setSelectedSpec(e.target.value)}
-                            className="w-full bg-[#0f172a]/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-teal-500/50 transition-colors"
+                            className="w-full bg-surface border border-line rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors"
                             required
                         >
                             <option value="">Select Department</option>
@@ -87,14 +87,14 @@ export default function BookAppointmentForm() {
 
                     {/* Doctor */}
                     <div className="space-y-2">
-                        <label className="text-sm font-medium text-indigo-300 flex items-center gap-2">
+                        <label className="text-sm font-medium text-slate-400 flex items-center gap-2">
                             <User size={16} /> Doctor
                         </label>
                         <select
                             name="doctorId"
                             value={selectedDoctor}
                             onChange={(e) => setSelectedDoctor(e.target.value)}
-                            className="w-full bg-[#0f172a]/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-teal-500/50 transition-colors disabled:opacity-50"
+                            className="w-full bg-surface border border-line rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors disabled:opacity-50"
                             disabled={!selectedSpec}
                             required
                         >
@@ -107,7 +107,7 @@ export default function BookAppointmentForm() {
 
                     {/* Date */}
                     <div className="space-y-2">
-                        <label className="text-sm font-medium text-indigo-300 flex items-center gap-2">
+                        <label className="text-sm font-medium text-slate-400 flex items-center gap-2">
                             <Calendar size={16} /> Preferred Date
                         </label>
                         <input
@@ -116,21 +116,21 @@ export default function BookAppointmentForm() {
                             value={date}
                             onChange={(e) => setDate(e.target.value)}
                             min={new Date().toISOString().split('T')[0]}
-                            className="w-full bg-[#0f172a]/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-teal-500/50 transition-colors calendar-picker-indicator-white"
+                            className="w-full bg-surface border border-line rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors calendar-picker-indicator-white"
                             required
                         />
                     </div>
 
                     {/* Time Slot */}
                     <div className="space-y-2">
-                        <label className="text-sm font-medium text-indigo-300 flex items-center gap-2">
+                        <label className="text-sm font-medium text-slate-400 flex items-center gap-2">
                             <Clock size={16} /> Time Slot
                         </label>
                         <select
                             name="timeSlot"
                             value={timeSlot}
                             onChange={(e) => setTimeSlot(e.target.value)}
-                            className="w-full bg-[#0f172a]/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-teal-500/50 transition-colors"
+                            className="w-full bg-surface border border-line rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors"
                             required
                         >
                             <option value="">Select Time</option>
@@ -143,12 +143,12 @@ export default function BookAppointmentForm() {
 
                 {/* Service */}
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-indigo-300 flex items-center gap-2">
+                    <label className="text-sm font-medium text-slate-400 flex items-center gap-2">
                         <Stethoscope size={16} /> Service Required
                     </label>
                     <select
                         name="service"
-                        className="w-full bg-[#0f172a]/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-teal-500/50 transition-colors"
+                        className="w-full bg-surface border border-line rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors"
                         required
                     >
                         <option value="">Select Service</option>
@@ -194,13 +194,13 @@ export default function BookAppointmentForm() {
 
                 {/* Reason */}
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-indigo-300 flex items-center gap-2">
+                    <label className="text-sm font-medium text-slate-400 flex items-center gap-2">
                         <FileText size={16} /> Reason for Visit
                     </label>
                     <textarea
                         name="reason"
                         rows={3}
-                        className="w-full bg-[#0f172a]/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-teal-500/50 transition-colors resize-none"
+                        className="w-full bg-surface border border-line rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors resize-none"
                         placeholder="Briefly describe your symptoms or reason for consultation..."
                         required
                     />
@@ -210,7 +210,7 @@ export default function BookAppointmentForm() {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-white font-bold py-4 rounded-xl shadow-lg shadow-teal-500/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-accent hover:bg-accent-hover text-white font-bold py-4 rounded-xl transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {loading ? "Processing Information..." : "Confirm Appointment Request"}
                     </button>

@@ -2,6 +2,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
+import { getSessionUser } from "@/lib/session";
 
 export async function createNotification(data: {
     userId?: string;
@@ -47,7 +48,11 @@ export async function createNotification(data: {
     }
 }
 
-export async function getNotifications(userId: string) {
+export async function getNotifications(_userId?: string) {
+    // Always use the logged-in user; never trust a client-supplied id.
+    const session = await getSessionUser();
+    if (!session) return [];
+    const userId = session.userId;
     try {
         const notifications = await prisma.notification.findMany({
             where: { userId },
@@ -63,9 +68,11 @@ export async function getNotifications(userId: string) {
 }
 
 export async function markAsRead(notificationId: string) {
+    const session = await getSessionUser();
+    if (!session) return { success: false };
     try {
-        await prisma.notification.update({
-            where: { id: notificationId },
+        await prisma.notification.updateMany({
+            where: { id: notificationId, userId: session.userId },
             data: { read: true }
         });
 
@@ -77,7 +84,10 @@ export async function markAsRead(notificationId: string) {
     }
 }
 
-export async function markAllAsRead(userId: string) {
+export async function markAllAsRead(_userId?: string) {
+    const session = await getSessionUser();
+    if (!session) return { success: false };
+    const userId = session.userId;
     try {
         await prisma.notification.updateMany({
             where: { userId, read: false },

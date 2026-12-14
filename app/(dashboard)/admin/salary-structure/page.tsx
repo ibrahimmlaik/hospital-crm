@@ -18,8 +18,8 @@ export default async function SalaryStructurePage() {
     return (
         <div className="space-y-8">
             <div>
-                <h1 className="text-3xl font-bold text-white">Salary Structure Module</h1>
-                <p className="text-indigo-200 mt-1">Manage base salaries and compensation types for all staff</p>
+                <h1 className="text-2xl font-semibold text-white">Salary Structure Module</h1>
+                <p className="text-slate-400 mt-1">Manage base salaries and compensation types for all staff</p>
             </div>
 
             {/* Stats */}
@@ -30,7 +30,7 @@ export default async function SalaryStructurePage() {
                             <Briefcase size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Total Eligible</p>
+                            <p className="text-sm text-slate-400">Total Eligible</p>
                             <h3 className="text-2xl font-bold text-white">{totalEmployees}</h3>
                         </div>
                     </div>
@@ -42,7 +42,7 @@ export default async function SalaryStructurePage() {
                             <Percent size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Configured</p>
+                            <p className="text-sm text-slate-400">Configured</p>
                             <h3 className="text-2xl font-bold text-white">{configuredCount}</h3>
                         </div>
                     </div>
@@ -54,7 +54,7 @@ export default async function SalaryStructurePage() {
                             <DollarSign size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Avg Base Salary</p>
+                            <p className="text-sm text-slate-400">Avg Base Salary</p>
                             <h3 className="text-2xl font-bold text-white">PKR {avgBaseSalary.toFixed(0)}</h3>
                         </div>
                     </div>
@@ -66,7 +66,7 @@ export default async function SalaryStructurePage() {
                             <Calculator size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-indigo-200">Unconfigured</p>
+                            <p className="text-sm text-slate-400">Unconfigured</p>
                             <h3 className="text-2xl font-bold text-white">{totalEmployees - configuredCount}</h3>
                         </div>
                     </div>

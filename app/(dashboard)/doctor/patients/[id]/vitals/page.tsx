@@ -13,17 +13,17 @@ export default async function PatientVitalsPage({ params }: { params: Promise<{ 
         return (
             <div className="space-y-6">
                 <div className="flex items-center gap-4">
-                    <Link href="/doctor/patients" className="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-indigo-300 hover:text-white">
+                    <Link href="/doctor/patients" className="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-slate-400 hover:text-white">
                         <ArrowLeft size={20} />
                     </Link>
                     <div>
-                        <h1 className="text-3xl font-bold text-white">Vital Signs</h1>
+                        <h1 className="text-2xl font-semibold text-white">Vital Signs</h1>
                     </div>
                 </div>
                 <GlassCard className="text-center py-12">
                     <AlertTriangle className="mx-auto text-red-500 mb-4 h-12 w-12 opacity-50" />
                     <h3 className="text-xl font-bold text-white">Patient Not Found</h3>
-                    <p className="text-indigo-300 mt-2">The requested patient vital records could not be loaded.</p>
+                    <p className="text-slate-400 mt-2">The requested patient vital records could not be loaded.</p>
                 </GlassCard>
             </div>
         );
@@ -36,12 +36,12 @@ export default async function PatientVitalsPage({ params }: { params: Promise<{ 
         <div className="space-y-6">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                    <Link href="/doctor/patients" className="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-indigo-300 hover:text-white">
+                    <Link href="/doctor/patients" className="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-slate-400 hover:text-white">
                         <ArrowLeft size={20} />
                     </Link>
                     <div>
-                        <h1 className="text-3xl font-bold text-white">Vital Signs</h1>
-                        <p className="text-indigo-200">Patient: {patientDetails.name}</p>
+                        <h1 className="text-2xl font-semibold text-white">Vital Signs</h1>
+                        <p className="text-slate-400">Patient: {patientDetails.name}</p>
                     </div>
                 </div>
 
@@ -55,7 +55,7 @@ export default async function PatientVitalsPage({ params }: { params: Promise<{ 
                             <Heart size={24} />
                         </div>
                         <div>
-                            <p className="text-xs text-indigo-300">Heart Rate</p>
+                            <p className="text-xs text-slate-400">Heart Rate</p>
                             <h3 className="text-2xl font-bold text-white">{latestVital.pulse || "--"} <span className="text-sm font-normal text-slate-400">bpm</span></h3>
                         </div>
                     </GlassCard>
@@ -64,7 +64,7 @@ export default async function PatientVitalsPage({ params }: { params: Promise<{ 
                             <Thermometer size={24} />
                         </div>
                         <div>
-                            <p className="text-xs text-indigo-300">Body Temp</p>
+                            <p className="text-xs text-slate-400">Body Temp</p>
                             <h3 className="text-2xl font-bold text-white">{latestVital.temperature || "--"} <span className="text-sm font-normal text-slate-400">°{latestVital.temperature ? 'C' : ''}</span></h3>
                         </div>
                     </GlassCard>
@@ -73,23 +73,23 @@ export default async function PatientVitalsPage({ params }: { params: Promise<{ 
                             <Activity size={24} />
                         </div>
                         <div>
-                            <p className="text-xs text-indigo-300">Blood Pressure</p>
+                            <p className="text-xs text-slate-400">Blood Pressure</p>
                             <h3 className="text-2xl font-bold text-white">{latestVital.bloodPressure || "--/--"}</h3>
                         </div>
                     </GlassCard>
                     <GlassCard className="flex items-center gap-4">
-                        <div className="p-3 rounded-full bg-indigo-500/20 text-indigo-400">
+                        <div className="p-3 rounded-full bg-indigo-500/20 text-slate-500">
                             <Info size={24} />
                         </div>
                         <div>
-                            <p className="text-xs text-indigo-300">Recorded At</p>
+                            <p className="text-xs text-slate-400">Recorded At</p>
                             <h3 className="text-lg font-bold text-white">{format(new Date(latestVital.recordedAt), "MMM dd, hh:mm a")}</h3>
                         </div>
                     </GlassCard>
                 </div>
             ) : (
-                <GlassCard className="bg-white/5 border border-white/10 text-center py-12">
-                    <p className="text-indigo-300">No recorded vitals available for this patient.</p>
+                <GlassCard className="bg-white/5 border border-line text-center py-12">
+                    <p className="text-slate-400">No recorded vitals available for this patient.</p>
                 </GlassCard>
             )}
 
@@ -97,14 +97,14 @@ export default async function PatientVitalsPage({ params }: { params: Promise<{ 
                 <h3 className="font-bold text-white mb-4">Vitals History Timeline</h3>
 
                 {vitals.length === 0 ? (
-                    <div className="text-center py-8 text-indigo-300/50">
+                    <div className="text-center py-8 text-slate-400/50">
                         <Activity className="mx-auto mb-4 opacity-50" size={32} />
                         <p>Awaiting patient vital log recordings</p>
                     </div>
                 ) : (
                     <div className="space-y-4">
                         {vitals.map(v => (
-                            <div key={v.id} className="flex flex-col md:flex-row md:items-center justify-between p-4 bg-white/5 rounded-lg border border-white/10 transition-colors hover:bg-white/10">
+                            <div key={v.id} className="flex flex-col md:flex-row md:items-center justify-between p-4 bg-white/5 rounded-lg border border-line transition-colors hover:bg-white/10">
                                 <span className="text-white font-medium mb-2 md:mb-0">
                                     {format(new Date(v.recordedAt), "MMM dd, yyyy • hh:mm a")}
                                 </span>

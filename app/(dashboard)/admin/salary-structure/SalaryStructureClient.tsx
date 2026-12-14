@@ -44,13 +44,13 @@ export default function SalaryStructureClient({ initialEmployees }: { initialEmp
     return (
         <div className="space-y-6">
             <div className="relative">
-                <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-indigo-400" />
+                <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
                 <input
                     type="text"
                     placeholder="Search employees by name, role, or email..."
                     value={search}
                     onChange={e => setSearch(e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 py-3 text-white placeholder-indigo-400 focus:outline-none focus:border-teal-500/50 transition-colors"
+                    className="w-full bg-white/5 border border-line rounded-xl pl-11 pr-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-accent transition-colors"
                 />
             </div>
 
@@ -69,13 +69,13 @@ export default function SalaryStructureClient({ initialEmployees }: { initialEmp
             )}
 
             <GlassCard className="p-0 overflow-hidden">
-                <div className="p-5 border-b border-white/10 bg-white/5">
+                <div className="p-5 border-b border-line bg-white/5">
                     <h3 className="text-lg font-bold text-white">Employee Compensation List</h3>
                 </div>
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
-                            <tr className="bg-white/5 text-indigo-200 text-xs uppercase tracking-wider">
+                            <tr className="bg-white/5 text-slate-400 text-xs uppercase tracking-wider">
                                 <th className="p-5 font-medium">Employee</th>
                                 <th className="p-5 font-medium">Type</th>
                                 <th className="p-5 font-medium">Base Salary</th>
@@ -83,10 +83,10 @@ export default function SalaryStructureClient({ initialEmployees }: { initialEmp
                                 <th className="p-5 font-medium text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-white/5">
+                        <tbody className="divide-y divide-line">
                             {filtered.length === 0 ? (
                                 <tr>
-                                    <td colSpan={5} className="p-12 text-center text-indigo-300">
+                                    <td colSpan={5} className="p-12 text-center text-slate-400">
                                         No employees found matching your search.
                                     </td>
                                 </tr>
@@ -94,24 +94,24 @@ export default function SalaryStructureClient({ initialEmployees }: { initialEmp
                                 <tr key={emp.id} className="hover:bg-white/5 transition-colors text-slate-300">
                                     <td className="p-5">
                                         <p className="font-bold text-white">{emp.name}</p>
-                                        <p className="text-xs text-indigo-400 mt-1">{emp.email}</p>
-                                        <span className="inline-block mt-2 px-2.5 py-1 bg-indigo-500/20 text-indigo-300 rounded-lg text-xs font-medium">
+                                        <p className="text-xs text-slate-500 mt-1">{emp.email}</p>
+                                        <span className="inline-block mt-2 px-2.5 py-1 bg-indigo-500/20 text-slate-400 rounded-lg text-xs font-medium">
                                             {emp.role.replace("STAFF_", "").replace("_", " ")}
                                         </span>
                                     </td>
 
                                     {editingUserId === emp.id ? (
                                         <td colSpan={4} className="p-5">
-                                            <form action={formAction} className="bg-[#0f172a]/80 rounded-xl p-5 border border-white/10 shadow-inner grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                            <form action={formAction} className="bg-surface rounded-xl p-5 border border-line shadow-inner grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                                                 <input type="hidden" name="userId" value={formData.userId} />
 
                                                 <div className="flex flex-col gap-1.5">
-                                                    <label className="text-xs font-medium text-indigo-300 uppercase tracking-wider">Payment Type *</label>
+                                                    <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Payment Type *</label>
                                                     <select
                                                         name="paymentType"
                                                         value={formData.paymentType}
                                                         onChange={(e) => setFormData({ ...formData, paymentType: e.target.value })}
-                                                        className="bg-[#0f172a] border border-white/10 rounded-lg px-3 py-2 text-white text-sm focus:border-teal-500/50 outline-none"
+                                                        className="bg-surface border border-line rounded-lg px-3 py-2 text-white text-sm focus:border-accent outline-none"
                                                     >
                                                         <option value="FIXED">Fixed Regular</option>
                                                         <option value="PER_APPOINTMENT">Per Appointment (Doctors)</option>
@@ -120,9 +120,9 @@ export default function SalaryStructureClient({ initialEmployees }: { initialEmp
                                                 </div>
 
                                                 <div className="flex flex-col gap-1.5">
-                                                    <label className="text-xs font-medium text-indigo-300 uppercase tracking-wider">Base Salary ($) *</label>
+                                                    <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Base Salary ($) *</label>
                                                     <div className="relative">
-                                                        <DollarSign size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-indigo-400" />
+                                                        <DollarSign size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                                                         <input
                                                             name="baseSalary"
                                                             type="number"
@@ -130,23 +130,23 @@ export default function SalaryStructureClient({ initialEmployees }: { initialEmp
                                                             step="0.01"
                                                             value={formData.baseSalary === "" ? "" : formData.baseSalary}
                                                             onChange={(e) => setFormData({ ...formData, baseSalary: e.target.value === "" ? "" : parseFloat(e.target.value) })}
-                                                            className="w-full bg-[#0f172a] border border-white/10 rounded-lg pl-8 pr-3 py-2 text-white text-sm focus:border-teal-500/50 outline-none"
+                                                            className="w-full bg-surface border border-line rounded-lg pl-8 pr-3 py-2 text-white text-sm focus:border-accent outline-none"
                                                         />
                                                     </div>
                                                 </div>
 
                                                 {formData.paymentType === "PER_APPOINTMENT" && (
                                                     <div className="flex flex-col gap-1.5">
-                                                        <label className="text-xs font-medium text-indigo-300 uppercase tracking-wider">Fee per Appointment ($)</label>
+                                                        <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Fee per Appointment ($)</label>
                                                         <div className="relative">
-                                                            <DollarSign size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-indigo-400" />
+                                                            <DollarSign size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                                                             <input
                                                                 name="perAppointmentFee"
                                                                 type="number"
                                                                 step="0.01"
                                                                 value={formData.perAppointmentFee === "" ? "" : formData.perAppointmentFee}
                                                                 onChange={(e) => setFormData({ ...formData, perAppointmentFee: e.target.value === "" ? "" : parseFloat(e.target.value) })}
-                                                                className="w-full bg-[#0f172a] border border-white/10 rounded-lg pl-8 pr-3 py-2 text-white text-sm focus:border-teal-500/50 outline-none"
+                                                                className="w-full bg-surface border border-line rounded-lg pl-8 pr-3 py-2 text-white text-sm focus:border-accent outline-none"
                                                             />
                                                         </div>
                                                     </div>
@@ -154,32 +154,32 @@ export default function SalaryStructureClient({ initialEmployees }: { initialEmp
 
                                                 {formData.paymentType === "HOURLY" && (
                                                     <div className="flex flex-col gap-1.5">
-                                                        <label className="text-xs font-medium text-indigo-300 uppercase tracking-wider">Hourly Rate ($)</label>
+                                                        <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Hourly Rate ($)</label>
                                                         <div className="relative">
-                                                            <DollarSign size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-indigo-400" />
+                                                            <DollarSign size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                                                             <input
                                                                 name="hourlyRate"
                                                                 type="number"
                                                                 step="0.01"
                                                                 value={formData.hourlyRate === "" ? "" : formData.hourlyRate}
                                                                 onChange={(e) => setFormData({ ...formData, hourlyRate: e.target.value === "" ? "" : parseFloat(e.target.value) })}
-                                                                className="w-full bg-[#0f172a] border border-white/10 rounded-lg pl-8 pr-3 py-2 text-white text-sm focus:border-teal-500/50 outline-none"
+                                                                className="w-full bg-surface border border-line rounded-lg pl-8 pr-3 py-2 text-white text-sm focus:border-accent outline-none"
                                                             />
                                                         </div>
                                                     </div>
                                                 )}
 
                                                 <div className="flex flex-col gap-1.5">
-                                                    <label className="text-xs font-medium text-indigo-300 uppercase tracking-wider">Overtime Rate ($/hr)</label>
+                                                    <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Overtime Rate ($/hr)</label>
                                                     <div className="relative">
-                                                        <DollarSign size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-indigo-400" />
+                                                        <DollarSign size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                                                         <input
                                                             name="overtimeRate"
                                                             type="number"
                                                             step="0.01"
                                                             value={formData.overtimeRate === "" ? "" : formData.overtimeRate}
                                                             onChange={(e) => setFormData({ ...formData, overtimeRate: e.target.value === "" ? "" : parseFloat(e.target.value) })}
-                                                            className="w-full bg-[#0f172a] border border-white/10 rounded-lg pl-8 pr-3 py-2 text-white text-sm focus:border-teal-500/50 outline-none"
+                                                            className="w-full bg-surface border border-line rounded-lg pl-8 pr-3 py-2 text-white text-sm focus:border-accent outline-none"
                                                         />
                                                     </div>
                                                 </div>
@@ -188,14 +188,14 @@ export default function SalaryStructureClient({ initialEmployees }: { initialEmp
                                                     <button
                                                         type="button"
                                                         onClick={() => setEditingUserId(null)}
-                                                        className="px-4 py-2 hover:bg-white/5 rounded-lg text-sm font-medium text-indigo-300 transition-colors flex items-center gap-2"
+                                                        className="px-4 py-2 hover:bg-white/5 rounded-lg text-sm font-medium text-slate-400 transition-colors flex items-center gap-2"
                                                     >
                                                         <X size={16} /> Cancel
                                                     </button>
                                                     <button
                                                         type="submit"
                                                         disabled={isPending}
-                                                        className="px-6 py-2 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 disabled:opacity-50 rounded-lg text-sm font-bold text-white shadow-lg shadow-teal-500/20 transition-all flex items-center gap-2"
+                                                        className="px-6 py-2 bg-accent hover:bg-accent-hover disabled:opacity-50 rounded-lg text-sm font-bold text-white transition-all flex items-center gap-2"
                                                     >
                                                         {isPending ? "Saving..." : "Save Configuration"}
                                                     </button>
@@ -243,7 +243,7 @@ export default function SalaryStructureClient({ initialEmployees }: { initialEmp
                                             <td className="p-5 text-right">
                                                 <button
                                                     onClick={() => handleEdit(emp)}
-                                                    className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 px-4 py-2 rounded-lg text-sm font-medium text-white transition-colors"
+                                                    className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-line px-4 py-2 rounded-lg text-sm font-medium text-white transition-colors"
                                                 >
                                                     <Edit2 size={14} className="text-teal-400" />
                                                     {emp.salaryStructure ? "Edit" : "Configure"}

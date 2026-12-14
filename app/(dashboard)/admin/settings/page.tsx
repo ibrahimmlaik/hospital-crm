@@ -32,8 +32,8 @@ export default function SettingsPage() {
     return (
         <div className="space-y-8">
             <div>
-                <h1 className="text-3xl font-bold text-white">Settings</h1>
-                <p className="text-indigo-200">Manage system preferences and configuration</p>
+                <h1 className="text-2xl font-semibold text-white">Settings</h1>
+                <p className="text-slate-400">Manage system preferences and configuration</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -45,7 +45,7 @@ export default function SettingsPage() {
                             onClick={() => setActiveTab(item)}
                             className={`w-full text-left px-4 py-2 rounded-lg transition-colors font-medium ${activeTab === item
                                 ? "bg-teal-500/20 text-teal-300 border border-teal-500/30"
-                                : "text-indigo-200 hover:bg-white/5 hover:text-white"
+                                : "text-slate-400 hover:bg-white/5 hover:text-white"
                                 }`}
                         >
                             {item}
@@ -83,21 +83,21 @@ export default function SettingsPage() {
                                 <div className="flex items-center justify-between p-4 bg-white/5 rounded-lg">
                                     <div>
                                         <h3 className="font-medium text-white">Email Notifications</h3>
-                                        <p className="text-sm text-indigo-300">Receive updates via email</p>
+                                        <p className="text-sm text-slate-400">Receive updates via email</p>
                                     </div>
                                     <input type="checkbox" className="w-5 h-5" defaultChecked />
                                 </div>
                                 <div className="flex items-center justify-between p-4 bg-white/5 rounded-lg">
                                     <div>
                                         <h3 className="font-medium text-white">Appointment Reminders</h3>
-                                        <p className="text-sm text-indigo-300">Get notified about upcoming appointments</p>
+                                        <p className="text-sm text-slate-400">Get notified about upcoming appointments</p>
                                     </div>
                                     <input type="checkbox" className="w-5 h-5" defaultChecked />
                                 </div>
                                 <div className="flex items-center justify-between p-4 bg-white/5 rounded-lg">
                                     <div>
                                         <h3 className="font-medium text-white">Lab Results</h3>
-                                        <p className="text-sm text-indigo-300">Alerts when lab results are ready</p>
+                                        <p className="text-sm text-slate-400">Alerts when lab results are ready</p>
                                     </div>
                                     <input type="checkbox" className="w-5 h-5" defaultChecked />
                                 </div>
@@ -110,20 +110,21 @@ export default function SettingsPage() {
                             <h2 className="text-xl font-bold text-white mb-4">Appearance Settings</h2>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-sm font-medium text-indigo-300 mb-2 block">Theme</label>
-                                    <select className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white">
+                                    <label className="text-sm font-medium text-slate-400 mb-2 block">Theme</label>
+                                    <select className="w-full bg-white/5 border border-line rounded-lg px-4 py-2 text-white">
                                         <option value="dark">Dark</option>
                                         <option value="light">Light</option>
                                         <option value="auto">Auto</option>
                                     </select>
                                 </div>
                                 <div>
-                                    <label className="text-sm font-medium text-indigo-300 mb-2 block">Accent Color</label>
+                                    <label className="text-sm font-medium text-slate-400 mb-2 block">Accent Color</label>
                                     <div className="flex gap-3">
-                                        {['teal', 'blue', 'purple', 'pink'].map(color => (
+                                        {([['teal', 'bg-teal-500'], ['blue', 'bg-blue-500'], ['purple', 'bg-purple-500'], ['pink', 'bg-pink-500']] as const).map(([color, bg]) => (
                                             <button
                                                 key={color}
-                                                className={`w-12 h-12 rounded-lg bg-${color}-500 hover:ring-2 ring-white/50 transition-all`}
+                                                aria-label={`${color} accent`}
+                                                className={`w-10 h-10 rounded-lg ${bg} hover:ring-2 ring-white/50 transition-all`}
                                             />
                                         ))}
                                     </div>
