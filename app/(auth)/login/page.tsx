@@ -1,9 +1,9 @@
 "use client";
 
-import { useActionState, useState, useEffect } from "react";
+import { useActionState, useState, useEffect, useTransition } from "react";
 import { login } from "@/actions/auth";
 import { GlassCard } from "@/components/ui/glass-card";
-import { User, Lock, Activity, ArrowRight, ShieldCheck, Eye, EyeOff } from "lucide-react";
+import { User, Lock, Activity, ArrowRight, ShieldCheck, Eye, EyeOff, Loader2, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
@@ -12,19 +12,56 @@ export default function LoginPage() {
     const [state, formAction, isPending] = useActionState(login, null);
     const [showPassword, setShowPassword] = useState(false);
     const router = useRouter();
+    const [isRedirecting, startRedirect] = useTransition();
+    const [slow, setSlow] = useState(false);
 
-    // Handle redirect on successful login
+    // Busy from the moment the form is sent until the dashboard has rendered
+    const busy = isPending || isRedirecting || !!state?.success;
+
+    // Handle redirect on successful login (kept inside a transition so the
+    // loading screen stays up until the dashboard is ready)
     useEffect(() => {
         if (state?.success && state?.redirectTo) {
-            router.push(state.redirectTo);
+            const to = state.redirectTo;
+            startRedirect(() => router.push(to));
         }
     }, [state, router]);
 
+    // If it takes a while (cold server start), tell the user it's still working
+    useEffect(() => {
+        if (!busy) { setSlow(false); return; }
+        const t = setTimeout(() => setSlow(true), 4000);
+        return () => clearTimeout(t);
+    }, [busy]);
+
+    const statusText = state?.success
+        ? "Signed in. Loading your dashboard..."
+        : "Checking your credentials...";
+
     return (
         <div className="min-h-screen bg-surface flex flex-col justify-center items-center p-4 relative overflow-hidden">
-            {/* Background Blobs */}
-            <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-            </div>
+            {busy && (
+                <div
+                    role="status"
+                    aria-live="polite"
+                    className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-app/85 backdrop-blur-sm"
+                >
+                    {state?.success ? (
+                        <CheckCircle2 className="w-10 h-10 text-emerald-400" />
+                    ) : (
+                        <Loader2 className="w-10 h-10 text-blue-400 animate-spin" />
+                    )}
+                    <div className="text-center">
+                        <p className="text-base font-medium text-white">{statusText}</p>
+                        <p className="text-sm text-slate-400 mt-1 h-5">
+                            {slow ? "This can take a few seconds the first time. Please wait..." : ""}
+                        </p>
+                    </div>
+                    <div className="w-56 h-1 rounded-full bg-white/10 overflow-hidden">
+                        <div className={`h-full bg-accent transition-all duration-[3000ms] ease-out ${state?.success ? "w-[90%]" : "w-[45%]"}`} />
+                    </div>
+                </div>
+            )}
 
             <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -51,7 +88,7 @@ export default function LoginPage() {
                         <p className="text-slate-400 text-sm mt-1">Access your secure portal</p>
                     </div>
 
-                    <form action={formAction} className="space-y-6">
+                    <form action={formAction} className="space-y-6" aria-busy={busy}>
                         <div className="space-y-2">
                             <label className="text-sm font-medium text-slate-300 ml-1">Email Address</label>
                             <div className="relative">
@@ -60,6 +97,7 @@ export default function LoginPage() {
                                     name="email"
                                     type="email"
                                     required
+                                    readOnly={busy}
                                     autoComplete="email"
                                     className="w-full bg-white/5 border border-line rounded-xl px-10 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-transparent transition-all"
                                     placeholder="name@hospital.com"
@@ -75,6 +113,7 @@ export default function LoginPage() {
                                     name="password"
                                     type={showPassword ? "text" : "password"}
                                     required
+                                    readOnly={busy}
                                     autoComplete="current-password"
                                     className="w-full bg-white/5 border border-line rounded-xl px-10 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-transparent transition-all"
                                     placeholder="••••••••"
@@ -97,16 +136,13 @@ export default function LoginPage() {
 
                         <button
                             type="submit"
-                            disabled={isPending}
-                            className="w-full bg-accent hover:bg-accent-hover text-white font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 group disabled:opacity-50"
+                            disabled={busy}
+                            className="w-full bg-accent hover:bg-accent-hover text-white font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 group disabled:opacity-70 disabled:cursor-wait"
                         >
-                            {isPending ? (
+                            {busy ? (
                                 <>
-                                    <svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 22 6.477 22 12h-4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                    </svg>
-                                    Authenticating...
+                                    <Loader2 className="h-4 w-4 animate-spin" />
+                                    {state?.success ? "Opening dashboard..." : "Signing in..."}
                                 </>
                             ) : (
                                 <>
