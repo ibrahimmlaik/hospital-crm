@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 
-export async function createFirstAdmin(prevState: any, formData: FormData) {
+export async function createFirstAdmin(prevState: unknown, formData: FormData) {
     try {
         // Check if any users exist
         const userCount = await prisma.user.count();
@@ -55,7 +55,8 @@ export async function createFirstAdmin(prevState: any, formData: FormData) {
             success: true,
             message: "Admin account created successfully! Redirecting to login..."
         };
-    } catch (error: any) {
+    } catch (err) {
+        const error = err as { message?: string; code?: string };
         console.error("Setup error:", error);
 
         if (error.code === "P2002") {

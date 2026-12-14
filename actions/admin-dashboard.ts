@@ -25,6 +25,8 @@ async function loadDashboardStats() {
     try {
         const today = new Date();
         today.setHours(0, 0, 0, 0);
+        const yesterday = new Date(today);
+        yesterday.setDate(yesterday.getDate() - 1);
         const tomorrow = new Date(today);
         tomorrow.setDate(tomorrow.getDate() + 1);
 
@@ -47,7 +49,10 @@ async function loadDashboardStats() {
                 (SELECT COUNT(*) FROM "User" WHERE role = 'DOCTOR' AND status = 'ACTIVE')::int AS "activeDoctors",
                 (SELECT COUNT(*) FROM "User" WHERE role IN ('STAFF_NURSE', 'STAFF_RECEPTION', 'STAFF_LAB', 'STAFF_PHARMACY') AND status = 'ACTIVE')::int AS "activeStaff",
                 (SELECT COUNT(*) FROM "Department" WHERE "isActive" = true)::int AS "totalDepartments",
-                (SELECT COUNT(*) FROM "Attendance" WHERE date >= ${today} AND date < ${tomorrow})::int AS "todayAttendance"
+                (SELECT COUNT(*) FROM "Attendance" WHERE date >= ${today} AND date < ${tomorrow})::int AS "todayAttendance",
+                (SELECT COUNT(*) FROM "Appointment" WHERE date >= ${yesterday} AND date < ${today})::int AS "yesterdayAppointments",
+                (SELECT COALESCE(SUM(amount), 0) FROM "Bill" WHERE status = 'PAID' AND date >= ${yesterday} AND date < ${today})::float8 AS "yesterdayRevenue",
+                (SELECT COUNT(*) FROM "Attendance" WHERE date >= ${yesterday} AND date < ${today})::int AS "yesterdayAttendance"
         `;
 
         const n = (k: string) => Number(r[k] ?? 0);
@@ -68,6 +73,9 @@ async function loadDashboardStats() {
             activeStaff: n("activeStaff"),
             totalDepartments: n("totalDepartments"),
             todayAttendance: n("todayAttendance"),
+            yesterdayAppointments: n("yesterdayAppointments"),
+            yesterdayRevenue: n("yesterdayRevenue"),
+            yesterdayAttendance: n("yesterdayAttendance"),
         };
     } catch (error) {
         console.error("Error fetching admin dashboard stats:", error);

@@ -10,7 +10,11 @@ export default async function EditUserPage({ params }: { params: Promise<{ id: s
     const [user, departments] = await Promise.all([
         prisma.user.findUnique({
             where: { id },
-            include: { doctorProfile: true }
+            include: {
+                doctorProfile: {
+                    include: { departments: { include: { department: { select: { name: true } } }, orderBy: { isPrimary: "desc" } } }
+                }
+            }
         }),
         getAllDepartments()
     ]);
@@ -19,7 +23,7 @@ export default async function EditUserPage({ params }: { params: Promise<{ id: s
         notFound();
     }
 
-    const deptList = departments.map((d: any) => ({ id: d.id, name: d.name }));
+    const deptList = departments.map((d) => ({ id: d.id, name: d.name }));
 
     return (
         <div className="space-y-6">
@@ -36,7 +40,8 @@ export default async function EditUserPage({ params }: { params: Promise<{ id: s
                     email: user.email,
                     role: user.role,
                     status: user.status,
-                    specialization: (user as any).doctorProfile?.specialization || ""
+                    // Doctors have no specialization column; it is their (primary) department
+                    specialization: user.doctorProfile?.departments[0]?.department.name || ""
                 }}
                 title="Edit User Details"
                 departments={deptList}

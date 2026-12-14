@@ -1,5 +1,6 @@
 "use client";
 
+import { toast } from "@/components/ui/toast";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Download, Pill } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -43,7 +44,7 @@ export default function MyPrescriptions() {
             const response = await fetch(`/api/prescriptions/${prescriptionId}/pdf`);
 
             if (!response.ok) {
-                alert("Failed to generate PDF");
+                toast.error("Failed to generate PDF");
                 return;
             }
 
@@ -58,7 +59,7 @@ export default function MyPrescriptions() {
             document.body.removeChild(a);
         } catch (error) {
             console.error("Download error:", error);
-            alert("Failed to download PDF");
+            toast.error("Failed to download PDF");
         }
     };
 

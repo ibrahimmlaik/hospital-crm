@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmDialog } from "@/components/ui/toast";
 import { createPharmacy, updatePharmacy, deletePharmacy } from "@/actions/admin-pharmacy";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -53,7 +54,7 @@ export default function PharmacyFormClient({ pharmacy }: PharmacyFormProps) {
 
     async function handleDelete() {
         if (!pharmacy) return;
-        if (!confirm("Are you sure you want to deactivate this pharmacy?")) return;
+        if (!await confirmDialog("Are you sure you want to deactivate this pharmacy?")) return;
 
         setLoading(true);
         try {

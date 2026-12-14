@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmDialog } from "@/components/ui/toast";
 import { addLabProduct, updateLabProduct, deleteLabProduct } from "@/actions/admin-labs";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Plus, Pencil, Trash2, X, TestTube2, DollarSign, Clock, Tag } from "lucide-react";
@@ -72,7 +73,7 @@ export default function LabDetailClient({ lab }: { lab: any }) {
     }
 
     async function handleDeleteProduct(productId: string) {
-        if (!confirm("Are you sure you want to delete this test/service?")) return;
+        if (!await confirmDialog("Are you sure you want to delete this test/service?")) return;
         setLoading(true);
 
         try {

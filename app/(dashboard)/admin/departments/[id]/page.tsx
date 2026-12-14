@@ -25,7 +25,7 @@ export default async function DepartmentDetailPage({ params }: { params: Promise
             {/* Header */}
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                    <Link href="/admin/departments" className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-all">
+                    <Link href="/admin/departments" aria-label="Back" className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-all">
                             <ArrowLeft size={20} />
                         </Link>
                     <div>

@@ -7,7 +7,7 @@ import { revalidatePath } from "next/cache";
 /**
  * Add a payment record for a doctor (called by ADMIN)
  */
-export async function addDoctorPayment(prevState: any, formData: FormData) {
+export async function addDoctorPayment(prevState: unknown, formData: FormData) {
     const user = await getSessionUser();
     if (!user || user.role !== "ADMIN") {
         return { success: false, error: "Unauthorized" };

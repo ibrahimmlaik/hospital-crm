@@ -7,7 +7,7 @@ import { revalidatePath } from "next/cache";
 /**
  * Create or Update Salary Structure for a user
  */
-export async function createSalaryStructure(prevState: any, formData: FormData) {
+export async function createSalaryStructure(prevState: unknown, formData: FormData) {
     const user = await getSessionUser();
     if (!user || user.role !== "ADMIN") {
         return { success: false, error: "Unauthorized" };

@@ -1,5 +1,6 @@
 "use client";
 
+import { toast } from "@/components/ui/toast";
 import { useState, useEffect } from "react";
 import { clockIn, clockOut, getMyAttendance } from "@/actions/attendance";
 import { GlassCard } from "@/components/ui/glass-card";
@@ -41,7 +42,7 @@ export default function AttendanceWidget() {
         if (result.success) {
             await loadTodayAttendance();
         } else {
-            alert(result.error);
+            toast.error(result.error);
         }
         setLoading(false);
     };
@@ -51,9 +52,9 @@ export default function AttendanceWidget() {
         const result = await clockOut();
         if (result.success) {
             await loadTodayAttendance();
-            alert(`Clocked out! Total hours: ${result.totalHours}`);
+            toast.success(`Clocked out! Total hours: ${result.totalHours}`);
         } else {
-            alert(result.error);
+            toast.error(result.error);
         }
         setLoading(false);
     };

@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmDialog } from "@/components/ui/toast";
 import { createLab, updateLab, deleteLab } from "@/actions/admin-labs";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -53,7 +54,7 @@ export default function LabFormClient({ lab }: LabFormProps) {
 
     async function handleDelete() {
         if (!lab) return;
-        if (!confirm("Are you sure you want to deactivate this lab?")) return;
+        if (!await confirmDialog("Are you sure you want to deactivate this lab?")) return;
 
         setLoading(true);
         try {

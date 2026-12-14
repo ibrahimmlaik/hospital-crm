@@ -18,7 +18,7 @@ export default async function EditDepartmentPage({ params }: { params: Promise<{
     return (
         <div className="space-y-8">
             <div className="flex items-center gap-4">
-                <Link href={`/admin/departments/${departmentId}`} className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-all">
+                <Link href={`/admin/departments/${departmentId}`} aria-label="Back" className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-all">
                         <ArrowLeft size={20} />
                     </Link>
                 <div>

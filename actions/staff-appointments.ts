@@ -5,7 +5,7 @@ import { getSessionUser } from "@/lib/session";
 import { revalidatePath } from "next/cache";
 import { generateAppointmentId } from "@/lib/id-generator";
 
-export async function createAppointment(prevState: any, formData: FormData) {
+export async function createAppointment(prevState: unknown, formData: FormData) {
     const currentUser = await getSessionUser();
     if (!currentUser || !currentUser.role.startsWith("STAFF")) {
         return { success: false, error: "Unauthorized" };

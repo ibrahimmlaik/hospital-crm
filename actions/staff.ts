@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { generatePatientId, generateInvoiceNumber } from "@/lib/id-generator";
 
-export async function registerPatient(prevState: any, formData: FormData) {
+export async function registerPatient(prevState: unknown, formData: FormData) {
     const name = formData.get("name") as string;
     const phone = formData.get("phone") as string;
     const dob = formData.get("dob") as string;
@@ -64,7 +64,7 @@ export async function registerPatient(prevState: any, formData: FormData) {
     }
 }
 
-export async function createInvoice(prevState: any, formData: FormData) {
+export async function createInvoice(prevState: unknown, formData: FormData) {
     const patientId = formData.get("patientId") as string;
     const amount = parseFloat(formData.get("amount") as string);
     const services = formData.get("services") as string; // JSON

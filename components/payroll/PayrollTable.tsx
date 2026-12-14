@@ -1,5 +1,6 @@
 "use client";
 
+import { toast } from "@/components/ui/toast";
 import { useState } from "react";
 import { approvePayroll, markPayrollPaid } from "@/actions/payroll";
 import { GlassCard } from "@/components/ui/glass-card";
@@ -16,7 +17,7 @@ export default function PayrollTable({ payroll }: { payroll: any[] }) {
         if (result.success) {
             router.refresh();
         } else {
-            alert(result.error);
+            toast.error(result.error);
         }
         setLoading(null);
     };
@@ -27,7 +28,7 @@ export default function PayrollTable({ payroll }: { payroll: any[] }) {
         if (result.success) {
             router.refresh();
         } else {
-            alert(result.error);
+            toast.error(result.error);
         }
         setLoading(null);
     };

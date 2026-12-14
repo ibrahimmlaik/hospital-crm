@@ -1,5 +1,6 @@
 "use client";
 
+import { toast, confirmDialog } from "@/components/ui/toast";
 import { deleteBed } from "@/actions/staff-wards";
 import { Trash2 } from "lucide-react";
 import { useState } from "react";
@@ -10,7 +11,7 @@ export function DeleteBedButton({ bedId, bedNumber }: { bedId: string; bedNumber
     const [loading, setLoading] = useState(false);
 
     const handleDelete = async () => {
-        if (!confirm(`Are you sure you want to delete bed ${bedNumber}?`)) {
+        if (!await confirmDialog(`Are you sure you want to delete bed ${bedNumber}?`)) {
             return;
         }
 
@@ -20,7 +21,7 @@ export function DeleteBedButton({ bedId, bedNumber }: { bedId: string; bedNumber
         if (result.success) {
             router.refresh();
         } else {
-            alert(result.error);
+            toast.error(result.error);
             setLoading(false);
         }
     };

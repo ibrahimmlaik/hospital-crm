@@ -24,12 +24,12 @@ export async function updateUserStatus(userId: string, newStatus: string) {
             return { success: false, error: "User not found" };
         }
 
-        const oldStatus = (user as any).status;
+        const oldStatus = user.status;
 
         // Update user status
         await prisma.user.update({
             where: { id: userId },
-            data: { status: newStatus } as any
+            data: { status: newStatus }
         });
 
         // Create notification for user

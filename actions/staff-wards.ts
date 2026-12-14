@@ -35,7 +35,7 @@ export async function getAllBeds() {
     }));
 }
 
-export async function assignBed(prevState: any, formData: FormData) {
+export async function assignBed(prevState: unknown, formData: FormData) {
     const currentUser = await getSessionUser();
     if (!currentUser || !currentUser.role.startsWith("STAFF")) {
         return { success: false, error: "Unauthorized" };

@@ -10,8 +10,8 @@ export default async function AdminPharmacyPage() {
     const pharmacies = await getAllPharmacies(true);
 
     const totalPharmacies = pharmacies.length;
-    const activePharmacies = pharmacies.filter((p: any) => p.isActive).length;
-    const totalProducts = pharmacies.reduce((sum: number, p: any) => sum + (p._count?.products || 0), 0);
+    const activePharmacies = pharmacies.filter((p) => p.isActive).length;
+    const totalProducts = pharmacies.reduce((sum: number, p) => sum + (p._count?.products || 0), 0);
 
     return (
         <div className="space-y-8">

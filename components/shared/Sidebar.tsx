@@ -5,22 +5,25 @@ import { usePathname } from "next/navigation";
 import {
     LayoutDashboard, Users, Activity, FileText,
     Archive, CreditCard, Settings,
-    BedDouble, TestTube2, Pill, Clock, Wallet, Building2, TrendingUp, HeartPulse, X
+    BedDouble, TestTube2, Pill, Clock, Wallet, Building2, TrendingUp, HeartPulse, X, PanelLeftClose, PanelLeftOpen
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSidebar } from "@/lib/sidebar-context";
 import { useEffect } from "react";
 
-const ROLE_LINKS: Record<string, any[]> = {
+type NavLink = { label: string; href: string; icon: typeof LayoutDashboard; section?: string };
+type SidebarUser = { name: string; role: string };
+
+const ROLE_LINKS: Record<string, NavLink[]> = {
     ADMIN: [
         { section: "Overview", label: "Dashboard", href: "/admin", icon: LayoutDashboard },
-        { section: "People", label: "User Management", href: "/admin/users", icon: Users },
         { section: "Clinical", label: "Patients", href: "/admin/patients", icon: HeartPulse },
         { section: "Clinical", label: "Departments", href: "/admin/departments", icon: Building2 },
         { section: "Clinical", label: "Beds", href: "/admin/beds", icon: BedDouble },
         { section: "Clinical", label: "Labs", href: "/admin/labs", icon: TestTube2 },
         { section: "Clinical", label: "Pharmacy", href: "/admin/pharmacy", icon: Pill },
+        { section: "People", label: "User Management", href: "/admin/users", icon: Users },
         { section: "People", label: "Attendance", href: "/admin/attendance", icon: Clock },
         { section: "People", label: "Salary Structure", href: "/admin/salary-structure", icon: Wallet },
         { section: "People", label: "Payroll", href: "/admin/payroll", icon: CreditCard },
@@ -60,10 +63,12 @@ const ROLE_LINKS: Record<string, any[]> = {
     ]
 };
 
-function SidebarContent({ currentUser, hospitalName, onClose }: {
-    currentUser: any;
+function SidebarContent({ currentUser, hospitalName, onClose, collapsed = false, onToggleCollapsed }: {
+    currentUser: SidebarUser;
     hospitalName: string;
     onClose?: () => void;
+    collapsed?: boolean;
+    onToggleCollapsed?: () => void;
 }) {
     const nameParts = hospitalName.trim().split(/\s+/);
     const titlePart = nameParts[0] || "Nexus";
@@ -74,11 +79,11 @@ function SidebarContent({ currentUser, hospitalName, onClose }: {
     return (
         <div className="flex flex-col h-full">
             {/* Logo Area */}
-            <div className="h-14 sm:h-16 px-4 flex items-center gap-3 border-b border-line">
+            <div className={cn("h-14 flex items-center gap-3 border-b border-line", collapsed ? "justify-center px-2" : "px-4")}>
                 <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center flex-shrink-0">
                     <Activity className="text-white w-5 h-5" />
                 </div>
-                <div className="min-w-0 flex-1">
+                <div className={cn("min-w-0 flex-1", collapsed && "hidden")}>
                     <h1 className="text-sm font-semibold text-white truncate">{titlePart}</h1>
                     <p className="text-[11px] text-muted truncate">{subtitlePart}</p>
                 </div>
@@ -105,16 +110,20 @@ function SidebarContent({ currentUser, hospitalName, onClose }: {
 
                     return (
                         <div key={link.href}>
-                            {showSection && (
+                            {showSection && !collapsed && (
                                 <p className="px-3 pt-4 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                                     {link.section}
                                 </p>
                             )}
+                            {showSection && collapsed && i > 0 && <div className="my-2 mx-2 border-t border-line" />}
                             <Link
                                 href={link.href}
                                 onClick={onClose}
+                                title={collapsed ? link.label : undefined}
+                                aria-current={isActive ? "page" : undefined}
                                 className={cn(
-                                    "relative flex items-center gap-3 px-3 py-2 rounded-md text-[13px] transition-colors",
+                                    "relative flex items-center gap-3 py-2 rounded-md text-[13px] transition-colors",
+                                    collapsed ? "justify-center px-0" : "px-3",
                                     isActive
                                         ? "bg-accent/15 text-white font-medium"
                                         : "text-slate-400 hover:bg-white/5 hover:text-slate-100"
@@ -122,7 +131,7 @@ function SidebarContent({ currentUser, hospitalName, onClose }: {
                             >
                                 {isActive && <span className="absolute left-0 top-1.5 bottom-1.5 w-0.5 rounded-r bg-accent" />}
                                 <Icon size={16} className={cn("flex-shrink-0", isActive ? "text-blue-400" : "text-slate-500")} />
-                                <span className="truncate">{link.label}</span>
+                                <span className={cn("truncate", collapsed && "sr-only")}>{link.label}</span>
                             </Link>
                         </div>
                     );
@@ -130,14 +139,25 @@ function SidebarContent({ currentUser, hospitalName, onClose }: {
             </nav>
 
             {/* User Profile */}
-            <div className="p-3 border-t border-line">
-                <div className="flex items-center gap-3 px-1">
+            <div className="p-3 border-t border-line space-y-2">
+                {onToggleCollapsed && (
+                    <button
+                        onClick={onToggleCollapsed}
+                        aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+                        title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+                        className={cn("flex w-full items-center gap-3 rounded-md py-2 text-[13px] text-slate-400 hover:bg-white/5 hover:text-slate-100", collapsed ? "justify-center" : "px-3")}
+                    >
+                        {collapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
+                        {!collapsed && <span>Collapse</span>}
+                    </button>
+                )}
+                <div className={cn("flex items-center gap-3 px-1", collapsed && "justify-center px-0")}>
                     <div className="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center flex-shrink-0">
                         <span className="text-white text-sm font-bold">
                             {currentUser.name?.charAt(0)?.toUpperCase() ?? "?"}
                         </span>
                     </div>
-                    <div className="flex-1 min-w-0">
+                    <div className={cn("flex-1 min-w-0", collapsed && "hidden")}>
                         <p className="text-[13px] font-medium text-white truncate">{currentUser.name}</p>
                         <p className="text-[11px] text-muted capitalize truncate">{currentUser.role.replace(/_/g, ' ').toLowerCase()}</p>
                     </div>
@@ -148,10 +168,10 @@ function SidebarContent({ currentUser, hospitalName, onClose }: {
 }
 
 export default function Sidebar({ currentUser, hospitalName = "Nexus Health CRM" }: {
-    currentUser: any;
+    currentUser: SidebarUser | null;
     hospitalName?: string;
 }) {
-    const { isOpen, close } = useSidebar();
+    const { isOpen, close, collapsed, toggleCollapsed } = useSidebar();
 
     // Close drawer on route change
     const pathname = usePathname();
@@ -174,8 +194,8 @@ export default function Sidebar({ currentUser, hospitalName = "Nexus Health CRM"
     return (
         <>
             {/* ── DESKTOP: fixed sidebar (lg+) ── */}
-            <aside className="hidden lg:flex fixed left-0 top-0 h-screen w-60 bg-surface border-r border-line flex-col z-50">
-                <SidebarContent currentUser={currentUser} hospitalName={hospitalName} />
+            <aside className="hidden lg:flex fixed left-0 top-0 h-screen w-[var(--sidebar-w,15rem)] transition-[width] duration-200 bg-surface border-r border-line flex-col z-50">
+                <SidebarContent currentUser={currentUser} hospitalName={hospitalName} collapsed={collapsed} onToggleCollapsed={toggleCollapsed} />
             </aside>
 
             {/* ── MOBILE: slide-in drawer (< lg) ── */}

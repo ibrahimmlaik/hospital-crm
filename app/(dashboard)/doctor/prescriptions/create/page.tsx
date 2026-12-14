@@ -64,7 +64,7 @@ export default function PrescriptionPad() {
     };
     const updateRow = (i: number, field: string, val: string) => {
         const newItems = [...items];
-        (newItems[i] as any)[field] = val;
+        (newItems[i] as Record<string, unknown>)[field] = val;
         setItems(newItems);
     };
 

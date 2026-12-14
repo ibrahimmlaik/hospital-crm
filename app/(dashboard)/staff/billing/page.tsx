@@ -1,5 +1,6 @@
 "use client";
 
+import { toast } from "@/components/ui/toast";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Search, CreditCard, Download, Send, Plus, CheckCircle, Loader2 } from "lucide-react";
 import { useState, useEffect, useTransition } from "react";
@@ -33,7 +34,7 @@ export default function Billing() {
             if (res.success) {
                 fetchStats();
             } else {
-                alert(res.error || "Failed to mark as paid");
+                toast.error(res.error || "Failed to mark as paid");
             }
             setPayingId(null);
         });

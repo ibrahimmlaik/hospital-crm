@@ -1,5 +1,6 @@
 "use client";
 
+import { toast } from "@/components/ui/toast";
 import { useTransition } from "react";
 import { updateAppointmentStatus } from "@/actions/doctor-appointments";
 import { Check, FileText, Loader2 } from "lucide-react";
@@ -15,7 +16,7 @@ export function AppointmentActions({ appointmentId, patientId }: { appointmentId
             if (res.success) {
                 router.refresh();
             } else {
-                alert(res.error || "Failed to mark as completed");
+                toast.error(res.error || "Failed to mark as completed");
             }
         });
     };
@@ -24,7 +25,7 @@ export function AppointmentActions({ appointmentId, patientId }: { appointmentId
         if (patientId) {
             router.push(`/doctor/patients/${patientId}/history`);
         } else {
-            alert("No patient record found to view EMR.");
+            toast.error("No patient record found to view EMR.");
         }
     };
 

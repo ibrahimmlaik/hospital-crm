@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 
 export async function updateSystemSettings(data: { hospitalName: string }) {
     try {
@@ -19,7 +19,7 @@ export async function updateSystemSettings(data: { hospitalName: string }) {
         }
 
         // Bust the cached hospital name so the sidebar reflects the new name immediately
-        revalidateTag("hospital-settings", "layout");
+        updateTag("hospital-settings");
         revalidatePath("/", "layout");
         revalidatePath("/admin/settings");
 

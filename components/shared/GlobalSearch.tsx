@@ -14,6 +14,23 @@ export function GlobalSearch() {
     const router = useRouter();
     const containerRef = useRef<HTMLDivElement>(null);
     const debounceRef = useRef<NodeJS.Timeout>(null);
+    const inputRef = useRef<HTMLInputElement>(null);
+
+    // Ctrl+K / Cmd+K focuses search from anywhere; Escape closes it
+    useEffect(() => {
+        const onKey = (e: KeyboardEvent) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+                e.preventDefault();
+                inputRef.current?.focus();
+                setIsOpen(true);
+            } else if (e.key === "Escape") {
+                setIsOpen(false);
+                inputRef.current?.blur();
+            }
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, []);
 
     // Close on click outside
     useEffect(() => {
@@ -38,8 +55,7 @@ export function GlobalSearch() {
         try {
             const data = await globalSearch(searchQuery);
             setResults(data);
-        } catch (err) {
-            console.error("Search failed:", err);
+        } catch {
             setResults([]);
         }
         setLoading(false);
@@ -91,13 +107,20 @@ export function GlobalSearch() {
             <div className="relative group z-50">
                 <Search className="absolute left-3 top-2.5 text-slate-500 w-4 h-4 sm:w-5 sm:h-5 group-focus-within:text-teal-400 transition-colors" />
                 <input
+                    ref={inputRef}
                     type="text"
-                    placeholder="Search..."
-                    className="w-full bg-surface border border-line rounded-xl pl-9 sm:pl-10 pr-4 py-2 sm:py-2.5 text-sm text-slate-300 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all"
+                    aria-label="Search patients, doctors, departments"
+                    placeholder="Search patients, doctors, departments..."
+                    className="w-full bg-app border border-line rounded-lg pl-9 sm:pl-10 pr-16 py-2 text-sm text-slate-300 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all"
                     value={query}
                     onChange={(e) => handleChange(e.target.value)}
                     onFocus={() => setIsOpen(true)}
                 />
+                {!query && (
+                    <kbd className="hidden sm:inline-flex absolute right-2.5 top-1/2 -translate-y-1/2 items-center rounded border border-line px-1.5 py-0.5 text-[10px] font-medium text-slate-500 pointer-events-none">
+                        Ctrl K
+                    </kbd>
+                )}
                 {query && (
                     <button onClick={() => { setQuery(""); setResults([]); setIsOpen(false); }} className="absolute right-3 top-2.5 text-slate-500 hover:text-white">
                         <X size={16} />

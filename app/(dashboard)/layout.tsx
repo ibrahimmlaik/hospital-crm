@@ -43,8 +43,8 @@ export default async function DashboardLayout({
                   Desktop: ml-64 to clear the fixed sidebar
                   Mobile:  ml-0, full width — sidebar slides in as overlay
                 */}
-                <main className="flex-1 lg:ml-60 flex flex-col min-h-screen relative w-full min-w-0">
-                    <TopBar />
+                <main className="flex-1 lg:ml-[var(--sidebar-w,15rem)] transition-[margin] duration-200 flex flex-col min-h-screen relative w-full min-w-0">
+                    <TopBar currentUser={user} />
                     <div className="flex-1 p-4 sm:p-6 overflow-y-auto max-w-[1600px] w-full mx-auto">
                         {children}
                     </div>

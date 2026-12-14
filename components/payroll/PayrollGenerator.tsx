@@ -1,5 +1,6 @@
 "use client";
 
+import { toast, confirmDialog } from "@/components/ui/toast";
 import { useState } from "react";
 import { generatePayroll } from "@/actions/payroll";
 import { GlassCard } from "@/components/ui/glass-card";
@@ -13,17 +14,17 @@ export default function PayrollGenerator({ eligibleUsers }: { eligibleUsers: any
     const router = useRouter();
 
     const handleGenerate = async () => {
-        if (!confirm(`Generate payroll for ${month}/${year}? This will create payroll records for all eligible employees.`)) {
+        if (!await confirmDialog(`Generate payroll for ${month}/${year}? This will create payroll records for all eligible employees.`)) {
             return;
         }
 
         setLoading(true);
         const result = await generatePayroll(month, year);
         if (result.success) {
-            alert(result.message);
+            toast.success(result.message);
             router.refresh();
         } else {
-            alert(result.error);
+            toast.error(result.error);
         }
         setLoading(false);
     };

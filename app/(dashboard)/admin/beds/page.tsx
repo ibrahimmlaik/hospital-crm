@@ -13,9 +13,9 @@ export default async function BedsManagementPage() {
     ]);
 
     const groupedBeds = {
-        ICU: beds.filter((b: any) => b.wardType === "ICU"),
-        GENERAL: beds.filter((b: any) => b.wardType === "GENERAL"),
-        PRIVATE: beds.filter((b: any) => b.wardType === "PRIVATE")
+        ICU: beds.filter((b) => b.wardType === "ICU"),
+        GENERAL: beds.filter((b) => b.wardType === "GENERAL"),
+        PRIVATE: beds.filter((b) => b.wardType === "PRIVATE")
     };
 
     return (
@@ -98,15 +98,15 @@ export default async function BedsManagementPage() {
             {/* Beds by Ward Type */}
             {Object.entries(groupedBeds).map(([wardType, wardBeds]) => (
                 <GlassCard key={wardType}>
-                    <h2 className="text-xl font-bold text-white mb-6">{wardType} Ward ({(wardBeds as any[]).length} beds)</h2>
-                    {(wardBeds as any[]).length === 0 ? (
+                    <h2 className="text-xl font-bold text-white mb-6">{wardType} Ward ({wardBeds.length} beds)</h2>
+                    {wardBeds.length === 0 ? (
                         <div className="text-center py-12 text-slate-400">
                             <BedDouble className="mx-auto mb-4 opacity-50" size={48} />
                             <p>No beds in this ward</p>
                         </div>
                     ) : (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                            {(wardBeds as any[]).map((bed: any) => (
+                            {wardBeds.map((bed) => (
                                 <div
                                     key={bed.id}
                                     className={`p-4 rounded-lg border-2 ${bed.status === "AVAILABLE"
@@ -138,9 +138,9 @@ export default async function BedsManagementPage() {
                                         <div className="mb-3 p-2 bg-white/5 rounded">
                                             <p className="text-sm text-white font-medium">{bed.patient.name}</p>
                                             <p className="text-xs text-slate-400">{bed.patient.phone}</p>
-                                            {bed.assignedAt && (
+                                            {bed.lastAssignedAt && (
                                                 <p className="text-xs text-slate-500 mt-1">
-                                                    Admitted: {new Date(bed.assignedAt).toLocaleDateString()}
+                                                    Admitted: {new Date(bed.lastAssignedAt).toLocaleDateString()}
                                                 </p>
                                             )}
                                         </div>

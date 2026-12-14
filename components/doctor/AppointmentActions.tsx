@@ -1,5 +1,6 @@
 "use client";
 
+import { toast } from "@/components/ui/toast";
 import { useState } from "react";
 import { updateAppointmentStatus } from "@/actions/doctor-appointments";
 import { CheckCircle, XCircle, Pill } from "lucide-react";
@@ -23,11 +24,11 @@ export default function AppointmentActions({ appointmentId, patientId }: Appoint
                 // Force refresh to get updated data
                 router.refresh();
             } else {
-                alert(result.error || "Failed to update appointment");
+                toast.error(result.error || "Failed to update appointment");
             }
         } catch (error) {
             console.error("Error updating status:", error);
-            alert("An error occurred");
+            toast.error("An error occurred");
         } finally {
             setLoading(false);
         }

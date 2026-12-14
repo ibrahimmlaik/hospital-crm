@@ -1,6 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { GlassCard } from "@/components/ui/glass-card";
-import { Users, UserPlus, Calendar, Stethoscope } from "lucide-react";
+import { PageHeader } from "@/components/ui/page-header";
 import PatientTableClient from "@/components/admin/PatientTableClient";
 
 export const dynamic = "force-dynamic";
@@ -43,8 +42,8 @@ export default async function AdminPatientsPage() {
         gender: p.gender,
         address: p.address,
         medicalHistory: p.medicalHistory,
-        relatedDoctorId: (p as any).relatedDoctorId ?? null,
-        familyMemberName: (p as any).familyMemberName ?? null,
+        relatedDoctorId: p.relatedDoctorId ?? null,
+        familyMemberName: p.familyMemberName ?? null,
         user: p.user ? {
             ...p.user,
             createdAt: p.user.createdAt.toISOString(),
@@ -52,78 +51,27 @@ export default async function AdminPatientsPage() {
         _count: p._count,
     }));
 
+    const stats = [
+        ["Total", totalPatients],
+        ["Active", activePatients],
+        ["Male", maleCount],
+        ["Female", femaleCount],
+        ["Appointments", totalAppointments],
+    ] as const;
+
     return (
-        <div className="space-y-6 sm:space-y-8">
-            {/* Header */}
-            <div>
-                <h1 className="text-2xl sm:text-2xl font-semibold text-white">Registered Patients</h1>
-                <p className="text-slate-400 text-sm sm:text-base">Complete list of all patients in the system</p>
+        <div className="space-y-5">
+            <PageHeader title="Patients" count={totalPatients} description="Everyone registered in the system. Click a row to open the patient record." />
+
+            <div className="grid grid-cols-2 sm:grid-cols-5 rounded-xl border border-line bg-surface divide-x divide-line overflow-hidden">
+                {stats.map(([label, value]) => (
+                    <div key={label} className="px-4 py-3">
+                        <p className="text-xs text-slate-500">{label}</p>
+                        <p className="text-lg font-semibold text-white tabular-nums">{value}</p>
+                    </div>
+                ))}
             </div>
 
-            {/* Stats */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-                <GlassCard className="!p-4 bg-teal-500/5 border-teal-500/20">
-                    <div className="flex items-center gap-3">
-                        <div className="p-2.5 rounded-lg bg-teal-500/20 text-teal-300">
-                            <Users size={20} />
-                        </div>
-                        <div>
-                            <p className="text-xs text-slate-400">Total Patients</p>
-                            <h3 className="text-xl font-bold text-white">{totalPatients}</h3>
-                        </div>
-                    </div>
-                </GlassCard>
-
-                <GlassCard className="!p-4 bg-emerald-500/5 border-emerald-500/20">
-                    <div className="flex items-center gap-3">
-                        <div className="p-2.5 rounded-lg bg-emerald-500/20 text-emerald-300">
-                            <UserPlus size={20} />
-                        </div>
-                        <div>
-                            <p className="text-xs text-slate-400">Active</p>
-                            <h3 className="text-xl font-bold text-white">{activePatients}</h3>
-                        </div>
-                    </div>
-                </GlassCard>
-
-                <GlassCard className="!p-4 bg-blue-500/5 border-blue-500/20">
-                    <div className="flex items-center gap-3">
-                        <div className="p-2.5 rounded-lg bg-blue-500/20 text-blue-300">
-                            <Users size={20} />
-                        </div>
-                        <div>
-                            <p className="text-xs text-slate-400">Male</p>
-                            <h3 className="text-xl font-bold text-white">{maleCount}</h3>
-                        </div>
-                    </div>
-                </GlassCard>
-
-                <GlassCard className="!p-4 bg-pink-500/5 border-pink-500/20">
-                    <div className="flex items-center gap-3">
-                        <div className="p-2.5 rounded-lg bg-pink-500/20 text-pink-300">
-                            <Users size={20} />
-                        </div>
-                        <div>
-                            <p className="text-xs text-slate-400">Female</p>
-                            <h3 className="text-xl font-bold text-white">{femaleCount}</h3>
-                        </div>
-                    </div>
-                </GlassCard>
-
-                <GlassCard className="!p-4 bg-violet-500/5 border-violet-500/20">
-                    <div className="flex items-center gap-3">
-                        <div className="p-2.5 rounded-lg bg-violet-500/20 text-violet-300">
-                            <Calendar size={20} />
-                        </div>
-                        <div>
-                            <p className="text-xs text-slate-400">Total Appointments</p>
-                            <h3 className="text-xl font-bold text-white">{totalAppointments}</h3>
-                        </div>
-                    </div>
-                </GlassCard>
-            </div>
-
-            {/* Patient Table */}
             <PatientTableClient patients={serialized} />
         </div>
     );

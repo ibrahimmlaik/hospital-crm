@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmDialog } from "@/components/ui/toast";
 import { useEffect, useState, useActionState } from "react";
 import { GlassCard } from "@/components/ui/glass-card";
 import { BedDouble, User, CheckCircle, AlertTriangle } from "lucide-react";
@@ -44,7 +45,7 @@ export default function WardsPage() {
     };
 
     const handleDischarge = async (bedId: string) => {
-        if (confirm("Are you sure you want to discharge this patient?")) {
+        if (await confirmDialog("Are you sure you want to discharge this patient?")) {
             const result = await dischargeBed(bedId);
             if (result.success) {
                 loadData();
@@ -151,7 +152,7 @@ export default function WardsPage() {
             {/* Assign Bed Modal */}
             {selectedBed && (
                 <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50" onClick={() => setSelectedBed(null)}>
-                    <GlassCard className="max-w-md w-full mx-4" onClick={(e: any) => e.stopPropagation()}>
+                    <GlassCard className="max-w-md w-full mx-4" onClick={(e: React.MouseEvent) => e.stopPropagation()}>
                         <h3 className="text-xl font-bold text-white mb-4">Assign Bed {selectedBed.bedNumber}</h3>
                         <form action={assignAction} className="space-y-4">
                             <input type="hidden" name="bedId" value={selectedBed.id} />

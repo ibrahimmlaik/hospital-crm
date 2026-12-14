@@ -11,8 +11,8 @@ export default async function AdminAttendancePage() {
 
     // Calculate stats
     const totalRecords = attendance.length;
-    const present = attendance.filter((a: any) => a.status === "PRESENT").length;
-    const totalHours = attendance.reduce((sum: number, a: any) => sum + (a.totalHours || 0), 0);
+    const present = attendance.filter((a) => a.status === "PRESENT").length;
+    const totalHours = attendance.reduce((sum: number, a) => sum + (a.totalHours || 0), 0);
 
     return (
         <div className="space-y-8">

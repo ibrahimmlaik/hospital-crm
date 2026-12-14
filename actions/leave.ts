@@ -8,7 +8,7 @@ import { generateLeaveRequestAlerts } from "@/services/alert-service";
 /**
  * Apply for leave (Doctors and Staff only)
  */
-export async function applyLeave(prevState: any, formData: FormData) {
+export async function applyLeave(prevState: unknown, formData: FormData) {
     const currentUser = await getSessionUser();
 
     if (!currentUser) {

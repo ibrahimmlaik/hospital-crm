@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 import { revalidatePath } from "next/cache";
 
-export async function recordVitals(prevState: any, formData: FormData) {
+export async function recordVitals(prevState: unknown, formData: FormData) {
     const currentUser = await getSessionUser();
     if (!currentUser || !currentUser.role.startsWith("STAFF")) {
         return { success: false, error: "Unauthorized" };

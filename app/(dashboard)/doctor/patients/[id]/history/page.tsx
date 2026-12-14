@@ -12,7 +12,7 @@ export default async function PatientHistoryPage({ params }: { params: Promise<{
         return (
             <div className="space-y-6">
                 <div className="flex items-center gap-4">
-                    <Link href="/doctor/patients" className="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-slate-400 hover:text-white">
+                    <Link href="/doctor/patients" aria-label="Back" className="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-slate-400 hover:text-white">
                         <ArrowLeft size={20} />
                     </Link>
                     <div>
@@ -56,7 +56,7 @@ export default async function PatientHistoryPage({ params }: { params: Promise<{
     return (
         <div className="space-y-6">
             <div className="flex items-center gap-4">
-                <Link href="/doctor/patients" className="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-slate-400 hover:text-white">
+                <Link href="/doctor/patients" aria-label="Back" className="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-slate-400 hover:text-white">
                     <ArrowLeft size={20} />
                 </Link>
                 <div>

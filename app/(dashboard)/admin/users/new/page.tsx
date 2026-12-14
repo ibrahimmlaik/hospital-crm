@@ -6,7 +6,7 @@ export default async function NewUserPage() {
     const departments = await getAllDepartments();
 
     // Serialize for client component
-    const deptList = departments.map((d: any) => ({ id: d.id, name: d.name }));
+    const deptList = departments.map((d) => ({ id: d.id, name: d.name }));
 
     return (
         <div className="space-y-6">

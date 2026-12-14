@@ -266,7 +266,8 @@ export async function updateUser(formData: FormData) {
         revalidatePath(`/admin/users/${userId}/edit`);
         revalidatePath("/admin/departments");
         return { success: true, message: "User updated successfully" };
-    } catch (error: any) {
+    } catch (err) {
+        const error = err as { message?: string; code?: string };
         console.error("Failed to update user:", error);
         return { success: false, error: `Failed to update user: ${error?.message || "Unknown error"}` };
     }

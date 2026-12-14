@@ -10,8 +10,8 @@ export default async function AdminLabsPage() {
     const labs = await getAllLabs(true);
 
     const totalLabs = labs.length;
-    const activeLabs = labs.filter((l: any) => l.isActive).length;
-    const totalProducts = labs.reduce((sum: number, l: any) => sum + (l._count?.products || 0), 0);
+    const activeLabs = labs.filter((l) => l.isActive).length;
+    const totalProducts = labs.reduce((sum: number, l) => sum + (l._count?.products || 0), 0);
 
     return (
         <div className="space-y-8">

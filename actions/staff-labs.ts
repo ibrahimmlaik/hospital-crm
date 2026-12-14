@@ -21,7 +21,7 @@ export async function getPendingLabTests() {
     return tests;
 }
 
-export async function updateLabTestStatus(prevState: any, formData: FormData) {
+export async function updateLabTestStatus(prevState: unknown, formData: FormData) {
     const currentUser = await getSessionUser();
     if (!currentUser || !currentUser.role.startsWith("STAFF")) {
         return { success: false, error: "Unauthorized" };
@@ -52,7 +52,7 @@ export async function updateLabTestStatus(prevState: any, formData: FormData) {
     }
 }
 
-export async function createLabTest(prevState: any, formData: FormData) {
+export async function createLabTest(prevState: unknown, formData: FormData) {
     const currentUser = await getSessionUser();
     if (!currentUser || !currentUser.role.startsWith("STAFF")) {
         return { success: false, error: "Unauthorized" };

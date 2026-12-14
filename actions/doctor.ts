@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { getSessionUser } from "@/lib/session";
 import { generateAppointmentId, generatePrescriptionId, generateLabTestId } from "@/lib/id-generator";
 
-export async function createPrescription(prevState: any, formData: FormData) {
+export async function createPrescription(prevState: unknown, formData: FormData) {
     const patientId = formData.get("patientId") as string;
     const medicines = formData.get("medicines") as string;
     const notes = formData.get("notes") as string;

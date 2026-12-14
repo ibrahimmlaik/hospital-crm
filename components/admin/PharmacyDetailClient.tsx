@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmDialog } from "@/components/ui/toast";
 import { addPharmacyProduct, updatePharmacyProduct, deletePharmacyProduct } from "@/actions/admin-pharmacy";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Plus, Pencil, Trash2, X, Pill, DollarSign, Boxes, Tag } from "lucide-react";
@@ -74,7 +75,7 @@ export default function PharmacyDetailClient({ pharmacy }: { pharmacy: any }) {
     }
 
     async function handleDeleteProduct(productId: string) {
-        if (!confirm("Are you sure you want to delete this product?")) return;
+        if (!await confirmDialog("Are you sure you want to delete this product?")) return;
         setLoading(true);
 
         try {

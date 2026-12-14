@@ -12,7 +12,7 @@ export async function getInventory() {
     return items;
 }
 
-export async function updateStock(prevState: any, formData: FormData) {
+export async function updateStock(prevState: unknown, formData: FormData) {
     const currentUser = await getSessionUser();
     if (!currentUser || !currentUser.role.startsWith("STAFF")) {
         return { success: false, error: "Unauthorized" };
@@ -42,7 +42,7 @@ export async function updateStock(prevState: any, formData: FormData) {
     }
 }
 
-export async function addInventoryItem(prevState: any, formData: FormData) {
+export async function addInventoryItem(prevState: unknown, formData: FormData) {
     const currentUser = await getSessionUser();
     if (!currentUser || !currentUser.role.startsWith("STAFF")) {
         return { success: false, error: "Unauthorized" };

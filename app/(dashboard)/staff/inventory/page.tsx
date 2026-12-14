@@ -288,7 +288,7 @@ export default function InventoryPage() {
             {/* Update Stock Modal */}
             {editingItem && (
                 <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50" onClick={() => setEditingItem(null)}>
-                    <GlassCard className="max-w-md w-full mx-4" onClick={(e: any) => e.stopPropagation()}>
+                    <GlassCard className="max-w-md w-full mx-4" onClick={(e: React.MouseEvent) => e.stopPropagation()}>
                         <h3 className="text-xl font-bold text-white mb-4">Update Stock: {editingItem.itemName}</h3>
                         <form action={updateAction} className="space-y-4">
                             <input type="hidden" name="itemId" value={editingItem.id} />

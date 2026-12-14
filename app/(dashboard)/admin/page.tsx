@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { getAdminDashboardStats, getMonthlyRevenueData, getSystemAlerts } from "@/actions/admin-dashboard";
 import { GlassCard } from "@/components/ui/glass-card";
-import { Users, Activity, DollarSign, Calendar, Building2, Clock, AlertTriangle } from "lucide-react";
+import { Users, DollarSign, Calendar, Building2, Clock, AlertTriangle, TrendingUp, TrendingDown } from "lucide-react";
+import { PageHeader } from "@/components/ui/page-header";
+import type { LucideIcon } from "lucide-react";
 import { RevenueChart } from "@/components/admin/RevenueChart";
 
 export const dynamic = "force-dynamic";
@@ -16,12 +18,41 @@ const COLOR_CLASSES: Record<string, string> = {
     red: "bg-red-500/15 text-red-400",
 };
 
-const StatCard = ({ title, value, icon: Icon, color, subtitle }: any) => (
+type StatCardProps = {
+    title: string;
+    value: React.ReactNode;
+    icon: LucideIcon;
+    color: string;
+    subtitle?: string;
+    /** Compare today against yesterday */
+    current?: number;
+    previous?: number;
+};
+
+function Trend({ current, previous }: { current: number; previous: number }) {
+    if (current === 0 && previous === 0) {
+        return <span className="text-xs text-slate-500">No change vs. yesterday</span>;
+    }
+    const up = current >= previous;
+    const pct = previous === 0 ? 100 : Math.round((Math.abs(current - previous) / previous) * 100);
+    const Icon = up ? TrendingUp : TrendingDown;
+    return (
+        <span className={`inline-flex items-center gap-1 text-xs font-medium ${up ? "text-emerald-400" : "text-red-400"}`}>
+            <Icon size={13} />
+            {pct}% <span className="font-normal text-slate-500">vs. yesterday</span>
+        </span>
+    );
+}
+
+const StatCard = ({ title, value, icon: Icon, color, subtitle, current, previous }: StatCardProps) => (
     <GlassCard className="flex items-start justify-between gap-4 !p-4">
         <div className="min-w-0">
             <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{title}</p>
             <h3 className="text-2xl font-semibold text-white mt-1.5 tabular-nums">{value}</h3>
-            {subtitle && <p className="text-xs text-slate-400 mt-1">{subtitle}</p>}
+            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                {current !== undefined && previous !== undefined && <Trend current={current} previous={previous} />}
+                {subtitle && <p className="text-xs text-slate-400">{subtitle}</p>}
+            </div>
         </div>
         <div className={`p-2 rounded-lg flex-shrink-0 ${COLOR_CLASSES[color] ?? COLOR_CLASSES.blue}`}>
             <Icon size={18} />
@@ -51,11 +82,7 @@ export default async function AdminDashboard() {
 
     return (
         <div className="space-y-6">
-            {/* Header */}
-            <div>
-                <h1 className="text-2xl font-semibold text-white">Admin Overview</h1>
-                <p className="text-sm text-slate-400">Real-time hospital statistics</p>
-            </div>
+            <PageHeader title="Admin Overview" description="Live hospital statistics, refreshed every 30 seconds" />
 
             {/* Stats Grid - 100% Database Driven */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -63,6 +90,8 @@ export default async function AdminDashboard() {
                     title="Today's Revenue"
                     value={`PKR ${stats.todayRevenue.toLocaleString()}`}
                     subtitle={`Total: PKR ${stats.totalRevenue.toLocaleString()}`}
+                    current={stats.todayRevenue}
+                    previous={stats.yesterdayRevenue}
                     icon={DollarSign}
                     color="emerald"
                 />
@@ -70,6 +99,8 @@ export default async function AdminDashboard() {
                     title="Today's Appointments"
                     value={stats.todayAppointments}
                     subtitle={`${stats.completedAppointments} completed`}
+                    current={stats.todayAppointments}
+                    previous={stats.yesterdayAppointments}
                     icon={Calendar}
                     color="blue"
                 />
@@ -101,6 +132,8 @@ export default async function AdminDashboard() {
                     title="Today's Attendance"
                     value={stats.todayAttendance}
                     subtitle="Clock-ins today"
+                    current={stats.todayAttendance}
+                    previous={stats.yesterdayAttendance}
                     icon={Clock}
                     color="orange"
                 />

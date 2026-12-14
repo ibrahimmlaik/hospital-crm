@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmDialog } from "@/components/ui/toast";
 import { assignDoctorToDepartment, removeDoctorFromDepartment } from "@/actions/departments";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -39,7 +40,7 @@ export function DoctorAssignmentList({ departmentId, assignedDoctors, availableD
     };
 
     const handleRemove = async (doctorId: string) => {
-        if (!confirm("Are you sure you want to remove this doctor from the department?")) {
+        if (!await confirmDialog("Are you sure you want to remove this doctor from the department?")) {
             return;
         }
 

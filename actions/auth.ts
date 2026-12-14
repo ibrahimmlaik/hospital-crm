@@ -22,7 +22,7 @@ export async function getCurrentUser() {
     }
 }
 
-export async function signup(prevState: any, formData: FormData) {
+export async function signup(prevState: unknown, formData: FormData) {
     const name = formData.get("name") as string;
     const email = formData.get("email") as string;
     const password = formData.get("password") as string;
@@ -140,41 +140,33 @@ export async function signup(prevState: any, formData: FormData) {
     }
 }
 
-export async function login(prevState: any, formData: FormData) {
-    console.log("Login action started");
+export async function login(prevState: unknown, formData: FormData) {
     const email = formData.get("email") as string;
     const password = formData.get("password") as string;
 
     if (!email || !password) {
-        console.log("Login failed: Missing credentials");
         return { success: false, error: "Email and password required" };
     }
 
     try {
-        console.log(`Attempting login for: ${email}`);
         const user = await prisma.user.findUnique({ where: { email } });
 
         if (!user) {
-            console.log("Login failed: User not found");
             return { success: false, error: "Invalid credentials" };
         }
 
-        console.log("User found, verifying password...");
         const isValid = await bcrypt.compare(password, user.passwordHash);
 
         if (!isValid) {
-            console.log("Login failed: Invalid password");
             return { success: false, error: "Invalid credentials" };
         }
 
         if (!user.isApproved) {
-            console.log("Login failed: Not approved");
             return { success: false, error: "Account pending approval. Contact Admin." };
         }
 
         // Check user status
         if (user.status !== "ACTIVE") {
-            console.log(`Login failed: Status is ${user.status}`);
             const statusMessages: Record<string, string> = {
                 PENDING: "Account is pending activation. Contact Admin.",
                 INACTIVE: "Account has been deactivated. Contact Admin.",
@@ -183,7 +175,6 @@ export async function login(prevState: any, formData: FormData) {
             return { success: false, error: statusMessages[user.status] || "Account is not active." };
         }
 
-        console.log("Login successful, generating token...");
         // Generate JWT
         const token = await new SignJWT({ userId: user.id, role: user.role })
             .setProtectedHeader({ alg: "HS256" })
@@ -191,7 +182,6 @@ export async function login(prevState: any, formData: FormData) {
             .sign(JWT_SECRET);
 
         // Set Cookie
-        console.log("Setting cookie...");
         const cookieStore = await cookies();
         cookieStore.set("token", token, {
             httpOnly: true,
@@ -212,7 +202,6 @@ export async function login(prevState: any, formData: FormData) {
             case "STAFF_PHARMACY": redirectPath = "/staff"; break;
         }
 
-        console.log(`Redirecting to: ${redirectPath}`);
         // Return success with redirect path for client-side navigation
         return { success: true, redirectTo: redirectPath };
     } catch (error) {
